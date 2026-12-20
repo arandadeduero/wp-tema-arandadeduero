@@ -8,6 +8,7 @@ class CspTest extends TestCase {
 	public function setUp(): void {
 		parent::setUp();
 		\WP_Mock::userFunction( 'wp_parse_url' )->andReturnUsing( 'parse_url' );
+		\WP_Mock::userFunction( 'home_url' )->andReturn( 'https://www.arandadeduero.es' );
 		\WP_Mock::userFunction( 'rest_url' )->andReturnUsing(
 			function ( $path ) {
 				return 'https://www.arandadeduero.es/wp-json/' . $path;
@@ -71,6 +72,17 @@ class CspTest extends TestCase {
 		$this->assertNull( aranda_de_duero_csp_summarize( null ) );
 		$this->assertNull( aranda_de_duero_csp_summarize( array( 'x' => 1 ) ) );
 		$this->assertNull( aranda_de_duero_csp_summarize( $this->report( array( 'effective-directive' => '<script>' ) ) ) );
+		$this->assertNull(
+			aranda_de_duero_csp_summarize(
+				$this->report(
+					array(
+						'document-uri'        => 'https://otra-web.example/',
+						'effective-directive' => 'img-src',
+						'blocked-uri'         => 'https://x.com/a.png',
+					)
+				)
+			)
+		);
 	}
 
 	public function test_reports_are_grouped_counted_and_expired() {

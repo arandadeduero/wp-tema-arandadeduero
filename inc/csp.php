@@ -94,7 +94,13 @@ function aranda_de_duero_csp_summarize( $report ) {
 	$blocked     = is_string( $host ) ? $host : $blocked_uri;
 	$blocked     = substr( preg_replace( '/[^a-z0-9.:*-]/i', '', $blocked ), 0, 100 );
 
-	$path = wp_parse_url( (string) ( $r['document-uri'] ?? '' ), PHP_URL_PATH );
+	// Only reports about our own pages: a forged report for another site is dropped.
+	$document = (string) ( $r['document-uri'] ?? '' );
+	if ( wp_parse_url( $document, PHP_URL_HOST ) !== wp_parse_url( home_url(), PHP_URL_HOST ) ) {
+		return null;
+	}
+
+	$path = wp_parse_url( $document, PHP_URL_PATH );
 	$page = is_string( $path ) ? substr( $path, 0, 200 ) : '';
 
 	return array(
@@ -156,6 +162,12 @@ function aranda_de_duero_csp_add_report( $groups, $summary, $now ) {
  * @return WP_REST_Response
  */
 function aranda_de_duero_csp_rest_report( $request ) {
+	// Browsers send report-uri reports as application/csp-report; anything else is not a browser report.
+	$type = (string) $request->get_header( 'content_type' );
+	if ( ! str_starts_with( $type, 'application/csp-report' ) && ! str_starts_with( $type, 'application/json' ) ) {
+		return new WP_REST_Response( null, 415 );
+	}
+
 	$body = $request->get_body();
 	if ( strlen( $body ) > 8192 ) {
 		return new WP_REST_Response( null, 413 );
@@ -173,8 +185,10 @@ function aranda_de_duero_csp_rest_report( $request ) {
 }
 
 /**
- * Register the route. Public on purpose: any visitor's browser sends the reports. What a forged report can do is
- * bounded: three short sanitized strings and at most ARANDA_DE_DUERO_CSP_MAX_GROUPS rows.
+ * Register the route. Public on purpose: any visitor's browser sends the reports, so anyone can forge one. What that
+ * can do is bounded: only reports about our own pages are kept, as three short sanitized strings, in at most
+ * ARANDA_DE_DUERO_CSP_MAX_GROUPS rows that expire. shortcut: someone flooding it could push real reports out of the
+ * list; if that happens, add a per-IP limit or a table of its own.
  */
 function aranda_de_duero_csp_register_route() {
 	register_rest_route(

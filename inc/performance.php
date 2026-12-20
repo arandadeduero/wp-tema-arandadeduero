@@ -199,3 +199,82 @@ function aranda_de_duero_pdf_preview_flag() {
 	wp_print_inline_script_tag( "document.documentElement.classList.toggle('has-pdf-preview',!!navigator.pdfViewerEnabled);" );
 }
 add_action( 'wp_head', 'aranda_de_duero_pdf_preview_flag', 3 );
+
+/**
+ * Save the sizes WordPress cuts from every JPEG or PNG upload as WebP, whatever the editor uploads.
+ *
+ * The original file stays as it was uploaded; only the generated sizes, the ones the pages show through srcset, change
+ * format. A photo uploaded as PNG (the Christmas banner of December 2026: 515 KB at 768 px) is the usual offender. GIF is
+ * left alone so animations keep moving. When the server's GD or Imagick cannot write WebP, core keeps the source format.
+ *
+ * @param mixed $formats Map of source MIME type to output MIME type; another filter could hand anything.
+ * @return array
+ */
+function aranda_de_duero_webp_subsizes( $formats ) {
+	$formats               = is_array( $formats ) ? $formats : array();
+	$formats['image/jpeg'] = 'image/webp';
+	$formats['image/png']  = 'image/webp';
+
+	return $formats;
+}
+add_filter( 'image_editor_output_format', 'aranda_de_duero_webp_subsizes' );
+
+/**
+ * Point an image in a post's content at its WebP copy when the post still names the old JPEG or PNG file.
+ *
+ * Regenerating an upload (Regenerate Thumbnails, after the switch to WebP above) leaves the old files on disk, so old
+ * posts keep working, but their <img src> no longer matches any file in the attachment metadata. WordPress then
+ * gives up on srcset and the phone downloads the large old file. Here the old file is swapped for the size with the
+ * same width and height (or the main file when the old name has no size suffix) and WordPress adds srcset again.
+ * Post content is not edited.
+ *
+ * @param mixed  $filtered_image The <img> tag.
+ * @param string $context        Where the content comes from.
+ * @param int    $attachment_id  The image's attachment ID, 0 when the tag has no wp-image-N class.
+ * @return mixed
+ */
+function aranda_de_duero_content_image_to_webp( $filtered_image, $context, $attachment_id ) {
+	if ( ! is_string( $filtered_image ) || ! $attachment_id || str_contains( $filtered_image, ' srcset=' )
+		|| ! preg_match( '/ src="([^"]+)"/', $filtered_image, $src ) ) {
+		return $filtered_image;
+	}
+
+	$meta = wp_get_attachment_metadata( $attachment_id );
+	if ( ! is_array( $meta ) || empty( $meta['file'] ) || ! str_ends_with( $meta['file'], '.webp' ) ) {
+		return $filtered_image;
+	}
+
+	$old_url  = $src[1];
+	$old_name = wp_basename( $old_url );
+	if ( ! preg_match( '/\.(jpe?g|png)$/i', $old_name ) ) {
+		return $filtered_image;
+	}
+
+	$new_name = '';
+	if ( preg_match( '/-(\d+)x(\d+)\.\w+$/', $old_name, $dims ) ) {
+		foreach ( (array) ( $meta['sizes'] ?? array() ) as $size ) {
+			if ( (int) $dims[1] === $size['width'] && (int) $dims[2] === $size['height'] ) {
+				$new_name = $size['file'];
+				break;
+			}
+		}
+	}
+
+	// The main file: same name as the old one (`foto.jpg`, `foto-scaled.jpg`) or as the original upload.
+	$main = wp_basename( $meta['file'] );
+	if ( '' === $new_name && (
+		pathinfo( $old_name, PATHINFO_FILENAME ) === pathinfo( $main, PATHINFO_FILENAME )
+		|| ( isset( $meta['original_image'] ) && $old_name === $meta['original_image'] ) ) ) {
+		$new_name = $main;
+	}
+
+	if ( '' === $new_name ) {
+		return $filtered_image;
+	}
+
+	$new_url = substr( $old_url, 0, -strlen( $old_name ) ) . $new_name;
+	$image   = str_replace( ' src="' . $old_url . '"', ' src="' . $new_url . '"', $filtered_image );
+
+	return wp_image_add_srcset_and_sizes( $image, $meta, $attachment_id );
+}
+add_filter( 'wp_content_img_tag', 'aranda_de_duero_content_image_to_webp', 10, 3 );

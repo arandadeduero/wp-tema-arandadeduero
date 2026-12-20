@@ -453,6 +453,11 @@ require get_template_directory() . '/inc/everyday-services.php';
 require get_template_directory() . '/inc/eu-funds.php';
 
 /**
+ * Content-Security-Policy (report-only for now) and the list of reports in Tools.
+ */
+require get_template_directory() . '/inc/csp.php';
+
+/**
  * Load Jetpack compatibility file.
  */
 if ( defined( 'JETPACK__VERSION' ) ) {

@@ -100,4 +100,25 @@ class PerformanceTest extends TestCase {
 
 		$this->assertConditionsMet();
 	}
+
+	public function test_jpeg_and_png_sizes_are_saved_as_webp_and_gif_is_left_alone() {
+		$this->assertSame(
+			array(
+				'image/gif'  => 'image/gif',
+				'image/jpeg' => 'image/webp',
+				'image/png'  => 'image/webp',
+			),
+			aranda_de_duero_webp_subsizes( array( 'image/gif' => 'image/gif' ) )
+		);
+	}
+
+	public function test_webp_filter_tolerates_non_array_input() {
+		$this->assertSame(
+			array(
+				'image/jpeg' => 'image/webp',
+				'image/png'  => 'image/webp',
+			),
+			aranda_de_duero_webp_subsizes( null )
+		);
+	}
 }

@@ -199,3 +199,22 @@ function aranda_de_duero_pdf_preview_flag() {
 	wp_print_inline_script_tag( "document.documentElement.classList.toggle('has-pdf-preview',!!navigator.pdfViewerEnabled);" );
 }
 add_action( 'wp_head', 'aranda_de_duero_pdf_preview_flag', 3 );
+
+/**
+ * Save the sizes WordPress cuts from every JPEG or PNG upload as WebP, whatever the editor uploads.
+ *
+ * The original file stays as it was uploaded; only the generated sizes, the ones the pages show through srcset, change
+ * format. A photo uploaded as PNG (the Christmas banner of December 2026: 515 KB at 768 px) is the usual offender. GIF is
+ * left alone so animations keep moving. When the server's GD or Imagick cannot write WebP, core keeps the source format.
+ *
+ * @param mixed $formats Map of source MIME type to output MIME type; another filter could hand anything.
+ * @return array
+ */
+function aranda_de_duero_webp_subsizes( $formats ) {
+	$formats               = is_array( $formats ) ? $formats : array();
+	$formats['image/jpeg'] = 'image/webp';
+	$formats['image/png']  = 'image/webp';
+
+	return $formats;
+}
+add_filter( 'image_editor_output_format', 'aranda_de_duero_webp_subsizes' );

@@ -88,6 +88,12 @@ historial de git.
 - Estándares de WordPress verificados con phpcs, PHPStan nivel 5 y tests unitarios (PHPUnit + WP_Mock).
 - Versión de cada asset según `filemtime()` (`aranda_de_duero_asset_version()`).
 - Imágenes destacadas con `the_post_thumbnail()` (`srcset`/`sizes` automáticos).
+- Los tamaños que WordPress recorta de cada JPEG o PNG subido se guardan en WebP (`image_editor_output_format` en
+  `inc/performance.php`); el original queda como se subió y los GIF no se tocan, para no perder la animación. Motivo: el
+  observatorio de SEOTRES (2026-12) daba solo un 15 % del peso de imágenes de la portada optimizado, sobre todo por un
+  banner fotográfico en PNG (515 KB a 768 px). El servidor usa Imagick 7.1.1, que escribe WebP y AVIF; se elige WebP porque
+  Imagick tiene un solo hilo y AVIF es mucho más lento de codificar. Solo afecta a lo que se suba desde el despliegue: lo
+  anterior necesita regenerar miniaturas.
 - Código dividido en `inc/`: iconos, patrones, Customizer, eventos, contraste de color, metadatos
   sociales, datos estructurados, Speculation Rules y Jetpack.
 

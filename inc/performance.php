@@ -278,3 +278,28 @@ function aranda_de_duero_content_image_to_webp( $filtered_image, $context, $atta
 	return wp_image_add_srcset_and_sizes( $image, $meta, $attachment_id );
 }
 add_filter( 'wp_content_img_tag', 'aranda_de_duero_content_image_to_webp', 10, 3 );
+
+/**
+ * On the public site, print jQuery in the footer and without jQuery Migrate.
+ *
+ * WordPress prints jQuery in the <head>, where it blocks the first paint, but on the public pages only footer scripts
+ * use it (the cookie banner of GDPR Cookie Compliance and My Calendar's event disclosure). If a script in the head ever
+ * needs it, WordPress moves it back up by itself: a dependency is printed in the earliest group of its dependents.
+ * Migrate only logged "Migrate is installed", with no deprecation warning, on the home page and the agenda (2026-12-21).
+ */
+function aranda_de_duero_jquery_to_footer() {
+	if ( is_admin() || is_customize_preview() ) {
+		return;
+	}
+
+	$scripts = wp_scripts();
+	if ( ! isset( $scripts->registered['jquery'] ) ) {
+		return;
+	}
+
+	$scripts->registered['jquery']->deps = array_values( array_diff( $scripts->registered['jquery']->deps, array( 'jquery-migrate' ) ) );
+	foreach ( array( 'jquery', 'jquery-core' ) as $handle ) {
+		$scripts->add_data( $handle, 'group', 1 );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'aranda_de_duero_jquery_to_footer', 1 );

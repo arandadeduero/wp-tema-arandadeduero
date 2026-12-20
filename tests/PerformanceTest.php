@@ -169,4 +169,28 @@ class PerformanceTest extends TestCase {
 		$this->assertSame( $unknown, aranda_de_duero_content_image_to_webp( $unknown, 'the_content', 0 ) );
 		$this->assertSame( $unknown, aranda_de_duero_content_image_to_webp( $unknown, 'the_content', 7 ) );
 	}
+
+	public function test_jquery_goes_to_the_footer_without_migrate_on_the_public_site() {
+		$jquery       = new \stdClass();
+		$jquery->deps = array( 'jquery-core', 'jquery-migrate' );
+		$scripts      = \Mockery::mock();
+		$scripts->registered = array( 'jquery' => $jquery );
+		$scripts->shouldReceive( 'add_data' )->once()->with( 'jquery', 'group', 1 );
+		$scripts->shouldReceive( 'add_data' )->once()->with( 'jquery-core', 'group', 1 );
+
+		\WP_Mock::userFunction( 'is_admin' )->andReturn( false );
+		\WP_Mock::userFunction( 'is_customize_preview' )->andReturn( false );
+		\WP_Mock::userFunction( 'wp_scripts' )->andReturn( $scripts );
+
+		aranda_de_duero_jquery_to_footer();
+		$this->assertSame( array( 'jquery-core' ), $jquery->deps );
+	}
+
+	public function test_jquery_is_left_alone_in_the_admin() {
+		\WP_Mock::userFunction( 'is_admin' )->andReturn( true );
+		\WP_Mock::userFunction( 'wp_scripts' )->never();
+
+		aranda_de_duero_jquery_to_footer();
+		$this->assertTrue( true );
+	}
 }

@@ -94,6 +94,11 @@ historial de git.
   banner fotográfico en PNG (515 KB a 768 px). El servidor usa Imagick 7.1.1, que escribe WebP y AVIF; se elige WebP porque
   Imagick tiene un solo hilo y AVIF es mucho más lento de codificar. Solo afecta a lo que se suba desde el despliegue: lo
   anterior necesita regenerar miniaturas.
+- Las noticias antiguas guardan en su texto el `<img src>` del JPG o PNG de antes. Tras regenerar, ese nombre ya no está en
+  los metadatos y WordPress dejaba la imagen sin `srcset`. El filtro `wp_content_img_tag` (`inc/performance.php`) cambia ese
+  `src` por el WebP del mismo ancho y alto (o por el fichero principal) y vuelve a pedir el `srcset`, sin editar las noticias.
+  Regenerate Thumbnails se usa con «no borrar miniaturas» y «no tocar las entradas», así que los ficheros viejos siguen
+  sirviendo.
 - Código dividido en `inc/`: iconos, patrones, Customizer, eventos, contraste de color, metadatos
   sociales, datos estructurados, Speculation Rules y Jetpack.
 

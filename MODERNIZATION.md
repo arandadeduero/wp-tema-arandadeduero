@@ -102,6 +102,12 @@ historial de git.
 - En la parte pública, jQuery se imprime en el pie y sin jQuery Migrate (`aranda_de_duero_jquery_to_footer()` en
   `inc/performance.php`): solo lo usan scripts del pie (banner de cookies y My Calendar), y Migrate no daba ningún aviso
   de código antiguo. Si un script del `<head>` lo necesitara, WordPress lo vuelve a subir solo.
+- Content-Security-Policy desde el tema (`inc/csp.php`), no en Apache, para ajustarla sin depender del hosting; las cabeceras
+  fijas (`nosniff`, `Referrer-Policy`, `Permissions-Policy`, sin `X-Powered-By`) las pone Viavox en Apache. Desde
+  2026-12-21 en modo prueba (`Report-Only`): los navegadores mandan los avisos a `/wp-json/aranda-de-duero/v1/csp`, que
+  guarda solo regla, dominio bloqueado y ruta de la página (sin IP ni query string), agrupados, 30 días y 300 grupos como
+  mucho; se ven en Herramientas → «Avisos CSP». Lleva `'unsafe-inline'` porque WordPress y los plugins imprimen scripts en
+  línea sin nonce. Fase 2, desde el 2027-01-07: cambiar `aranda_de_duero_csp_header_name()` a `Content-Security-Policy`.
 - Código dividido en `inc/`: iconos, patrones, Customizer, eventos, contraste de color, metadatos
   sociales, datos estructurados, Speculation Rules y Jetpack.
 

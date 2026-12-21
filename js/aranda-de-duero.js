@@ -33,65 +33,6 @@ const ArandaTheme = (() => {
     // Utility functions
     const DOM = {
         query: (selector) => document.querySelector(selector),
-        queryAll: (selector) => document.querySelectorAll(selector),
-        create: (tag, classes = '') => {
-            const el = document.createElement(tag);
-            if (classes) el.className = classes;
-            return el;
-        },
-    };
-
-    const toggleCategory = (categoryId) => {
-        const sections = DOM.queryAll('.category-principal-sections');
-        const selectedClass = `category-${categoryId}`;
-
-        sections.forEach((section) => {
-            const isSelected = section.classList.contains(selectedClass);
-            const isVisible = section.getAttribute('aria-hidden') !== 'true';
-
-            if (isSelected) {
-                section.toggleAttribute('aria-hidden', isVisible);
-                section.classList.toggle('hidden', isVisible);
-            } else {
-                section.setAttribute('aria-hidden', 'true');
-                section.classList.add('hidden');
-            }
-        });
-    };
-
-    const setupCategoryToggle = () => {
-        DOM.queryAll('.home-main-section-a').forEach((button) => {
-            button.addEventListener('click', (e) => {
-                e.preventDefault();
-                toggleCategory(button.dataset.categoryid);
-            });
-        });
-    };
-
-    const setupEventDescriptions = () => {
-        DOM.queryAll('.home-evento-descripcion').forEach((el) => {
-            const fechaEl = el.querySelector('.home-evento-fecha');
-            if (!fechaEl) return;
-
-            const height = el.offsetHeight - 48;
-
-            // Use CSS custom property instead of dynamic classes
-            el.style.setProperty('--event-height', `${height}px`);
-        });
-    };
-
-    const setupSearchMenu = () => {
-        const menu = DOM.query('.astm-search-menu');
-        if (!menu) return;
-
-        menu.querySelectorAll('a').forEach((link) => {
-            // Check if span doesn't already exist
-            if (!link.querySelector('span.sr-only')) {
-                const span = DOM.create('span', 'sr-only');
-                span.textContent = 'Search';
-                link.appendChild(span);
-            }
-        });
     };
 
     const setupStreamingBanner = () => {
@@ -122,9 +63,6 @@ const ArandaTheme = (() => {
 
     // Initialize all modules
     const init = () => {
-        setupCategoryToggle();
-        setupEventDescriptions();
-        setupSearchMenu();
         setupStreamingBanner();
         setupServiceSections();
     };

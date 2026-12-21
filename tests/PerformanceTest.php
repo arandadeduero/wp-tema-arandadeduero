@@ -170,6 +170,39 @@ class PerformanceTest extends TestCase {
 		$this->assertSame( $unknown, aranda_de_duero_content_image_to_webp( $unknown, 'the_content', 7 ) );
 	}
 
+	public function test_content_images_without_attachment_use_the_webp_next_to_them_when_it_exists() {
+		$dir = sys_get_temp_dir() . '/aranda-uploads-' . uniqid();
+		mkdir( $dir . '/2021/05', 0777, true );
+		touch( $dir . '/2021/05/pp.webp' );
+		\WP_Mock::userFunction( 'wp_get_upload_dir' )->andReturn(
+			array(
+				'baseurl' => 'https://www.arandadeduero.es/wp-content/uploads',
+				'basedir' => $dir,
+			)
+		);
+		\WP_Mock::userFunction( 'untrailingslashit' )->andReturnUsing(
+			function ( $s ) {
+				return rtrim( $s, '/' );
+			}
+		);
+
+		$img = '<img class="alignnone" src="https://www.arandadeduero.es/wp-content/uploads/2021/05/pp.jpg" srcset="http://www.arandadeduero.es/wp-content/uploads/2021/05/pp.jpg 36w, https://www.arandadeduero.es/wp-content/uploads/2021/05/vox.jpg 36w" alt="">';
+		$out = aranda_de_duero_content_image_sibling_webp( $img );
+
+		$this->assertStringContainsString( 'src="https://www.arandadeduero.es/wp-content/uploads/2021/05/pp.webp"', $out );
+		$this->assertStringContainsString( 'srcset="http://www.arandadeduero.es/wp-content/uploads/2021/05/pp.webp 36w', $out );
+		// No vox.webp on disk: left as it was.
+		$this->assertStringContainsString( '2021/05/vox.jpg 36w', $out );
+
+		$other = '<img src="https://otra.web/wp-content/uploads/2021/05/pp.jpg">';
+		$this->assertSame( $other, aranda_de_duero_content_image_sibling_webp( $other ) );
+
+		unlink( $dir . '/2021/05/pp.webp' );
+		rmdir( $dir . '/2021/05' );
+		rmdir( $dir . '/2021' );
+		rmdir( $dir );
+	}
+
 	public function test_jquery_goes_to_the_footer_without_migrate_on_the_public_site() {
 		$jquery       = new \stdClass();
 		$jquery->deps = array( 'jquery-core', 'jquery-migrate' );

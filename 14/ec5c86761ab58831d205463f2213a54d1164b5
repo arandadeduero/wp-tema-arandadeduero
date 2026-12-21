@@ -1,0 +1,33 @@
+css/aranda-de-duero.css
+  s_73ed1d85b55954::t_3cf69b7a589f6c 2583-2591
+tests/CspTest.php
+  s_73ed1d85b55954::t_62d8f337c42d68 35-49
+inc/csp.php
+  s_73ed1d85b55954::t_d2ec39e1b37f19 8
+  s_73ed1d85b55954::t_62d8f337c42d68 32-33,45-46,61-71,76
+inc/template-functions.php
+  s_73ed1d85b55954::t_3cf69b7a589f6c 292-302,304-324
+  s_73ed1d85b55954::t_8ffc36ae6046e6 303
+tests/YoutubeVideoShortcodeTest.php
+  s_73ed1d85b55954::t_3cf69b7a589f6c 1-33
+MEJORAS-OTROS-AYUNTAMIENTOS.md
+  s_73ed1d85b55954::t_8609e5be17073a 169
+MODERNIZATION.md
+  s_73ed1d85b55954::t_b94cee21c3c47f 120-126
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "14ec5c86761ab58831d205463f2213a54d1164b5",
+  "prompts": {},
+  "sessions": {
+    "s_73ed1d85b55954": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7577ad67-0c78-41b4-97a1-533830e0ab94",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

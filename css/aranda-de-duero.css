@@ -1316,6 +1316,15 @@ footer.search-entry-footer {
     #primary .mc-main .my-calendar-table:has(.current-day) .past-day {
         display: none;
     }
+
+    /* Una fila sin ningún día a la vista (la cabecera incluida) sigue anunciándose vacía a los lectores de pantalla. */
+    #primary .mc-main .my-calendar-table tr:not(:has(td:not(.no-events, .nextmonth))),
+    #primary
+        .mc-main
+        .my-calendar-table:has(.current-day)
+        tr:not(:has(td:not(.past-day, .no-events, .nextmonth))) {
+        display: none;
+    }
 }
 
 /* My Calendar mete el botón del filtro por categoría en un <p>: sin esto, su margen lo sube por encima del desplegable.

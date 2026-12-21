@@ -99,6 +99,13 @@ historial de git.
   `src` por el WebP del mismo ancho y alto (o por el fichero principal) y vuelve a pedir el `srcset`, sin editar las noticias.
   Regenerate Thumbnails se usa con «no borrar miniaturas» y «no tocar las entradas», así que los ficheros viejos siguen
   sirviendo.
+- Regeneración hecha el 2026-12-21: todas las imágenes JPEG/PNG subidas en 2026 y las de la portada de años
+  anteriores (carrusel, logos, iconos de «Especiales») están en WebP. Con 1 s entre imágenes Wordfence no bloqueó nada; el
+  servidor tarda ~6 s por imagen y un PNG grande dio un 502 de la pasarela aunque terminó. Las de 2025 y antes (~10.500)
+  siguen en JPG/PNG: funcionan, solo pesan más; regenerarlas son ~17 h de servidor y no compensa. Las imágenes recortadas
+  en WordPress (`-e17…` en el nombre) siguen sirviendo su JPG. Regenerate Thumbnails quedó desactivado (no borrado).
+  Medidas de la portada (móvil, Fast 4G, CPU 4×): imágenes 3123 → 1701 KB (−46 %), LCP 1077 → 836 ms; escritorio: imágenes
+  1875 → 1105 KB (−41 %), LCP 598 → 484 ms.
 - En la parte pública, jQuery se imprime en el pie y sin jQuery Migrate (`aranda_de_duero_jquery_to_footer()` en
   `inc/performance.php`): solo lo usan scripts del pie (banner de cookies y My Calendar), y Migrate no daba ningún aviso
   de código antiguo. Si un script del `<head>` lo necesitara, WordPress lo vuelve a subir solo.

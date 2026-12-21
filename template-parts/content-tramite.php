@@ -22,7 +22,6 @@
 			<div class="entry-meta">
 				<?php
 				aranda_de_duero_posted_on();
-				aranda_de_duero_posted_by();
 				?>
 			</div><!-- .entry-meta -->
 		<?php endif; ?>

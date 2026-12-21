@@ -33,20 +33,6 @@ if ( ! function_exists( 'aranda_de_duero_posted_on' ) ) :
 	}
 endif;
 
-if ( ! function_exists( 'aranda_de_duero_posted_by' ) ) :
-	/**
-	 * Prints HTML with meta information for the current author.
-	 */
-	function aranda_de_duero_posted_by() {
-		$byline = '👤 ' . sprintf(
-			/* translators: %s: post author. */
-			esc_html_x( 'por %s', 'post author', 'aranda-de-duero' ),
-			'<span class="author vcard"><a class="url fn n" href="' . esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) . '">' . esc_html( get_the_author() ) . '</a></span>'
-		);
-
-		echo '<span class="byline"> ' . $byline . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	}
-endif;
 if ( ! function_exists( 'aranda_de_duero_posted_categories' ) ) :
 	/**
 	 * Prints HTML with the categories for the current post.

@@ -453,6 +453,11 @@ require get_template_directory() . '/inc/everyday-services.php';
 require get_template_directory() . '/inc/eu-funds.php';
 
 /**
+ * The author is not shown on the public site: everything is published by the Ayuntamiento.
+ */
+require get_template_directory() . '/inc/author.php';
+
+/**
  * Content-Security-Policy (report-only for now) and the list of reports in Tools.
  */
 require get_template_directory() . '/inc/csp.php';

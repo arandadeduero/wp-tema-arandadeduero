@@ -39,7 +39,6 @@ function aranda_de_duero_jetpack_setup() {
 				'date'       => '.posted-on',
 				'categories' => '.cat-links',
 				'tags'       => '.tags-links',
-				'author'     => '.byline',
 				'comment'    => '.comments-link',
 			),
 			'featured-images' => array(

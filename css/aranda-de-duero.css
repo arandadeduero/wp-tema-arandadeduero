@@ -2135,7 +2135,6 @@ textarea:focus {
 }
 
 .entry-meta .posted-on,
-.entry-meta .byline,
 .entry-meta .categories-link {
     display: inline-flex;
     align-items: center;
@@ -2150,7 +2149,6 @@ textarea:focus {
 }
 
 .entry-meta .posted-on:hover,
-.entry-meta .byline:hover,
 .entry-meta .categories-link:hover {
     background-color: var(--color-black-8);
     border-color: var(--color-black-18);

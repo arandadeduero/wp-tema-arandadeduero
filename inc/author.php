@@ -63,3 +63,30 @@ function aranda_de_duero_author_archive_redirect() {
 	}
 }
 add_action( 'template_redirect', 'aranda_de_duero_author_archive_redirect' );
+
+/**
+ * Jetpack's SEO schema builds the Article's author Person from the user object, past the filters above: credit the
+ * Ayuntamiento (the Organization node of inc/structured-data.php) instead.
+ *
+ * @param array<int|string, mixed> $authors Person nodes Jetpack credits.
+ * @return array<int|string, mixed>
+ */
+function aranda_de_duero_schema_authors( $authors ) {
+	return aranda_de_duero_hide_author() ? array( array( '@id' => home_url( '/' ) . '#organization' ) ) : $authors;
+}
+add_filter( 'jetpack_seo_schema_article_authors', 'aranda_de_duero_schema_authors' );
+
+/**
+ * The REST list of users (names and slugs) only for people with a session: the block editor needs it, visitors do not.
+ *
+ * @param array<string, mixed> $endpoints REST routes.
+ * @return array<string, mixed>
+ */
+function aranda_de_duero_hide_users_endpoint( $endpoints ) {
+	if ( ! is_user_logged_in() ) {
+		unset( $endpoints['/wp/v2/users'], $endpoints['/wp/v2/users/(?P<id>[\d]+)'] );
+	}
+
+	return $endpoints;
+}
+add_filter( 'rest_endpoints', 'aranda_de_duero_hide_users_endpoint' );

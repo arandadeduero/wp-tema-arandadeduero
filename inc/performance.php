@@ -345,3 +345,37 @@ function aranda_de_duero_jquery_to_footer() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'aranda_de_duero_jquery_to_footer', 1 );
+
+/**
+ * Stop My Calendar from loading WordPress's icon font (dashicons.min.css, 36 KB gzipped) on pages without a calendar.
+ *
+ * My Calendar prints its stylesheets on every page and `my-calendar-reset` depends on `dashicons`. Only that dependency
+ * is removed: the admin bar, the Customizer preview and My Calendar's print and location pages ask for the font
+ * themselves, so they still get it. Event pages keep it too, because their map and link icons sit outside the calendar.
+ *
+ * shortcut: other My Calendar shortcodes ([my_calendar_upcoming], [my_calendar_search]) would show no icons, enqueue
+ * `dashicons` for them too if one is ever published.
+ */
+function aranda_de_duero_drop_dashicons() {
+	$reset = wp_styles()->registered['my-calendar-reset'] ?? null;
+	if ( ! $reset || is_singular( 'mc-events' ) ) {
+		return;
+	}
+
+	$reset->deps = array_values( array_diff( $reset->deps, array( 'dashicons' ) ) );
+}
+// After My Calendar has registered its styles (priorities 10 and 20).
+add_action( 'wp_enqueue_scripts', 'aranda_de_duero_drop_dashicons', 100 );
+
+/**
+ * Load the icon font wherever a calendar is printed: its arrows, its filter button and the event window use it.
+ *
+ * @param mixed $before HTML before the calendar, returned untouched.
+ * @return mixed
+ */
+function aranda_de_duero_dashicons_for_calendar( $before ) {
+	wp_enqueue_style( 'dashicons' );
+
+	return $before;
+}
+add_filter( 'mc_before_calendar', 'aranda_de_duero_dashicons_for_calendar' );

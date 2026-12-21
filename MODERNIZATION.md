@@ -119,6 +119,11 @@ historial de git.
 - En la parte pública, jQuery se imprime en el pie y sin jQuery Migrate (`aranda_de_duero_jquery_to_footer()` en
   `inc/performance.php`): solo lo usan scripts del pie (banner de cookies y My Calendar), y Migrate no daba ningún aviso
   de código antiguo. Si un script del `<head>` lo necesitara, WordPress lo vuelve a subir solo.
+- `dashicons.min.css` (36 KB con gzip) ya no se carga en las páginas sin calendario (`aranda_de_duero_drop_dashicons()` en
+  `inc/performance.php`). La pedía My Calendar en todas, como dependencia de `my-calendar-reset`; se quita solo esa
+  dependencia, así que la barra de administración y el Personalizador la siguen cargando por su cuenta. Donde se pinta un
+  calendario se vuelve a pedir (`mc_before_calendar`), porque las flechas, «Filtrar» y la ventana de los eventos usan esa
+  fuente; las fichas de evento la conservan por los iconos de mapa y enlace.
 - Autor oculto en la web pública (2026-12-21, `inc/author.php`): todo lo publica el Ayuntamiento. En vez de tocar cada
   sitio que lo imprime, se filtra en origen fuera de wp-admin: nombre (`the_author`, `get_the_author_display_name`) →
   nombre del sitio, slug (`get_the_author_user_nicename`, el real sale del correo) → `ayuntamiento`, `author_link` → portada,

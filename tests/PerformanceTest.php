@@ -228,4 +228,29 @@ class PerformanceTest extends TestCase {
 		aranda_de_duero_jquery_to_footer();
 		$this->assertTrue( true );
 	}
+
+	public function test_dashicons_is_dropped_except_on_event_pages() {
+		$reset = (object) array( 'deps' => array( 'dashicons', 'my-calendar-lists' ) );
+		\WP_Mock::userFunction( 'wp_styles' )->andReturn( (object) array( 'registered' => array( 'my-calendar-reset' => $reset ) ) );
+		\WP_Mock::userFunction( 'is_singular' )->with( 'mc-events' )->andReturn( true, false );
+
+		aranda_de_duero_drop_dashicons();
+		$this->assertSame( array( 'dashicons', 'my-calendar-lists' ), $reset->deps );
+
+		aranda_de_duero_drop_dashicons();
+		$this->assertSame( array( 'my-calendar-lists' ), $reset->deps );
+	}
+
+	public function test_dropping_dashicons_does_nothing_without_my_calendar() {
+		\WP_Mock::userFunction( 'wp_styles' )->andReturn( (object) array( 'registered' => array() ) );
+
+		aranda_de_duero_drop_dashicons();
+		$this->assertTrue( true );
+	}
+
+	public function test_a_calendar_loads_dashicons() {
+		\WP_Mock::userFunction( 'wp_enqueue_style' )->once()->with( 'dashicons' );
+
+		$this->assertSame( '<p>x</p>', aranda_de_duero_dashicons_for_calendar( '<p>x</p>' ) );
+	}
 }

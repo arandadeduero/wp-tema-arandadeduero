@@ -2580,6 +2580,15 @@ button.poster-dialog-button {
     }
 }
 
+/* Vídeos de YouTube de [video] antiguos, como iframe de youtube-nocookie (aranda_de_duero_youtube_video_shortcode()). */
+.video-embed iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+}
+
 /* Suscripción a la agenda completa (page-agenda.php), encima del calendario de My Calendar. */
 .agenda-subscribe {
     margin: 0 0 var(--spacing-xl);

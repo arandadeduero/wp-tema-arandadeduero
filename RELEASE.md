@@ -65,9 +65,7 @@ Dos maneras equivalentes:
 
 `THEME_VERSION` está en `scripts/build-release.js` y la misma versión (2.0.0) en `style.css` y `readme.txt`; hay que
 subir las tres a la vez. Solo se usan para el nombre del zip y la ficha del tema. Los CSS y JS se versionan solos por
-fecha de modificación (`aranda_de_duero_asset_version()`, con `filemtime()`), salvo Bootstrap, cuya versión está
-escrita en `aranda_de_duero_bootstrap_css()` en `functions.php`: **subirla cuando se cambie `css/bootstrap.min.css`** para
-que los navegadores no sirvan la copia vieja.
+fecha de modificación (`aranda_de_duero_asset_version()`, con `filemtime()`).
 
 ## Si algo sale mal
 

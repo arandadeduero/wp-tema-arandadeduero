@@ -99,6 +99,8 @@ historial de git.
   `src` por el WebP del mismo ancho y alto (o por el fichero principal) y vuelve a pedir el `srcset`, sin editar las noticias.
   Regenerate Thumbnails se usa con «no borrar miniaturas» y «no tocar las entradas», así que los ficheros viejos siguen
   sirviendo.
+- Las fotos HEIC del iPhone: WordPress (desde 6.7) las convierte a JPEG; el mismo filtro las manda a WebP (2026-12-21,
+  5 en la biblioteca, regeneradas).
 - Ese filtro necesita la clase `wp-image-N` correcta. Hay entradas y widgets con imágenes sin ella o con la de otra imagen
   (los logos de partidos de `/corporacion-municipal/` llevan la clase del GIF del PSOE). Un segundo filtro
   (`aranda_de_duero_content_image_sibling_webp`, prioridad 11) cambia en `src` y `srcset` cada `.jpg`/`.png` de nuestra

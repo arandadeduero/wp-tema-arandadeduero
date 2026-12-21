@@ -2,11 +2,12 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Content-Security-Policy for the public site, for now in report-only mode: it blocks nothing, the browser only reports
- * what it would have blocked to /wp-json/aranda-de-duero/v1/csp, and the reports are listed in Tools → "Avisos CSP".
- *
- * Phase 2 (from 2027-01-11, if the reports show nothing that matters): change aranda_de_duero_csp_header_name() to
- * 'Content-Security-Policy'. The other security headers (nosniff, Referrer-Policy…) are set by the hosting in Apache.
+ * Content-Security-Policy for the public site, two headers. The strict policy goes in report-only mode: it blocks
+ * nothing, the browser only reports what it would have blocked to /wp-json/aranda-de-duero/v1/csp, and the reports are
+ * listed in Tools → "Avisos CSP" (third-party resources, for the GDPR). The enforced policy is a lax one that allows
+ * everything the site loads today and only stops a <base> pointing to another site (see
+ * aranda_de_duero_csp_enforced_policy()). The other security headers (nosniff, Referrer-Policy…) are set by the
+ * hosting in Apache.
  *
  * @package Aranda_de_Duero
  */
@@ -18,7 +19,7 @@ const ARANDA_DE_DUERO_CSP_MAX_GROUPS = 300;
 const ARANDA_DE_DUERO_CSP_DAYS       = 30;
 
 /**
- * The header: report-only until phase 2.
+ * The header of the strict policy: report-only, it blocks nothing.
  *
  * @return string
  */
@@ -59,6 +60,18 @@ function aranda_de_duero_csp_policy() {
 }
 
 /**
+ * The enforced policy, lax on purpose: it must not block anything the site loads now (any host over http or https,
+ * data: and blob: URLs, inline code and eval, which old content and plugins use). It only forbids a <base> element
+ * pointing elsewhere, which would redirect every relative link. Tighten it here once the strict policy's reports are
+ * clean. No report-uri: the strict policy already reports.
+ *
+ * @return string
+ */
+function aranda_de_duero_csp_enforced_policy() {
+	return "default-src * data: blob: 'unsafe-inline' 'unsafe-eval'; base-uri 'self'";
+}
+
+/**
  * Whether this request gets the policy: public pages for visitors only. Logged-in users get the admin bar and Jetpack,
  * which load from wordpress.com and use eval; with the policy enforced that would break the editors' tools, and their
  * reports would only be noise. WP Super Cache does not cache pages for logged-in users, so a cached page always has it.
@@ -78,6 +91,7 @@ function aranda_de_duero_csp_send_header() {
 	}
 
 	header( aranda_de_duero_csp_header_name() . ': ' . aranda_de_duero_csp_policy() );
+	header( 'Content-Security-Policy: ' . aranda_de_duero_csp_enforced_policy() );
 }
 add_action( 'send_headers', 'aranda_de_duero_csp_send_header' );
 
@@ -90,6 +104,7 @@ add_action( 'send_headers', 'aranda_de_duero_csp_send_header' );
  */
 function aranda_de_duero_csp_cached_headers( $headers ) {
 	$headers[] = aranda_de_duero_csp_header_name();
+	$headers[] = 'Content-Security-Policy';
 
 	return array_values( array_unique( $headers ) );
 }

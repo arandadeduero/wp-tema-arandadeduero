@@ -100,4 +100,97 @@ class PerformanceTest extends TestCase {
 
 		$this->assertConditionsMet();
 	}
+
+	public function test_jpeg_and_png_sizes_are_saved_as_webp_and_gif_is_left_alone() {
+		$this->assertSame(
+			array(
+				'image/gif'  => 'image/gif',
+				'image/jpeg' => 'image/webp',
+				'image/png'  => 'image/webp',
+			),
+			aranda_de_duero_webp_subsizes( array( 'image/gif' => 'image/gif' ) )
+		);
+	}
+
+	public function test_webp_filter_tolerates_non_array_input() {
+		$this->assertSame(
+			array(
+				'image/jpeg' => 'image/webp',
+				'image/png'  => 'image/webp',
+			),
+			aranda_de_duero_webp_subsizes( null )
+		);
+	}
+
+	private function webp_meta() {
+		return array(
+			'file'           => '2026/12/foto.webp',
+			'original_image' => 'foto.jpg',
+			'sizes'          => array(
+				'medium'       => array( 'file' => 'foto-300x200.webp', 'width' => 300, 'height' => 200 ),
+				'medium_large' => array( 'file' => 'foto-768x512.webp', 'width' => 768, 'height' => 512 ),
+			),
+		);
+	}
+
+	private function expect_srcset_on( $expected_src ) {
+		\WP_Mock::userFunction( 'wp_get_attachment_metadata' )->with( 7 )->andReturn( $this->webp_meta() );
+		\WP_Mock::userFunction( 'wp_basename' )->andReturnUsing( 'basename' );
+		\WP_Mock::userFunction( 'wp_image_add_srcset_and_sizes' )->once()->andReturnUsing(
+			function ( $image ) use ( $expected_src ) {
+				$this->assertStringContainsString( ' src="' . $expected_src . '"', $image );
+				return 'OK';
+			}
+		);
+	}
+
+	public function test_an_old_jpeg_size_in_content_is_swapped_for_the_webp_of_the_same_size() {
+		$this->expect_srcset_on( 'https://x.es/wp-content/uploads/2026/12/foto-768x512.webp' );
+		$img = '<img src="https://x.es/wp-content/uploads/2026/12/foto-768x512.jpg" class="wp-image-7">';
+
+		$this->assertSame( 'OK', aranda_de_duero_content_image_to_webp( $img, 'the_content', 7 ) );
+	}
+
+	public function test_an_old_full_size_file_is_swapped_for_the_main_webp() {
+		$this->expect_srcset_on( 'https://x.es/wp-content/uploads/2026/12/foto.webp' );
+		$img = '<img src="https://x.es/wp-content/uploads/2026/12/foto.jpg" class="wp-image-7">';
+
+		$this->assertSame( 'OK', aranda_de_duero_content_image_to_webp( $img, 'the_content', 7 ) );
+	}
+
+	public function test_images_with_srcset_or_without_attachment_or_with_unknown_size_are_left_alone() {
+		\WP_Mock::userFunction( 'wp_get_attachment_metadata' )->andReturn( $this->webp_meta() );
+		\WP_Mock::userFunction( 'wp_basename' )->andReturnUsing( 'basename' );
+		\WP_Mock::userFunction( 'wp_image_add_srcset_and_sizes' )->never();
+
+		$srcset  = '<img src="https://x.es/u/foto-768x512.jpg" srcset="a 1w" class="wp-image-7">';
+		$unknown = '<img src="https://x.es/u/foto-1024x683.jpg" class="wp-image-7">';
+		$this->assertSame( $srcset, aranda_de_duero_content_image_to_webp( $srcset, 'the_content', 7 ) );
+		$this->assertSame( $unknown, aranda_de_duero_content_image_to_webp( $unknown, 'the_content', 0 ) );
+		$this->assertSame( $unknown, aranda_de_duero_content_image_to_webp( $unknown, 'the_content', 7 ) );
+	}
+
+	public function test_jquery_goes_to_the_footer_without_migrate_on_the_public_site() {
+		$jquery       = new \stdClass();
+		$jquery->deps = array( 'jquery-core', 'jquery-migrate' );
+		$scripts      = \Mockery::mock();
+		$scripts->registered = array( 'jquery' => $jquery );
+		$scripts->shouldReceive( 'add_data' )->once()->with( 'jquery', 'group', 1 );
+		$scripts->shouldReceive( 'add_data' )->once()->with( 'jquery-core', 'group', 1 );
+
+		\WP_Mock::userFunction( 'is_admin' )->andReturn( false );
+		\WP_Mock::userFunction( 'is_customize_preview' )->andReturn( false );
+		\WP_Mock::userFunction( 'wp_scripts' )->andReturn( $scripts );
+
+		aranda_de_duero_jquery_to_footer();
+		$this->assertSame( array( 'jquery-core' ), $jquery->deps );
+	}
+
+	public function test_jquery_is_left_alone_in_the_admin() {
+		\WP_Mock::userFunction( 'is_admin' )->andReturn( true );
+		\WP_Mock::userFunction( 'wp_scripts' )->never();
+
+		aranda_de_duero_jquery_to_footer();
+		$this->assertTrue( true );
+	}
 }

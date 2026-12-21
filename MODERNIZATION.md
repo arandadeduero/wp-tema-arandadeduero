@@ -88,6 +88,33 @@ historial de git.
 - Estándares de WordPress verificados con phpcs, PHPStan nivel 5 y tests unitarios (PHPUnit + WP_Mock).
 - Versión de cada asset según `filemtime()` (`aranda_de_duero_asset_version()`).
 - Imágenes destacadas con `the_post_thumbnail()` (`srcset`/`sizes` automáticos).
+- Los tamaños que WordPress recorta de cada JPEG o PNG subido se guardan en WebP (`image_editor_output_format` en
+  `inc/performance.php`); el original queda como se subió y los GIF no se tocan, para no perder la animación. Motivo: el
+  observatorio de SEOTRES (2026-12) daba solo un 15 % del peso de imágenes de la portada optimizado, sobre todo por un
+  banner fotográfico en PNG (515 KB a 768 px). El servidor usa Imagick 7.1.1, que escribe WebP y AVIF; se elige WebP porque
+  Imagick tiene un solo hilo y AVIF es mucho más lento de codificar. Solo afecta a lo que se suba desde el despliegue: lo
+  anterior necesita regenerar miniaturas.
+- Las noticias antiguas guardan en su texto el `<img src>` del JPG o PNG de antes. Tras regenerar, ese nombre ya no está en
+  los metadatos y WordPress dejaba la imagen sin `srcset`. El filtro `wp_content_img_tag` (`inc/performance.php`) cambia ese
+  `src` por el WebP del mismo ancho y alto (o por el fichero principal) y vuelve a pedir el `srcset`, sin editar las noticias.
+  Regenerate Thumbnails se usa con «no borrar miniaturas» y «no tocar las entradas», así que los ficheros viejos siguen
+  sirviendo.
+- Regeneración hecha el 2026-12-21: todas las imágenes JPEG/PNG subidas en 2026 y las de la portada de años
+  anteriores (carrusel, logos, iconos de «Especiales») están en WebP. Con 1 s entre imágenes Wordfence no bloqueó nada; el
+  servidor tarda ~6 s por imagen y un PNG grande dio un 502 de la pasarela aunque terminó. Las de 2025 y antes (~10.500)
+  siguen en JPG/PNG: funcionan, solo pesan más; regenerarlas son ~17 h de servidor y no compensa. Las imágenes recortadas
+  en WordPress (`-e17…` en el nombre) siguen sirviendo su JPG. Regenerate Thumbnails quedó desactivado (no borrado).
+  Medidas de la portada (móvil, Fast 4G, CPU 4×): imágenes 3123 → 1701 KB (−46 %), LCP 1077 → 836 ms; escritorio: imágenes
+  1875 → 1105 KB (−41 %), LCP 598 → 484 ms.
+- En la parte pública, jQuery se imprime en el pie y sin jQuery Migrate (`aranda_de_duero_jquery_to_footer()` en
+  `inc/performance.php`): solo lo usan scripts del pie (banner de cookies y My Calendar), y Migrate no daba ningún aviso
+  de código antiguo. Si un script del `<head>` lo necesitara, WordPress lo vuelve a subir solo.
+- Content-Security-Policy desde el tema (`inc/csp.php`), no en Apache, para ajustarla sin depender del hosting; las cabeceras
+  fijas (`nosniff`, `Referrer-Policy`, `Permissions-Policy`, sin `X-Powered-By`) las pone Viavox en Apache. Desde
+  2026-12-21 en modo prueba (`Report-Only`): los navegadores mandan los avisos a `/wp-json/aranda-de-duero/v1/csp`, que
+  guarda solo regla, dominio bloqueado y ruta de la página (sin IP ni query string), agrupados, 30 días y 300 grupos como
+  mucho; se ven en Herramientas → «Avisos CSP». Lleva `'unsafe-inline'` porque WordPress y los plugins imprimen scripts en
+  línea sin nonce. Fase 2, desde el 2027-01-07: cambiar `aranda_de_duero_csp_header_name()` a `Content-Security-Policy`.
 - Código dividido en `inc/`: iconos, patrones, Customizer, eventos, contraste de color, metadatos
   sociales, datos estructurados, Speculation Rules y Jetpack.
 

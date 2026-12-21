@@ -40,6 +40,7 @@ historial de git.
 - **CSS sobrante fuera** (2026-12-21): se quitaron de `css/aranda-de-duero.css` los selectores que ningún elemento usa (portada antigua, menús laterales que ya no se
   pintan, Ivory Search, WP Responsive Menu, WP Sitemap Page) y de `style.css` las declaraciones que siempre ganaba otra regla posterior con el mismo selector. **Dependencia:** muchas
   de esas declaraciones las cubre ahora solo el *Reboot* de Bootstrap (`body`, `p`, `a`, `button`, `sub`, `[hidden]`, `*`…): si se recorta Bootstrap, el Reboot se conserva entero.
+  De `js/aranda-de-duero.js` salen las tres funciones que buscaban elementos de esa portada antigua y del buscador retirado.
 - **Regla: no CSS inline.** Todo el CSS va en `css/aranda-de-duero.css`: nada de `style=""` en las plantillas ni de `<style>` en el HTML. Los colores del Customizer y de la cabecera solo imprimen variables `--aranda-*` en `:root` (`inc/customizer-css.php`, `inc/custom-header.php`) y las reglas están en el fichero. Bootstrap carga después: refuerza el selector en vez de recurrir a `style=`.
 
 ## Portada, listados y páginas

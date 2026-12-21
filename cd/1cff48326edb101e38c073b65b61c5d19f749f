@@ -1,0 +1,34 @@
+DEVELOPMENT.md
+  s_73ed1d85b55954::t_48bbf69b2f4e78 30-31,53
+functions.php
+  s_73ed1d85b55954::t_fd7487d952e264 288,297,299,804
+scripts/build-bootstrap.js
+  s_73ed1d85b55954::t_ee177faac37af3 1-62
+MODERNIZATION.md
+  s_73ed1d85b55954::t_48bbf69b2f4e78 201-206
+package.json
+  s_73ed1d85b55954::t_62b5b3780fd887 33
+  s_73ed1d85b55954::t_fd7487d952e264 42-44
+RELEASE.md
+  s_73ed1d85b55954::t_48bbf69b2f4e78 68
+css/bootstrap.theme.min.css
+  s_73ed1d85b55954::t_27e8a33fb17b76 1-6
+package-lock.json
+  s_73ed1d85b55954::t_5116b39bb5caf2 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cd1cff48326edb101e38c073b65b61c5d19f749f",
+  "prompts": {},
+  "sessions": {
+    "s_73ed1d85b55954": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7577ad67-0c78-41b4-97a1-533830e0ab94",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

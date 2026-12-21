@@ -15,10 +15,6 @@ parameters:
 			count: 1
 			path: inc/customizer.php
 
-		-
-			message: "#^Parameter \\#1 \\$author_id of function get_author_posts_url expects int, string given\\.$#"
-			count: 1
-			path: inc/template-tags.php
 
 		-
 			message: "#^Comparison operation \"\\>\" between int\\<1, max\\> and 0 is always true\\.$#"

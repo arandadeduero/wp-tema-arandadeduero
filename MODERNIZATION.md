@@ -115,6 +115,12 @@ historial de git.
 - En la parte pública, jQuery se imprime en el pie y sin jQuery Migrate (`aranda_de_duero_jquery_to_footer()` en
   `inc/performance.php`): solo lo usan scripts del pie (banner de cookies y My Calendar), y Migrate no daba ningún aviso
   de código antiguo. Si un script del `<head>` lo necesitara, WordPress lo vuelve a subir solo.
+- Autor oculto en la web pública (2026-12-21, `inc/author.php`): todo lo publica el Ayuntamiento. En vez de tocar cada
+  sitio que lo imprime, se filtra en origen fuera de wp-admin: nombre (`the_author`, `get_the_author_display_name`) →
+  nombre del sitio, slug (`get_the_author_user_nicename`, el real sale del correo) → `ayuntamiento`, `author_link` → portada,
+  y los archivos de autor redirigen (301) a la portada. Así cubre el RSS y el oEmbed. El JSON-LD del módulo SEO de Jetpack
+  lee el usuario sin esos filtros: `jetpack_seo_schema_article_authors` pone como autor el nodo `#organization`. La API
+  `/wp/v2/users` se quita a quien no tiene sesión (`rest_endpoints`). Se quitó la firma «por …» de las plantillas. En wp-admin se sigue viendo el autor real.
 - Content-Security-Policy desde el tema (`inc/csp.php`), no en Apache, para ajustarla sin depender del hosting; las cabeceras
   fijas (`nosniff`, `Referrer-Policy`, `Permissions-Policy`, sin `X-Powered-By`) las pone Viavox en Apache. Desde
   2026-12-21 en modo prueba (`Report-Only`): los navegadores mandan los avisos a `/wp-json/aranda-de-duero/v1/csp`, que

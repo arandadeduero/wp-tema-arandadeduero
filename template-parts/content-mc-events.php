@@ -44,7 +44,6 @@ $aranda_poster_url = is_singular() && has_post_thumbnail() ? wp_get_attachment_u
 			<div class="entry-meta">
 				<?php
 				aranda_de_duero_posted_on();
-				aranda_de_duero_posted_by();
 				?>
 			</div><!-- .entry-meta -->
 		<?php endif; ?>

@@ -166,6 +166,7 @@ Una línea por cada mejora implementada, la más reciente arriba.
 
 | Fecha | Mejora | Commit / PR | Cómo se verificó |
 |---|---|---|---|
+| 2026-12-21 | **Autor oculto en la web pública:** sin firma «por …», el autor es «Ayuntamiento de Aranda de Duero» en RSS, oEmbed y datos estructurados, y las páginas `/author/…` redirigen a la portada; en wp-admin se ve el autor real | PR #180 | Tests (287); RSS, oEmbed, JSON-LD y `/author/` comprobados con `curl` en la web publicada |
 | 2026-12-21 | **CSP que bloquea, laxa:** cabecera `Content-Security-Policy` que no bloquea nada de lo que carga la web (solo un `<base>` a otro sitio); la estricta sigue en modo prueba para los avisos de terceros (RGPD) | PR #178 | Tests (284); cabeceras con `curl` en la web publicada |
 | 2026-12-21 | **CSP, ajustes tras los primeros avisos:** PDF propios incrustados permitidos (`object-src`/`frame-src 'self'`), sin política para usuarios con sesión y vídeos `[video]` de YouTube como iframe de `youtube-nocookie` | PR #172 | Tests (282); avisos agrupados en Herramientas → «Avisos CSP» antes y después |
 | 2026-12-21 | **Imágenes del contenido en WebP aunque la entrada escriba el .jpg:** un segundo filtro de `wp_content_img_tag` cambia en `src` y `srcset` el `.jpg`/`.png` de nuestras subidas por el `.webp` del mismo nombre si existe en el disco (entradas sin clase `wp-image-N` o con la de otra imagen) | PR #173 | Test; `/corporacion-municipal/` pasa de 16 a 3 direcciones jpg/png y los `.webp` dan 200 |

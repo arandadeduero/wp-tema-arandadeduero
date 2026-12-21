@@ -31,7 +31,6 @@ defined( 'ABSPATH' ) || exit;
 			<div class="entry-meta">
 				<?php
 				aranda_de_duero_posted_on();
-				aranda_de_duero_posted_by();
 				aranda_de_duero_posted_categories();
 				?>
 			</div><!-- .entry-meta -->

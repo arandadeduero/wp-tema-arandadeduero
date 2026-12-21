@@ -26,6 +26,35 @@ Cómo leerlas:
 - Lighthouse (2026-12-21, móvil): accesibilidad, buenas prácticas y SEO a 100 en la portada y en la agenda.
   En las noticias, accesibilidad 96 por el color de enlaces del Personalizador (`#1e73be` sobre `#f2f2f2`, 4,41:1).
 
+## Medidas paso a paso del 2026-12-21 (portada)
+
+Mismas condiciones que arriba. Cada columna añade un cambio a la anterior.
+
+| Medida | Antes | + WebP (PR #163) | + jQuery al pie (PR #164) | Mejora total |
+|---|---|---|---|---|
+| LCP móvil | 1077 ms | 954 ms | 836–910 ms | −15 a −22 % |
+| LCP escritorio | 598 ms | 554 ms | 484 ms | −19 % |
+| Imágenes, móvil | 3123 KB (30) | 1701 KB | 1701 KB | **−46 %** |
+| Imágenes, escritorio | 1875 KB (30) | 1105 KB | 1105 KB | **−41 %** |
+| Ahorro de imagen que aún propone Chrome, móvil | 1,1 MB | 567 KB | 567 KB | −49 % |
+| JS que bloquea el primer pintado | jquery + jquery-migrate | igual | ninguno | −100 % |
+| Evento `load`, móvil | 1788 ms | 2709 ms | 1434 ms | −20 % |
+| Transferido en total, móvil | ≈ 3,6 MB (estimado) | — | 2156 KB (58 peticiones) | ≈ −40 % |
+| CLS | 0 | 0 | 0 | = |
+
+- Las imágenes más pesadas antes del cambio eran PNG de capturas y banners: `portada-navidad-768x557.png` (502 KB),
+  `Screenshot-2026-12-04-142459-1024x719.png` (356 KB) y `Screenshot-2026-12-11-094711.png` (315 KB).
+- El `load` de 2709 ms de la segunda columna es de una pasada con la red irregular; no indica empeoramiento.
+- El total «antes» no se midió: es lo de después más lo ahorrado en imágenes y jQuery.
+
+Otras páginas, ya con todo (móvil):
+
+| Página | LCP | Lighthouse (accesibilidad / buenas prácticas / SEO) |
+|---|---|---|
+| Portada | 836 ms | 100 / 100 / 100 |
+| Noticia «Ganadores del concurso de postales navideñas 2026» | 794 ms | 96 / 100 / 100 |
+| Agenda | 971 ms | 100 / 100 / 100 |
+
 ## Qué se ha hecho
 
 ### Octubre de 2026

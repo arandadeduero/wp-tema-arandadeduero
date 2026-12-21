@@ -117,6 +117,15 @@ historial de git.
   línea sin nonce. Fase 2, desde el 2027-01-11: cambiar `aranda_de_duero_csp_header_name()` a `Content-Security-Policy`. WP Super Cache solo
   guarda en la página cacheada las cabeceras de su lista, sin la `-Report-Only`: el filtro `wpsc_known_headers`
   (`aranda_de_duero_csp_cached_headers()`) la añade, y el plugin tiene activado «Almacenar en la caché las cabeceras HTTP».
+  Ajustes tras el primer día de avisos (2026-12-21, unos 290 grupos): `'self'` en `object-src` y `frame-src` para los PDF
+  propios que el bloque «Archivo» incrusta con `<object>`; sin política para usuarios con sesión (`aranda_de_duero_csp_applies()`:
+  la barra de administración y Jetpack cargan de wordpress.com y usan `eval`, y con la política activa se les rompería); y los
+  `[video]` antiguos con enlace de YouTube se pintan como `<iframe>` de `youtube-nocookie` (`wp_video_shortcode_override`),
+  en vez de MediaElement con el script de YouTube en la página. Siguen bloqueados a propósito: Google Signals de Analytics
+  (`google.es`, `doubleclick.net`; se desactiva en GA), `connect.facebook.net` (no está en nuestro HTML: lo inyecta el
+  navegador interno de la app de Facebook al abrir enlaces compartidos allí) e imágenes enlazadas desde otros dominios. El
+  mapa incrustado de las fichas de lugar de My Calendar se quitó borrando la clave de Google Maps en sus ajustes (2026-12-21);
+  quedan los enlaces «ver en Google Maps», que no cargan nada.
 - Código dividido en `inc/`: iconos, patrones, Customizer, eventos, contraste de color, metadatos
   sociales, datos estructurados, Speculation Rules y Jetpack.
 

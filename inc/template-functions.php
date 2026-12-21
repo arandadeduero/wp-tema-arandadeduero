@@ -289,3 +289,36 @@ function aranda_de_duero_field( $name, $source = false ) {
 
 	return get_field( $name, $source );
 }
+
+/**
+ * Old widgets and posts use [video src="https://www.youtube.com/watch?v=…"]: WordPress then plays it with MediaElement,
+ * which loads YouTube's script into our page. Show the privacy-enhanced YouTube player in an iframe instead, as the
+ * block editor does: no YouTube script on our page, and the policy already allows that frame.
+ *
+ * @param string $html Output so far (empty unless another filter answered).
+ * @param array  $attr Shortcode attributes.
+ * @return string
+ */
+function aranda_de_duero_youtube_video_shortcode( $html, $attr ) {
+	if ( '' !== $html ) {
+		return $html;
+	}
+
+	$id = '';
+	foreach ( array( 'src', 'mp4', 'm4v', 'webm', 'ogv', 'flv' ) as $key ) {
+		if ( ! empty( $attr[ $key ] ) && preg_match( '#(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})#', (string) $attr[ $key ], $m ) ) {
+			$id = $m[1];
+			break;
+		}
+	}
+	if ( '' === $id ) {
+		return $html;
+	}
+
+	return sprintf(
+		'<div class="video-embed"><iframe src="%s" title="%s" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>',
+		esc_url( 'https://www.youtube-nocookie.com/embed/' . $id ),
+		esc_attr__( 'Vídeo de YouTube', 'aranda-de-duero' )
+	);
+}
+add_filter( 'wp_video_shortcode_override', 'aranda_de_duero_youtube_video_shortcode', 10, 2 );

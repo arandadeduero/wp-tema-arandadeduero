@@ -5,7 +5,7 @@ defined( 'ABSPATH' ) || exit;
  * Content-Security-Policy for the public site, for now in report-only mode: it blocks nothing, the browser only reports
  * what it would have blocked to /wp-json/aranda-de-duero/v1/csp, and the reports are listed in Tools → "Avisos CSP".
  *
- * Phase 2 (from 2027-01-07, if the reports show nothing that matters): change aranda_de_duero_csp_header_name() to
+ * Phase 2 (from 2027-01-11, if the reports show nothing that matters): change aranda_de_duero_csp_header_name() to
  * 'Content-Security-Policy'. The other security headers (nosniff, Referrer-Policy…) are set by the hosting in Apache.
  *
  * @package Aranda_de_Duero
@@ -29,7 +29,8 @@ function aranda_de_duero_csp_header_name() {
 /**
  * The policy. 'unsafe-inline' because WordPress and its plugins print inline scripts and styles without a nonce. The
  * third parties are the ones the site loads: Google Analytics and Jetpack Stats (only after cookie consent, see
- * aranda_de_duero_stats_only_with_consent()), and YouTube and Google Calendar embeds.
+ * aranda_de_duero_stats_only_with_consent()), and YouTube and Google Calendar embeds. 'self' in frame-src and
+ * object-src for the PDFs that the core File block embeds with <object data="…pdf">.
  *
  * @return string
  */
@@ -41,8 +42,8 @@ function aranda_de_duero_csp_policy() {
 		'img-src'         => "'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://pixel.wp.com",
 		'font-src'        => "'self' data:",
 		'connect-src'     => "'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
-		'frame-src'       => 'https://calendar.google.com https://www.youtube.com https://www.youtube-nocookie.com',
-		'object-src'      => "'none'",
+		'frame-src'       => "'self' https://calendar.google.com https://www.youtube.com https://www.youtube-nocookie.com",
+		'object-src'      => "'self'",
 		'base-uri'        => "'self'",
 		'form-action'     => "'self'",
 		'frame-ancestors' => "'self'",
@@ -58,10 +59,21 @@ function aranda_de_duero_csp_policy() {
 }
 
 /**
+ * Whether this request gets the policy: public pages for visitors only. Logged-in users get the admin bar and Jetpack,
+ * which load from wordpress.com and use eval; with the policy enforced that would break the editors' tools, and their
+ * reports would only be noise. WP Super Cache does not cache pages for logged-in users, so a cached page always has it.
+ *
+ * @return bool
+ */
+function aranda_de_duero_csp_applies() {
+	return ! is_admin() && ! is_user_logged_in();
+}
+
+/**
  * Send the header on the public pages. send_headers does not run for wp-admin, wp-login.php or the REST API.
  */
 function aranda_de_duero_csp_send_header() {
-	if ( is_admin() || headers_sent() ) {
+	if ( ! aranda_de_duero_csp_applies() || headers_sent() ) {
 		return;
 	}
 

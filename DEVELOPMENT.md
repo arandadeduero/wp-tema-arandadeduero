@@ -11,7 +11,8 @@ npm install        # eslint, stylelint, prettier y archiver (el paquete de relea
 ```
 
 Requisitos: PHP 8.3 o superior (el servidor tiene 8.3.36 desde el 2026-10-25 y la CI usa 8.3; el código del tema
-puede usar lo que trae 8.3, pero nada posterior), Node 20 o superior y Composer.
+puede usar lo que trae 8.3, pero nada posterior), Node 26 (el LTS que usa la CI; stylelint 18 también
+admite 22.22.2+ y 24.15+, ver `engines` en `package.json`) y Composer.
 
 **No hay paso de compilación.** Lo que hay en `css/` y `js/` es exactamente lo que se sirve: no hay SCSS, ni
 minificación, ni Autoprefixer en el flujo. Por eso **no hay** PostCSS, cssnano, terser, browser-sync ni `@wordpress/scripts`: se quitaron el
@@ -56,8 +57,8 @@ Cada paquete tiene un motivo; si deja de tenerlo, se quita (mirar antes con `git
 | composer: `phpunit` + `wp_mock` | `test` |
 | composer: `parallel-lint` | `lint:php` |
 
-Las vulnerabilidades que `npm audit` aún señala (8, altas) vienen de dentro de `stylelint` (`braces`, `micromatch`, `picomatch`): sin parche
-publicado, solo afectan a una herramienta que lee nuestro propio CSS y no llegan a producción (`npm audit --omit=dev`: 0).
+Las vulnerabilidades que `npm audit` aún señala (3, moderadas) son una sola: `minimatch` 10 dentro de `archiver` (vía `readdir-glob` 3). `archiver` 8.0.0
+aún no admite la versión corregida (`minimatch` 11); solo afecta al script que hace el zip y no llega a producción (`npm audit --omit=dev`: 0).
 
 ## Antes de abrir un PR
 

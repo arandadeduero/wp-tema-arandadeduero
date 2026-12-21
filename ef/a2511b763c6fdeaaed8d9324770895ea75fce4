@@ -1,0 +1,21 @@
+MEJORAS-OTROS-AYUNTAMIENTOS.md
+  s_73ed1d85b55954::t_43d6764a239b98 169
+MODERNIZATION.md
+  s_73ed1d85b55954::t_ea8a96819fb070 44-45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "efa2511b763c6fdeaaed8d9324770895ea75fce4",
+  "prompts": {},
+  "sessions": {
+    "s_73ed1d85b55954": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7577ad67-0c78-41b4-97a1-533830e0ab94",
+        "model": "unknown"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

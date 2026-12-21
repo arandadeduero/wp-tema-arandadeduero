@@ -1417,8 +1417,9 @@ footer.search-entry-footer {
     color: var(--color-text);
 }
 
-/* My Calendar mete el botón del filtro por categoría en un <p>: sin esto, su margen lo sube por encima del desplegable. */
-.my-calendar-header .mc-categories-switcher p {
+/* My Calendar mete el botón del filtro por categoría en un <p>: sin esto, su margen lo sube por encima del desplegable.
+   Selector más fuerte que `.mc-main.my-calendar p` de my-calendar.css, que carga después. */
+.mc-main .my-calendar-header .mc-categories-switcher p {
     margin: 0;
 }
 

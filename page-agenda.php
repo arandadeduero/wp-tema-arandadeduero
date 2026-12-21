@@ -39,11 +39,21 @@ aranda_de_duero_the_header_image( '' );
 							'tips' => array(
 								array( __( 'Cambia la vista', 'aranda-de-duero' ), __( 'a mes, semana o día, o salta a otra fecha con los selectores.', 'aranda-de-duero' ) ),
 								array( __( 'Pulsa un evento', 'aranda-de-duero' ), __( 'para ver su cartel, la hora y los detalles.', 'aranda-de-duero' ) ),
-								array( __( 'Añádelo a tu calendario', 'aranda-de-duero' ), __( 'con los botones iCal y Google de cada evento.', 'aranda-de-duero' ) ),
+								array( __( 'Filtra por categoría', 'aranda-de-duero' ), __( 'para ver solo cultura, deportes, fiestas…', 'aranda-de-duero' ) ),
 							),
 						)
 					);
 					?>
+
+					<section class="agenda-subscribe" aria-labelledby="agenda-subscribe-title">
+						<h2 id="agenda-subscribe-title" class="agenda-subscribe-title"><?php esc_html_e( 'Lleva la agenda en tu móvil', 'aranda-de-duero' ); ?></h2>
+						<p><?php esc_html_e( 'Suscríbete una vez y los actos aparecerán solos en tu calendario, y se actualizan cuando cambian. Cada evento tiene además sus propios botones iCal y Google.', 'aranda-de-duero' ); ?></p>
+						<ul class="agenda-subscribe-links">
+							<?php foreach ( aranda_de_duero_agenda_subscribe_links() as $aranda_link ) : ?>
+								<li><a class="agenda-subscribe-button<?php echo $aranda_link['primary'] ? '' : ' agenda-subscribe-button--secondary'; ?>" href="<?php echo esc_url( $aranda_link['url'], array( 'http', 'https', 'webcal' ) ); ?>"><?php echo esc_html( $aranda_link['label'] ); ?></a></li>
+							<?php endforeach; ?>
+						</ul>
+					</section>
 
 					<div class="entry-content">
 						<?php the_content(); ?>

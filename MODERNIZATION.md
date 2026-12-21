@@ -120,7 +120,10 @@ historial de git.
   2026-12-21 en modo prueba (`Report-Only`): los navegadores mandan los avisos a `/wp-json/aranda-de-duero/v1/csp`, que
   guarda solo regla, dominio bloqueado y ruta de la página (sin IP ni query string), agrupados, 30 días y 300 grupos como
   mucho; se ven en Herramientas → «Avisos CSP». Lleva `'unsafe-inline'` porque WordPress y los plugins imprimen scripts en
-  línea sin nonce. Fase 2, desde el 2027-01-11: cambiar `aranda_de_duero_csp_header_name()` a `Content-Security-Policy`. WP Super Cache solo
+  línea sin nonce. Desde 2026-12-21 va además una `Content-Security-Policy` que sí bloquea, laxa a propósito
+  (`aranda_de_duero_csp_enforced_policy()`: `default-src * data: blob: 'unsafe-inline' 'unsafe-eval'; base-uri 'self'`): no
+  bloquea nada de lo que la web carga hoy y solo impide un `<base>` a otro sitio; se irá apretando cuando los avisos de la
+  estricta estén limpios. Sustituye a la «fase 2» (pasar la estricta a bloquear). WP Super Cache solo
   guarda en la página cacheada las cabeceras de su lista, sin la `-Report-Only`: el filtro `wpsc_known_headers`
   (`aranda_de_duero_csp_cached_headers()`) la añade, y el plugin tiene activado «Almacenar en la caché las cabeceras HTTP».
   Ajustes tras el primer día de avisos (2026-12-21, unos 290 grupos): `'self'` en `object-src` y `frame-src` para los PDF

@@ -39,6 +39,17 @@ class CspTest extends TestCase {
 		$this->assertStringContainsString( "frame-src 'self' ", $policy );
 	}
 
+	public function test_enforced_policy_allows_everything_the_site_loads_and_only_stops_a_foreign_base() {
+		$policy = aranda_de_duero_csp_enforced_policy();
+
+		// Any host (YouTube scripts in old news, maps, Jetpack…), data:/blob:, inline code and eval keep working.
+		$this->assertStringContainsString( "default-src * data: blob: 'unsafe-inline' 'unsafe-eval'", $policy );
+		$this->assertStringContainsString( "base-uri 'self'", $policy );
+		// Nothing else: a frame-ancestors, form-action or object-src here could break something that works today.
+		$this->assertSame( 2, substr_count( $policy, ';' ) + 1 );
+		$this->assertStringNotContainsString( 'report-uri', $policy );
+	}
+
 	public function test_policy_is_only_for_visitors() {
 		\WP_Mock::userFunction( 'is_admin' )->andReturn( false );
 		\WP_Mock::userFunction( 'is_user_logged_in' )->andReturn( false, true );
@@ -51,6 +62,7 @@ class CspTest extends TestCase {
 		$headers = aranda_de_duero_csp_cached_headers( array( 'Content-Type', 'Content-Security-Policy' ) );
 
 		$this->assertContains( aranda_de_duero_csp_header_name(), $headers );
+		$this->assertContains( 'Content-Security-Policy', $headers );
 		$this->assertContains( 'Content-Type', $headers );
 		$this->assertSame( $headers, array_values( array_unique( $headers ) ) );
 	}

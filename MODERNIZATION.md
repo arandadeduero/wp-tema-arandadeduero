@@ -122,8 +122,10 @@ historial de git.
   la barra de administración y Jetpack cargan de wordpress.com y usan `eval`, y con la política activa se les rompería); y los
   `[video]` antiguos con enlace de YouTube se pintan como `<iframe>` de `youtube-nocookie` (`wp_video_shortcode_override`),
   en vez de MediaElement con el script de YouTube en la página. Siguen bloqueados a propósito: Google Signals de Analytics
-  (`google.es`, `doubleclick.net`; se desactiva en GA), el mapa de Google de las fichas de lugar de My Calendar, el script de
-  Facebook pegado en dos páginas e imágenes enlazadas desde otros dominios.
+  (`google.es`, `doubleclick.net`; se desactiva en GA), `connect.facebook.net` (no está en nuestro HTML: lo inyecta el
+  navegador interno de la app de Facebook al abrir enlaces compartidos allí) e imágenes enlazadas desde otros dominios. El
+  mapa incrustado de las fichas de lugar de My Calendar se quitó borrando la clave de Google Maps en sus ajustes (2026-12-21);
+  quedan los enlaces «ver en Google Maps», que no cargan nada.
 - Código dividido en `inc/`: iconos, patrones, Customizer, eventos, contraste de color, metadatos
   sociales, datos estructurados, Speculation Rules y Jetpack.
 

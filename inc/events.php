@@ -180,3 +180,34 @@ function aranda_de_duero_query_upcoming_events( $limit ) {
 
 	return $upcoming_events;
 }
+
+/**
+ * Links to subscribe to the whole agenda: My Calendar already serves the iCal feed, the page only has to show it.
+ *
+ * `webcal://` makes iPhone, Outlook and other calendar apps subscribe instead of downloading a copy; Google needs the
+ * same address passed in its own `cid` parameter.
+ *
+ * @return array<int, array{label: string, url: string, primary: bool}>
+ */
+function aranda_de_duero_agenda_subscribe_links() {
+	$feed   = home_url( '/feed/my-calendar-ics/' );
+	$webcal = preg_replace( '#^https?://#', 'webcal://', $feed );
+
+	return array(
+		array(
+			'label'   => __( 'Añadir a Google Calendar', 'aranda-de-duero' ),
+			'url'     => 'https://calendar.google.com/calendar/render?cid=' . rawurlencode( $webcal ),
+			'primary' => true,
+		),
+		array(
+			'label'   => __( 'Añadir a iPhone u Outlook', 'aranda-de-duero' ),
+			'url'     => $webcal,
+			'primary' => true,
+		),
+		array(
+			'label'   => __( 'Descargar .ics', 'aranda-de-duero' ),
+			'url'     => $feed,
+			'primary' => false,
+		),
+	);
+}

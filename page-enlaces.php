@@ -77,7 +77,7 @@ $aranda_enlaces = array(
 			'enlaces' => array(
 				array( 'Instagram', 'https://www.instagram.com/biblio.aranda/' ),
 				array( 'Facebook', 'https://www.facebook.com/BiblioAranda' ),
-				array( 'Biblioaranda', 'http://www.linktr.ee/biblioaranda' ),
+				array( 'Biblioaranda', 'https://linktr.ee/biblioaranda' ),
 			),
 		),
 		array(

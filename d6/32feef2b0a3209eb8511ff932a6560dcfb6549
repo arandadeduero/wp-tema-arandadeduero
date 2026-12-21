@@ -1,0 +1,21 @@
+inc/reminders.php
+  s_73ed1d85b55954::t_f88c58b8fd5efd 51
+inc/template-functions.php
+  s_73ed1d85b55954::t_f88c58b8fd5efd 138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d632feef2b0a3209eb8511ff932a6560dcfb6549",
+  "prompts": {},
+  "sessions": {
+    "s_73ed1d85b55954": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7577ad67-0c78-41b4-97a1-533830e0ab94",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

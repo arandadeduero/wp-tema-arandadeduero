@@ -200,6 +200,9 @@ ESLint y Stylelint. PHPUnit sigue en la 9 porque `10up/wp_mock` no soporta la 10
 - **Dependencias de desarrollo mínimas** (2026-10-18): se quitaron `@wordpress/scripts`, `browser-sync`, PostCSS, cssnano, autoprefixer, `postcss-cli` y
   terser (1.145 paquetes, nada los usaba), junto con el script `compile:rtl` (dependía de `rtlcss`, que solo estaba de rebote) y `npm start`. Las
   alertas de seguridad de Dependabot pasan de 17 a las pocas que quedan dentro de `stylelint`. Ver [DEVELOPMENT.md](DEVELOPMENT.md).
+- **stylelint 18 y Node 26** (2026-12-21): stylelint 18 necesita Node 22.22.2+, 24.15+ o 26+ (con Node 20 falla con `union is not a function`). La CI
+  usa el 26, LTS hasta abril de 2029. Se quita `declaration-block-single-line-max-declarations`, que ya no existe en stylelint 18: `prettier/prettier` ya
+  obliga a una declaración por línea.
 - Bootstrap se actualiza sustituyendo `css/bootstrap.min.css` (fichero oficial de `npm pack bootstrap@x.y.z`, carpeta
   `dist/css`) **y** el número de versión de `aranda_de_duero_bootstrap_css()` en `functions.php`.
 

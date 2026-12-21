@@ -1,0 +1,19 @@
+performance.md
+  s_73ed1d85b55954::t_f0103f2845046e 91-118,153-155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ba574473eedf47073648356b1eb646d5c13a8a51",
+  "prompts": {},
+  "sessions": {
+    "s_73ed1d85b55954": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7577ad67-0c78-41b4-97a1-533830e0ab94",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

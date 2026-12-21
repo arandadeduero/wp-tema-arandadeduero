@@ -28,7 +28,8 @@ se minifica o se quiere recarga en vivo, se vuelven a añadir entonces.
 | `composer run phpstan` | Análisis estático, nivel 5 (`phpstan.neon.dist`; la línea base está en `phpstan-baseline.neon`) |
 | `composer run test` | Tests unitarios (PHPUnit + WP_Mock, sin WordPress) |
 | `npm run lint:js` | ESLint sobre `js/` |
-| `npm run lint:css` | Stylelint sobre `css/` |
+| `npm run lint:css` | Stylelint sobre `css/` y `check:bootstrap` (el Bootstrap recortado está al día) |
+| `npm run build:bootstrap` | Regenera `css/bootstrap.theme.min.css`: tras actualizar Bootstrap o usar en el tema una clase suya que falte |
 | `npm run fix:css` | Stylelint con `--fix` |
 | `npm run format` | Prettier sobre `js/` y `css/` |
 | `npm run lint` | `lint:js`, `lint:css` y `lint:php` |
@@ -50,6 +51,7 @@ Cada paquete tiene un motivo; si deja de tenerlo, se quita (mirar antes con `git
 | --- | --- |
 | `eslint`, `@eslint/js`, `globals`, `eslint-config-prettier`, `eslint-plugin-prettier` | `npm run lint:js` (`eslint.config.js`) |
 | `stylelint`, `stylelint-config-standard`, `stylelint-prettier` | `npm run lint:css` (`.stylelintrc.json`) |
+| `postcss` | `npm run build:bootstrap` (ya venía con `stylelint`) |
 | `prettier` | `npm run format` y las reglas de formato de ESLint y Stylelint |
 | `archiver` | `scripts/build-release.js` (el zip) |
 | composer: `phpcs` + `wpcs` + `phpcompatibility-wp` + `dealerdirect` | `lint:wpcs` (`phpcs.xml.dist`, incluye la compatibilidad con PHP 8.3) |

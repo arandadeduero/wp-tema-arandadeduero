@@ -205,7 +205,12 @@ ESLint y Stylelint. PHPUnit sigue en la 9 porque `10up/wp_mock` no soporta la 10
   usa el 26, LTS hasta abril de 2029. Se quita `declaration-block-single-line-max-declarations`, que ya no existe en stylelint 18: `prettier/prettier` ya
   obliga a una declaración por línea.
 - Bootstrap se actualiza sustituyendo `css/bootstrap.min.css` (fichero oficial de `npm pack bootstrap@x.y.z`, carpeta
-  `dist/css`) **y** el número de versión de `aranda_de_duero_bootstrap_css()` en `functions.php`.
+  `dist/css`) y ejecutando `npm run build:bootstrap`.
+- **Bootstrap recortado** (2026-12-21): la web y el editor cargan `css/bootstrap.theme.min.css`, generado por
+  `scripts/build-bootstrap.js` a partir del oficial, que se conserva sin tocar. Se quedan las reglas sin clases, las de
+  las clases que aparecen en el PHP o el JS del tema y las de las familias que puede escribir un editor (`FAMILIES`).
+  `npm run lint:css` falla si el fichero no está al día. Las clases de otras familias (formularios, `modal`, `navbar`…)
+  no tienen estilo en una entrada: si hacen falta, se añaden a `FAMILIES`.
 
 ## SEO y seguridad
 
@@ -216,7 +221,6 @@ ESLint y Stylelint. PHPUnit sigue en la 9 porque `10up/wp_mock` no soporta la 10
 
 ## Pendiente
 
-- Purgar el CSS de Bootstrap (≈233 KB, 31 KB gzip; en 9 páginas medidas solo se usa ~12 % de las reglas).
 - Tema de bloques e Interactivity API para el menú.
 - Quitar del todo Smart Slider cuando la portada ya tenga sus diapositivas (la rama de reserva de `page-home.php` y
   `aranda_de_duero_defer_slider_images()`).

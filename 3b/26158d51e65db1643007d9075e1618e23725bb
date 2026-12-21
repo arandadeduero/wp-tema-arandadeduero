@@ -1,0 +1,23 @@
+tests/MyCalendarStringsTest.php
+  s_73ed1d85b55954::t_52f7973ca89981 12-15
+inc/template-functions.php
+  s_73ed1d85b55954::t_52f7973ca89981 238
+MEJORAS-OTROS-AYUNTAMIENTOS.md
+  s_73ed1d85b55954::t_70c2af36c0cd60 169
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3b26158d51e65db1643007d9075e1618e23725bb",
+  "prompts": {},
+  "sessions": {
+    "s_73ed1d85b55954": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7577ad67-0c78-41b4-97a1-533830e0ab94",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

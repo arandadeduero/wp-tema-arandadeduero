@@ -102,7 +102,6 @@
     --font-family-base: 'Outfit', -apple-system, blinkmacsystemfont, 'Segoe UI', sans-serif;
     --font-size-base: 1rem;
     --font-size-lg: 1.1rem;
-    --font-size-sm: 0.875rem;
     --line-height-base: 1.2;
 
     /* Spacing */
@@ -116,7 +115,6 @@
     /* Border & Radius */
     --border-radius: 3px;
     --border-radius-lg: 5px;
-    --border-width: 1px;
 
     /* Transitions */
     --transition-fast: 150ms ease-in-out;
@@ -413,10 +411,6 @@ html {
 }
 
 @media (width >= 768px) {
-    .astm-search-menu::before {
-        content: none !important;
-    }
-
     .search-field {
         width: 150px;
     }
@@ -832,58 +826,18 @@ footer {
     background-color: var(--color-primary-light);
 }
 
-.footer img {
-    padding-top: 3rem;
-    padding-right: 3rem;
-}
-
 footer i {
     color: var(--color-gray-90);
     margin-top: 5px;
 }
 
 @media (width <= 768px) {
-    #footer-social {
-        text-align: left !important;
-        margin-top: 1rem;
-    }
-}
-
-@media (width <= 768px) {
-    .is-menu.full-width-menu form,
-    .is-menu.sliding form {
-        position: relative;
-        float: left;
-    }
-
     .search-submit {
         display: none;
-    }
-
-    .search-close {
-        position: static;
     }
 }
 
 /** HOME */
-.home-main-section.rounded {
-    border-radius: 0.5em !important;
-    border: 2px solid var(--color-primary);
-}
-
-.home-main-section.rounded a {
-    font-size: 0.5em;
-}
-
-.home-main-section h2,
-.home-main-section p {
-    font-size: 18px;
-}
-
-.category-principal-sections-title {
-    font-size: 18px;
-}
-
 .home-main-news {
     background-color: var(--color-primary-light);
     text-align: left;
@@ -911,25 +865,6 @@ body .mc-main {
 
 .home-main-news .home-main-news-description p {
     margin-top: 1rem;
-}
-
-.category-principal-sections {
-    display: none;
-}
-
-.category-principal-sections-section {
-    box-shadow:
-        0 4px 8px 0 var(--color-black-20),
-        0 6px 20px 0 var(--color-black-19);
-}
-
-.category-principal-sections-title {
-    background-color: var(--color-black-5);
-}
-
-.category-principal-sections-title a:visited {
-    text-decoration: none;
-    color: var(--color-text);
 }
 
 .home-especial-title {
@@ -968,36 +903,6 @@ body .mc-main {
     text-decoration: none;
 }
 
-.home-main-section a:hover {
-    text-decoration: none;
-}
-
-.home-evento-fecha {
-    font-size: 2rem;
-    font-weight: bold;
-    line-height: 1.5rem;
-}
-
-.home-evento-fecha::after {
-    content: '';
-    width: 1px;
-    display: block;
-    background: var(--color-black);
-    margin-left: 11px;
-}
-
-.home-evento-descripcion h4 {
-    font-size: 18px;
-}
-
-.home-evento-descripcion img {
-    /* width:100%;
-    height: 175px; */
-    height: 250px;
-    object-fit: cover;
-    object-position: center;
-}
-
 /* .home-main-news-description h2 {
     font-family: Arial;
 } */
@@ -1034,124 +939,12 @@ body .mc-main {
 
 /** FIN HOME */
 
-/* Ayuntamiento  */
-#menu-ayuntamiento {
-    list-style: none;
-    margin-left: 0;
-    padding-left: 0;
-}
-
-#menu-ayuntamiento > li {
-    font-size: 1.1rem;
-    font-family: Outfit, sans-serif;
-    padding: 0.375rem 0.75rem;
-    margin: 0;
-    border-bottom: var(--color-black-20) 1px solid;
-}
-
-#menu-ayuntamiento > li:hover {
-    background: var(--color-primary-light);
-}
-
-#menu-ayuntamiento > li a,
-#menu-ayuntamiento > li a:hover {
-    text-decoration: none;
-    color: var(--color-text);
-}
-
-#menu-ayuntamiento > li:first-child {
-    border-top: 1px solid var(--color-black-20);
-}
-
 /** Trámites **/
-#menu-tramites {
-    list-style: none;
-    margin-left: 0;
-    padding-left: 0;
-}
-
-#menu-tramites > li {
-    font-size: 1.1rem;
-    font-family: Outfit, sans-serif;
-    padding: 0.375rem 0.75rem;
-    margin: 0;
-    border-bottom: var(--color-black-20) 1px solid;
-}
-
-#menu-tramites > li:hover {
-    background: var(--color-primary-light);
-}
-
-#menu-tramites > li a,
-#menu-tramites > li a:hover {
-    text-decoration: none;
-    color: var(--color-text);
-}
-
 .tramites-table-scroll {
     overflow-x: auto;
 }
 
 /** FIN Trámites **/
-
-/* Villa de Aranda  */
-#menu-la-villa-de-aranda {
-    list-style: none;
-    margin-left: 0;
-    padding-left: 0;
-}
-
-#menu-la-villa-de-aranda > li {
-    font-size: 1.1rem;
-    font-family: Outfit, sans-serif;
-    padding: 0.375rem 0.75rem;
-    margin: 0;
-    border-bottom: var(--color-black-20) 1px solid;
-}
-
-#menu-la-villa-de-aranda > li:hover {
-    background: var(--color-primary-light);
-}
-
-#menu-la-villa-de-aranda > li a,
-#menu-la-villa-de-aranda > li a:hover {
-    text-decoration: none;
-    color: var(--color-text);
-}
-
-#menu-la-villa-de-aranda > li:first-child {
-    border-top: 1px solid var(--color-black-20);
-}
-
-/* Menú noticias  */
-#menu-noticias {
-    list-style: none;
-    margin-left: 0;
-    padding-left: 0;
-}
-
-#menu-noticias > li {
-    font-size: 1.1rem;
-    font-family: Outfit, sans-serif;
-    padding: 0.375rem 0.75rem;
-    margin: 0;
-    border-bottom: var(--color-black-20) 1px solid;
-}
-
-#menu-noticias > li:hover {
-    background: var(--color-primary-light);
-}
-
-#menu-noticias > li a,
-#menu-noticias > li a:hover {
-    text-decoration: none;
-    color: var(--color-text);
-}
-
-#wprmenu_menu_ul {
-    margin-left: 48px !important;
-    margin-bottom: 18px !important;
-}
 
 /* Himno */
 
@@ -1171,20 +964,9 @@ body .mc-main {
     border-radius: 4px;
 }
 
-.himno-imagen-nota-td {
-    width: 7rem;
-    text-align: right;
-    padding-right: 1rem;
-}
-
 /* Fin himno */
 
 /** Página de noticia */
-.single-post .nav-links .btn-primary {
-    background-color: var(--color-primary);
-    border-color: var(--color-primary);
-}
-
 .cabecera_pagina {
     border-bottom: 4px solid var(--color-primary);
     max-height: 192px;
@@ -1193,37 +975,6 @@ body .mc-main {
 }
 
 /** FIN Página de noticia */
-
-/** Widget Actualidad */
-#menu-actualidad {
-    list-style: none;
-    margin-left: 0;
-    padding-left: 0;
-}
-
-#menu-actualidad > li {
-    font-size: 1.1rem;
-    font-family: Outfit, sans-serif;
-    padding: 0.375rem 0.75rem;
-    margin: 0;
-    border-bottom: var(--color-black-20) 1px solid;
-}
-
-#menu-actualidad > li:hover {
-    background: var(--color-primary-light);
-}
-
-#menu-actualidad > li a,
-#menu-actualidad > li a:hover {
-    text-decoration: none;
-    color: var(--color-text);
-}
-
-#menu-actualidad > li:first-child {
-    border-top: 1px solid var(--color-black-20);
-}
-
-/** FIN Widget Actualidad */
 
 /* Widget Área Ciudadana */
 #menu-area-ciudadana {
@@ -1288,54 +1039,6 @@ body .mc-main {
 /* FIN Widget Servicios Municipales */
 
 /* Menú agenda */
-.page-template-page-agenda-php .upcoming-events {
-    list-style: none;
-    margin-left: 0;
-    padding-left: 0;
-}
-
-.page-template-page-agenda-php .upcoming-events > li {
-    font-size: 1.1rem;
-    font-family: Outfit, sans-serif;
-    padding: 0.375rem 0.75rem;
-    margin: 0;
-    border-bottom: var(--color-black-20) 1px solid;
-}
-
-.page-template-page-agenda-php .upcoming-events > li:hover {
-    background: var(--color-primary-light);
-}
-
-.page-template-page-agenda-php .upcoming-events > li a,
-#menu-actualidad > li a:hover {
-    text-decoration: none;
-    color: var(--color-text);
-}
-
-.single-mc-events .upcoming-events {
-    list-style: none;
-    margin-left: 0;
-    padding-left: 0;
-}
-
-.single-mc-events .upcoming-events > li {
-    font-size: 1.1rem;
-    font-family: Outfit, sans-serif;
-    padding: 0.375rem 0.75rem;
-    margin: 0;
-    border-bottom: var(--color-black-20) 1px solid;
-}
-
-.single-mc-events .upcoming-events > li:hover {
-    background: var(--color-primary-light);
-}
-
-.single-mc-events .upcoming-events > li a,
-#menu-actualidad > li a:hover {
-    text-decoration: none;
-    color: var(--color-text);
-}
-
 .end-time.dtend {
     margin-left: 5px;
 }
@@ -1345,10 +1048,6 @@ body .mc-main {
 /** Página de buscador */
 footer.search-entry-footer {
     background-color: var(--color-white);
-}
-
-.search-result {
-    background-color: var(--color-amber-40);
 }
 
 .search-results .entry-summary {
@@ -1373,22 +1072,6 @@ footer.search-entry-footer {
 }
 
 /** FIN Página multimedia */
-
-/** Págia Web Map **/
-.wsp-container a {
-    color: var(--color-primary-accessible);
-}
-
-.wsp-container a:visited {
-    color: var(--color-primary-accessible);
-}
-
-.wsp-container a:hover {
-    color: var(--color-primary-accessible);
-    text-decoration: none;
-}
-
-/** FIN Página Web Map */
 
 /* Calendario Agenda */
 
@@ -1423,18 +1106,9 @@ footer.search-entry-footer {
     margin: 0;
 }
 
-.mc-main .mc_general .event-title,
-.mc-main .mc_general .event-title a {
-    background: var(--color-primary-10) !important;
-}
-
 /* Página Web Map */
 .page-template-page-webmap #primary-menu > li {
     display: block;
-}
-
-.page-template-page-webmap .astm-search-menu {
-    display: none;
 }
 
 .page-template-page-webmap #primary .sub-menu li:hover {
@@ -1462,14 +1136,6 @@ footer.search-entry-footer {
 /* FIN Web Map */
 
 /* Home page theme colors */
-
-.event-link {
-    text-decoration: none;
-}
-
-.event-link:hover {
-    text-decoration: underline;
-}
 
 .banner-streaming-text {
     color: var(--color-red);
@@ -1560,21 +1226,6 @@ h3.event-name {
 
 .event-meta {
     line-height: 1.4;
-}
-
-/* Calendar specifics */
-.small-calendar-text {
-    font-size: 0.75rem;
-}
-
-.small-calendar-text th,
-.small-calendar-text td {
-    padding: 2px !important;
-    text-align: center;
-}
-
-.bg-warning {
-    background-color: var(--color-amber) !important; /* The gold/yellow highlight on day 22 */
 }
 
 /*
@@ -1829,8 +1480,7 @@ h3.event-name {
     padding: 4rem 0 2rem;
 }
 
-.footer-about h2,
-.footer-about h4 {
+.footer-about h2 {
     color: var(--color-white);
     margin-bottom: 1rem;
     font-weight: 600;
@@ -1858,8 +1508,7 @@ h3.event-name {
     font-size: 2.5rem;
 }
 
-.footer-main h3,
-.footer-main h5 {
+.footer-main h3 {
     color: var(--color-white);
     margin-bottom: 1rem;
     font-weight: 600;
@@ -2004,11 +1653,6 @@ textarea:focus {
     }
 }
 
-/* Event height CSS variable support */
-.home-evento-fecha::after {
-    height: var(--event-height, 48px);
-}
-
 .footer-links a:hover {
     color: var(--color-primary) !important;
     padding-left: 5px;
@@ -2080,7 +1724,6 @@ textarea:focus {
     box-shadow: 0 5px 15px var(--color-primary-40);
 }
 
-.social-icon i,
 .social-icon svg {
     color: var(--color-white);
 }
@@ -2175,11 +1818,6 @@ textarea:focus {
 
 .old-post-disclaimer strong {
     color: var(--color-brown);
-}
-
-.old-post-disclaimer i {
-    flex-shrink: 0;
-    margin-right: 0.75rem;
 }
 
 .old-post-disclaimer .old-post-disclaimer-icon {

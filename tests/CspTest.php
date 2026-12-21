@@ -32,6 +32,14 @@ class CspTest extends TestCase {
 		$this->assertDoesNotMatchRegularExpression( '/\.comhttps/', $policy );
 	}
 
+	public function test_wp_super_cache_keeps_the_policy_header_in_cached_pages() {
+		$headers = aranda_de_duero_csp_cached_headers( array( 'Content-Type', 'Content-Security-Policy' ) );
+
+		$this->assertContains( aranda_de_duero_csp_header_name(), $headers );
+		$this->assertContains( 'Content-Type', $headers );
+		$this->assertSame( $headers, array_values( array_unique( $headers ) ) );
+	}
+
 	public function test_a_report_keeps_only_the_rule_the_host_and_the_path() {
 		$summary = aranda_de_duero_csp_summarize(
 			$this->report(

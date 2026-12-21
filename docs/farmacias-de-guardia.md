@@ -8,7 +8,7 @@ Plantilla `page-farmacias.php`, lógica en `inc/pharmacies.php` y datos en `data
 | Cuándo | Qué hacer | Quién |
 |---|---|---|
 | Una vez, tras el primer despliegue | Crear la página `farmacia-de-guardia` con la plantilla «Plantilla Farmacias de guardia» y enlazarla | Quien edita WordPress |
-| Solo si se reactiva una caché de página | Excluir esa página de la caché (hoy Cache Enabler está desactivado y no hace falta) | Quien administra el servidor |
+| Hecho el 2026-12-21 | `/farmacia-de-guardia/` excluida de WP Super Cache («URI rechazadas»). La portada sí se cachea: su tarjeta puede tardar hasta ~40 min en cambiar tras las 9:50 | Quien administra WordPress |
 | Cada diciembre | Crear `data/farmacias/<año siguiente>.json` y subir el tema completo | Informática |
 | Cuando cambie una farmacia (dirección, teléfono, cierre, apertura) | Editar `data/farmacias/catalogo.json` y subir el tema | Informática |
 
@@ -42,9 +42,9 @@ con el Colegio que se puede publicar en la web municipal.
 1. `npm run release`, subir **el tema completo** a WordPress.
 2. *Páginas → Añadir nueva*: título «Farmacia de guardia», dirección `farmacia-de-guardia` (la tarjeta de «Accesos frecuentes» de la portada busca la página por esa dirección y solo sale si está publicada), plantilla **Plantilla Farmacias de guardia** (panel «Página»), y publicar. El contenido del editor sale al final de la página, tras los datos.
 3. Enlazarla donde convenga: *Apariencia → Menús* o una tarjeta de «Accesos frecuentes» (esto último es una decisión de contenido).
-4. Caché de página: hoy no hay (Cache Enabler está desactivado desde 2026-10-25). Si se reactiva, hay que excluir la URL
-   `/farmacia-de-guardia/` y la portada, porque la tarjeta de la portada y la página imprimen la farmacia de hoy y, con la página en
-   caché, enseñarían la de ayer hasta que caduque.
+4. Caché de página: WP Super Cache desde 2026-12-21, con `/farmacia-de-guardia/` excluida. La portada se cachea 30 min (limpieza
+   cada 10): tras el cambio de guardia de las 9:50 su tarjeta puede enseñar la farmacia anterior hasta ~40 min. Si eso molesta,
+   bajar la vida de la caché en *Ajustes → WP Super Cache → Avanzado* o excluir la portada (se pierde casi toda la mejora).
 5. Comprobar en la web publicada: la farmacia de hoy, que el teléfono es un enlace, la tabla de los próximos días y el
    listado de las 12 farmacias, en escritorio y móvil.
 

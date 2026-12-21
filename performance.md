@@ -80,6 +80,8 @@ Otras páginas, ya con todo (móvil):
 - **Elementor fuera** de la única página que lo usaba (`/enlaces-de-interes/`).
 - **PHP 7.4 → 8.3** en el servidor (2026-10-25, Viavox). TTFB medido después: 0,28-0,36 s; no hay medida anterior.
 - **Cache Enabler desactivado** (2026-10-25). No hay caché de página.
+- **WP Super Cache** (2026-12-21): caché de página en modo Sencillo, 30 min. TTFB medido con `curl` desde Madrid, media de 3:
+  portada 337 → 167 ms, noticia 295 → 166 ms, agenda 496 → 167 ms; `/farmacia-de-guardia/` (excluida) sigue en ~300 ms.
 
 ### Diciembre de 2026
 
@@ -91,6 +93,8 @@ Otras páginas, ya con todo (móvil):
 - Resultado: −46 % de peso de imágenes en móvil y −41 % en escritorio; LCP de 1077 a 836 ms en móvil.
 
 ## Pendiente
+
+- **Caché de objetos** (Redis o Memcached): la recomienda Salud del sitio; depende de que Viavox la ofrezca.
 
 - **CSS de Bootstrap** (≈ 233 KB, 31 KB gzip): solo se usa ~12 % de las reglas. Es lo que más retrasa el primer pintado.
 - **Cabeceras de caché del navegador** para estáticos (`Cache-Control`/`Expires`): van en el `.htaccess`, el tema no puede

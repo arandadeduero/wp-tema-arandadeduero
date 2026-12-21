@@ -10,7 +10,8 @@ Qué se ha hecho para que la web cargue más rápido y con qué resultado. El de
 | Antes de empezar (oct. 2026) | 4,2 s | 3,7 s | 89 | 5,8 MB | medida citada por el usuario |
 | 2026-10-18 | ≈ 2,9 s | 2,08 s | 46 | 4,9 MB (96 % imágenes) | medida propia |
 | 2026-12-20, antes de WebP | 1077 ms | — | — | ≈ 3,6 MB (imágenes 3123 KB) | medida propia |
-| 2026-12-21, final | 836 ms | 1,30 s | — | 2,16 MB (imágenes 1701 KB) | medida propia |
+| 2026-12-21, final | 836 ms | 1,30 s | 58 | 2,16 MB (imágenes 1701 KB) | medida propia |
+| **Mejora desde el principio** | **−80 % (5× más rápido)** | **−65 % (2,8× más rápido)** | **−35 % (1,5× menos)** | **−63 % (2,7× menos)** | |
 
 Condiciones: Chrome DevTools, móvil emulado (412 × 915), red Fast 4G, CPU 4× más lenta, sin caché y sin sesión
 iniciada. En escritorio (1350 × 940) el LCP pasó de 598 a 484 ms y las imágenes de 1875 a 1105 KB el 2026-12-21.
@@ -30,16 +31,16 @@ Cómo leerlas:
 
 Mismas condiciones que arriba. Cada columna añade un cambio a la anterior.
 
-| Medida | Antes | + WebP (PR #163) | + jQuery al pie (PR #164) | Mejora total |
+| Medida | Antes | + WebP (PR #163) | + jQuery al pie (PR #164) | Mejora total (% y ×) |
 |---|---|---|---|---|
-| LCP móvil | 1077 ms | 954 ms | 836–910 ms | −15 a −22 % |
-| LCP escritorio | 598 ms | 554 ms | 484 ms | −19 % |
-| Imágenes, móvil | 3123 KB (30) | 1701 KB | 1701 KB | **−46 %** |
-| Imágenes, escritorio | 1875 KB (30) | 1105 KB | 1105 KB | **−41 %** |
-| Ahorro de imagen que aún propone Chrome, móvil | 1,1 MB | 567 KB | 567 KB | −49 % |
-| JS que bloquea el primer pintado | jquery + jquery-migrate | igual | ninguno | −100 % |
-| Evento `load`, móvil | 1788 ms | 2709 ms | 1434 ms | −20 % |
-| Transferido en total, móvil | ≈ 3,6 MB (estimado) | — | 2156 KB (58 peticiones) | ≈ −40 % |
+| LCP móvil | 1077 ms | 954 ms | 836–910 ms | −15 a −22 % (1,2–1,3× más rápido) |
+| LCP escritorio | 598 ms | 554 ms | 484 ms | −19 % (1,2× más rápido) |
+| Imágenes, móvil | 3123 KB (30) | 1701 KB | 1701 KB | **−46 % (1,8× menos)** |
+| Imágenes, escritorio | 1875 KB (30) | 1105 KB | 1105 KB | **−41 % (1,7× menos)** |
+| Ahorro de imagen que aún propone Chrome, móvil | 1,1 MB | 567 KB | 567 KB | −49 % (1,9× menos) |
+| JS que bloquea el primer pintado | jquery + jquery-migrate | igual | ninguno | −100 % (2 → 0 ficheros) |
+| Evento `load`, móvil | 1788 ms | 2709 ms | 1434 ms | −20 % (1,25× más rápido) |
+| Transferido en total, móvil | ≈ 3,6 MB (estimado) | — | 2156 KB (58 peticiones) | ≈ −40 % (≈ 1,7× menos) |
 | CLS | 0 | 0 | 0 | = |
 
 - Las imágenes más pesadas antes del cambio eran PNG de capturas y banners: `portada-navidad-768x557.png` (502 KB),

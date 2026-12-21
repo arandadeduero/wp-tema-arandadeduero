@@ -41,6 +41,8 @@ historial de git.
   pintan, Ivory Search, WP Responsive Menu, WP Sitemap Page) y de `style.css` las declaraciones que siempre ganaba otra regla posterior con el mismo selector. **Dependencia:** muchas
   de esas declaraciones las cubre ahora solo el *Reboot* de Bootstrap (`body`, `p`, `a`, `button`, `sub`, `[hidden]`, `*`…): si se recorta Bootstrap, el Reboot se conserva entero.
   De `js/aranda-de-duero.js` salen las tres funciones que buscaban elementos de esa portada antigua y del buscador retirado.
+- **Agenda con estilo propio** (2026-12-22): el calendario se viste solo desde `css/aranda-de-duero.css`. **Depende de dos ajustes de My Calendar:** *Design* con el estilo `inherit.css` (vacío) y, en *Categorías*,
+  «Hide category colors». Con otros valores el plugin vuelve a imprimir sus colores con `!important`. Una categoría nueva sale en azul hasta que se le asigne color en el CSS.
 - **Regla: no CSS inline.** Todo el CSS va en `css/aranda-de-duero.css`: nada de `style=""` en las plantillas ni de `<style>` en el HTML. Los colores del Customizer y de la cabecera solo imprimen variables `--aranda-*` en `:root` (`inc/customizer-css.php`, `inc/custom-header.php`) y las reglas están en el fichero. Bootstrap carga después: refuerza el selector en vez de recurrir a `style=`.
 
 ## Portada, listados y páginas

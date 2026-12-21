@@ -162,7 +162,7 @@ aranda_de_duero_the_header_image( '' );
 			<div class="col">
 				<div class="card h-100 shadow-sm position-relative">
 					<div class="card-body p-3">
-						<a href="<?php echo esc_url( content_url( '/uploads/2026/06/pdt-Doc-Anexa-9-Asunto-Cambio-de-calificación.pdf' ) ); ?>" class="stretched-link text-decoration-none" target="_blank" rel="noopener">📄 Documento 9 - Propuesta política de cambio de calificación<?php aranda_de_duero_the_new_tab_notice(); ?></a>
+						<a href="<?php /* The uploaded file name spells «ó» as o + combining accent. */ echo esc_url( content_url( '/uploads/2026/06/pdt-Doc-Anexa-9-Asunto-Cambio-de-calificacio%CC%81n.pdf' ) ); ?>" class="stretched-link text-decoration-none" target="_blank" rel="noopener">📄 Documento 9 - Propuesta política de cambio de calificación<?php aranda_de_duero_the_new_tab_notice(); ?></a>
 					</div>
 				</div>
 			</div>

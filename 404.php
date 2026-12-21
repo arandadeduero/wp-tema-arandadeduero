@@ -113,7 +113,7 @@ aranda_de_duero_the_header_image( '' );
 					<div class="recent-content mb-4">
 						<h2 class="h3 mb-4">Contenidos recientes que podrían interesarte</h2>
 						<div>
-							<?php the_widget( 'WP_Widget_Recent_Posts', 'number=5' ); ?>
+							<?php the_widget( 'WP_Widget_Recent_Posts', array( 'number' => 5 ) ); ?>
 						</div>
 					</div>
 

@@ -133,7 +133,7 @@ $query = aranda_de_duero_content(
 				$image_sizes = ( 0 === $count ) ? '(min-width: 768px) 500px, calc(100vw - 140px)' : '(min-width: 992px) 200px, (min-width: 768px) 260px, calc(100vw - 140px)';
 
 				// Open row for first item or every 4 items after first
-				if ( 0 === $count || ( $count > 0 && 0 === ( $count - 1 ) % 4 ) ) {
+				if ( 0 === $count || ( 0 === ( $count - 1 ) % 4 ) ) {
 					echo '<div class="row">';
 				}
 
@@ -225,7 +225,7 @@ $query = aranda_de_duero_content(
 				?>
 				<?php
 				// Close row after first item or every 4 items after first, or at end
-				if ( 0 === $count || ( $count > 0 && 3 === ( $count - 1 ) % 4 ) || $query->current_post === $query->post_count - 1 ) {
+				if ( 0 === $count || ( 3 === ( $count - 1 ) % 4 ) || $query->current_post === $query->post_count - 1 ) {
 					echo '</div>'; // close row
 				}
 				?>

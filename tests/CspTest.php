@@ -32,6 +32,21 @@ class CspTest extends TestCase {
 		$this->assertDoesNotMatchRegularExpression( '/\.comhttps/', $policy );
 	}
 
+	public function test_own_pdfs_can_be_embedded() {
+		$policy = aranda_de_duero_csp_policy();
+
+		$this->assertStringContainsString( "object-src 'self'", $policy );
+		$this->assertStringContainsString( "frame-src 'self' ", $policy );
+	}
+
+	public function test_policy_is_only_for_visitors() {
+		\WP_Mock::userFunction( 'is_admin' )->andReturn( false );
+		\WP_Mock::userFunction( 'is_user_logged_in' )->andReturn( false, true );
+
+		$this->assertTrue( aranda_de_duero_csp_applies() );
+		$this->assertFalse( aranda_de_duero_csp_applies() );
+	}
+
 	public function test_wp_super_cache_keeps_the_policy_header_in_cached_pages() {
 		$headers = aranda_de_duero_csp_cached_headers( array( 'Content-Type', 'Content-Security-Policy' ) );
 

@@ -101,12 +101,13 @@ class PerformanceTest extends TestCase {
 		$this->assertConditionsMet();
 	}
 
-	public function test_jpeg_and_png_sizes_are_saved_as_webp_and_gif_is_left_alone() {
+	public function test_jpeg_png_and_heic_sizes_are_saved_as_webp_and_gif_is_left_alone() {
 		$this->assertSame(
 			array(
 				'image/gif'  => 'image/gif',
 				'image/jpeg' => 'image/webp',
 				'image/png'  => 'image/webp',
+				'image/heic' => 'image/webp',
 			),
 			aranda_de_duero_webp_subsizes( array( 'image/gif' => 'image/gif' ) )
 		);
@@ -117,6 +118,7 @@ class PerformanceTest extends TestCase {
 			array(
 				'image/jpeg' => 'image/webp',
 				'image/png'  => 'image/webp',
+				'image/heic' => 'image/webp',
 			),
 			aranda_de_duero_webp_subsizes( null )
 		);

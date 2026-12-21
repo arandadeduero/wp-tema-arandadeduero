@@ -1,0 +1,23 @@
+inc/author.php
+  s_73ed1d85b55954::t_ac8e37af2c4ffe 66-92
+tests/AuthorTest.php
+  s_73ed1d85b55954::t_ac8e37af2c4ffe 22-39,51
+MODERNIZATION.md
+  s_73ed1d85b55954::t_f0c320ee310842 121-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "21db77b622ccf37dcd83e01aca8f7b4c8973bdd8",
+  "prompts": {},
+  "sessions": {
+    "s_73ed1d85b55954": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7577ad67-0c78-41b4-97a1-533830e0ab94",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

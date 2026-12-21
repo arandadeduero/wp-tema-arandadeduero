@@ -88,6 +88,34 @@ Portada en Chrome, 5 pasadas (móvil, Fast 4G, CPU 4×, sin caché del navegador
 - Tests del tema: 276, todos en verde (incluido el del filtro `wpsc_known_headers`); phpcs, phpstan, ESLint y stylelint sin
   errores.
 
+## Tras recortar el CSS (2026-12-22, PR #183 a #186)
+
+CSS sobrante fuera, Bootstrap recortado (31 → 13,7 KB gzip), dashicons (35 KB) solo en la agenda y agenda nueva. Mismas
+condiciones, en una ventana aislada y sin sesión. «Antes» es del 2026-12-21, ya con WP Super Cache:
+
+| Portada | Antes | Después | Diferencia |
+|---|---|---|---|
+| LCP móvil, mediana | 856 ms (5 pasadas) | 927 ms (6 pasadas: 873, 917, 921, 933, 978 y 1467) | dentro de la variación |
+| LCP escritorio, sin limitar la red | 319 ms (1 pasada) | 308 ms (272, 308 y 320) | igual |
+| TTFB móvil | 166 ms | 166 ms | = |
+| CLS | 0 | 0 | = |
+| Imágenes, móvil | 1701 KB (30) | 1701 KB (30) | = |
+
+- **No hay mejora medible del LCP** con Fast 4G: lo que pesa es descargar la imagen, no el CSS. En las pruebas en local
+  con Slow 4G sí bajaba (Bootstrap: 2868 → 2784 ms; dashicons: 2880 → 2632 ms).
+- El peso total no se compara: depende de cuántos vídeos del carrusel dé tiempo a cargar durante la medida.
+- Usuarios reales (CrUX, p75), sin cambios todavía: LCP 1,30 s, INP 198 ms en móvil y 55 ms en escritorio.
+
+| Página (móvil) | LCP el 2026-12-21, sin caché de página | LCP ahora | Lighthouse (accesibilidad / buenas prácticas / SEO) |
+|---|---|---|---|
+| Portada | 836 ms | 927 ms | 100 / 100 / 100 |
+| Noticia «Ganadores del concurso de postales navideñas 2026» | 794 ms | 615 ms | 100 / 100 / 100 (antes 96 en accesibilidad) |
+| Agenda | 971 ms | 714 ms | 100 / 100 / 100 |
+
+- Noticia y agenda son de una sola pasada, y su mejora junta la caché de página y el CSS: no se puede repartir.
+- La agenda dio 96 en accesibilidad en la primera pasada: al ocultar los días pasados en móvil quedaban filas vacías.
+  Corregido y desplegado el mismo día (PR #188).
+
 ## Qué se ha hecho
 
 ### Octubre de 2026
@@ -122,18 +150,17 @@ Portada en Chrome, 5 pasadas (móvil, Fast 4G, CPU 4×, sin caché del navegador
   - las 484 imágenes de 2026 y las de la portada se regeneraron;
   - las noticias antiguas recuperan el `srcset` sin tocar su texto.
 - **jQuery al pie y sin jQuery Migrate** (PR #164): ya no bloquea el primer pintado.
-- Resultado: −46 % de peso de imágenes en móvil y −41 % en escritorio; LCP de 1077 a 836 ms en móvil.
+- **CSS recortado** (PR #183 a #185, 2026-12-22): sin reglas sobrantes, Bootstrap solo con lo que se usa y dashicons solo
+  en la agenda.
+- Resultado de WebP y jQuery: −46 % de peso de imágenes en móvil y −41 % en escritorio; LCP de 1077 a 836 ms en móvil.
 
 ## Pendiente
 
 - **Caché de objetos** (Redis o Memcached): la recomienda Salud del sitio; depende de que Viavox la ofrezca.
 
-- **CSS de Bootstrap** (≈ 233 KB, 31 KB gzip): solo se usa ~12 % de las reglas. Es lo que más retrasa el primer pintado.
 - **Cabeceras de caché del navegador** para estáticos (`Cache-Control`/`Expires`): van en el `.htaccess`, el tema no puede
   ponerlas.
 - **Imágenes de 2025 y anteriores** (~10.500) siguen en JPG/PNG. Funcionan, solo pesan más; regenerarlas son unas
   17 h de servidor y no compensa.
 - **Imágenes recortadas en WordPress** (`-e17…` en el nombre) siguen sirviendo su JPG.
 - **GIF y carteles de eventos** grandes (hasta 900 KB): dependen de cómo se suban.
-- **Color de enlaces del Personalizador** (`#1e73be`): cambiarlo a `#0073ad` devuelve el 100 de accesibilidad en las
-  noticias.

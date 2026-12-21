@@ -280,6 +280,46 @@ function aranda_de_duero_content_image_to_webp( $filtered_image, $context, $atta
 add_filter( 'wp_content_img_tag', 'aranda_de_duero_content_image_to_webp', 10, 3 );
 
 /**
+ * Point what is left in a content <img> (src and srcset) at the WebP file next to it, when there is one on disk.
+ *
+ * The filter above needs the wp-image-N class to find the attachment. Old posts and widgets also have images without
+ * it, or pasted with a size that no longer is in the metadata, while regeneration left `foto.webp` beside `foto.jpg`.
+ * Only files in our uploads folder whose .webp twin exists are swapped, so nothing can point at a missing file.
+ * Post content is not edited.
+ *
+ * @param mixed $filtered_image The <img> tag.
+ * @return mixed
+ */
+function aranda_de_duero_content_image_sibling_webp( $filtered_image ) {
+	if ( ! is_string( $filtered_image ) || ! preg_match( '/\.(?:jpe?g|png)\b/i', $filtered_image ) ) {
+		return $filtered_image;
+	}
+
+	$uploads = wp_get_upload_dir();
+	if ( empty( $uploads['baseurl'] ) || empty( $uploads['basedir'] ) ) {
+		return $filtered_image;
+	}
+
+	// The same address may come as https or http, or without the scheme; the path after the uploads folder is what counts.
+	$base    = preg_replace( '#^https?:#', '', untrailingslashit( $uploads['baseurl'] ) );
+	$pattern = '#(?:https?:)?' . preg_quote( $base, '#' ) . '/([^"\s,]+?)\.(?:jpe?g|png)(?=["\s,])#i';
+
+	return preg_replace_callback(
+		$pattern,
+		function ( $m ) use ( $uploads ) {
+			$relative = $m[1];
+			if ( str_contains( $relative, '..' ) || ! file_exists( $uploads['basedir'] . '/' . $relative . '.webp' ) ) {
+				return $m[0];
+			}
+
+			return substr( $m[0], 0, strrpos( $m[0], '.' ) ) . '.webp';
+		},
+		$filtered_image
+	);
+}
+add_filter( 'wp_content_img_tag', 'aranda_de_duero_content_image_sibling_webp', 11 );
+
+/**
  * On the public site, print jQuery in the footer and without jQuery Migrate.
  *
  * WordPress prints jQuery in the <head>, where it blocks the first paint, but on the public pages only footer scripts

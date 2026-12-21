@@ -99,6 +99,10 @@ historial de git.
   `src` por el WebP del mismo ancho y alto (o por el fichero principal) y vuelve a pedir el `srcset`, sin editar las noticias.
   Regenerate Thumbnails se usa con «no borrar miniaturas» y «no tocar las entradas», así que los ficheros viejos siguen
   sirviendo.
+- Ese filtro necesita la clase `wp-image-N` correcta. Hay entradas y widgets con imágenes sin ella o con la de otra imagen
+  (los logos de partidos de `/corporacion-municipal/` llevan la clase del GIF del PSOE). Un segundo filtro
+  (`aranda_de_duero_content_image_sibling_webp`, prioridad 11) cambia en `src` y `srcset` cada `.jpg`/`.png` de nuestra
+  carpeta de subidas por el `.webp` del mismo nombre **si ese fichero existe en el disco**; si no, lo deja igual.
 - Regeneración hecha el 2026-12-21: todas las imágenes JPEG/PNG subidas en 2026 y las de la portada de años
   anteriores (carrusel, logos, iconos de «Especiales») están en WebP. Con 1 s entre imágenes Wordfence no bloqueó nada; el
   servidor tarda ~6 s por imagen y un PNG grande dio un 502 de la pasarela aunque terminó. Las de 2025 y antes (~10.500)

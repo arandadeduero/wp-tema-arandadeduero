@@ -543,9 +543,8 @@ function aranda_de_duero_customizer_settings( $wp_customize ) {
 				$wp_customize,
 				$setting_id,
 				array(
-					'label'    => $setting_args['label'],
-					'section'  => 'aranda_de_duero_options',
-					'settings' => $setting_id,
+					'label'   => $setting_args['label'],
+					'section' => 'aranda_de_duero_options',
 				)
 			)
 		);

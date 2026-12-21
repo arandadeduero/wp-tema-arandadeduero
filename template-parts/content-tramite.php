@@ -32,8 +32,8 @@
 	<div class="entry-content">
 		<!-- Taxonomias  -->
 		<?php
-			$concejalias = wp_get_post_terms( $post->ID, 'concejalia' );
-			$categorias  = wp_get_post_terms( $post->ID, 'categoria_tramite' );
+			$concejalias = wp_get_post_terms( get_the_ID(), 'concejalia' );
+			$categorias  = wp_get_post_terms( get_the_ID(), 'categoria_tramite' );
 		?>
 		<table class="table table-responsive-md table-striped">
 			<tbody>

@@ -1,57 +1,37 @@
 parameters:
 	ignoreErrors:
 		-
-			message: "#^Parameter \\#2 \\$instance of function the_widget expects array, string given\\.$#"
-			count: 1
-			path: "404.php"
-
-		-
-			message: "#^Parameter \\#3 \\$args of class WP_Customize_Color_Control constructor expects array\\{instance_number\\?\\: int, manager\\?\\: WP_Customize_Manager, id\\?\\: string, settings\\?\\: array, setting\\?\\: string, capability\\?\\: string, priority\\?\\: int, section\\?\\: string, \\.\\.\\.\\}, array\\{label\\: 'Color de fondo'\\|'Color de fondo de…'\\|'Color de los…'\\|'Color de los enlaces'\\|'Color de texto de…'\\|'Color del texto', section\\: 'aranda_de_duero…', settings\\: 'aranda_de_duero…'\\} given\\.$#"
-			count: 1
-			path: functions.php
-
-		-
-			message: "#^Property WP_Customize_Manager\\:\\:\\$selective_refresh \\(WP_Customize_Selective_Refresh\\) in isset\\(\\) is not nullable\\.$#"
-			count: 1
-			path: inc/customizer.php
-
-
-		-
-			message: "#^Comparison operation \"\\>\" between int\\<1, max\\> and 0 is always true\\.$#"
-			count: 2
-			path: page-home.php
-
-		-
-			message: "#^Unreachable statement \\- code above always terminates\\.$#"
-			count: 1
-			path: template-parts/post-card-list.php
-
-		-
-			message: "#^While loop condition is always true\\.$#"
-			count: 1
-			path: template-parts/post-card-list.php
-
-		-
-			message: "#^Unreachable statement \\- code above always terminates\\.$#"
-			count: 2
-			path: template-parts/term-posts.php
-
-		-
-			message: "#^While loop condition is always true\\.$#"
-			count: 2
-			path: template-parts/term-posts.php
-
-		-
-			message: "#^Unreachable statement \\- code above always terminates\\.$#"
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
 			count: 1
 			path: taxonomy-tema.php
 
 		-
-			message: "#^While loop condition is always true\\.$#"
+			message: '#^While loop condition is always true\.$#'
+			identifier: while.alwaysTrue
 			count: 1
 			path: taxonomy-tema.php
 
 		-
-			message: "#^Variable \\$post might not be defined\\.$#"
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: template-parts/post-card-list.php
+
+		-
+			message: '#^While loop condition is always true\.$#'
+			identifier: while.alwaysTrue
+			count: 1
+			path: template-parts/post-card-list.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
 			count: 2
-			path: template-parts/content-tramite.php
+			path: template-parts/term-posts.php
+
+		-
+			message: '#^While loop condition is always true\.$#'
+			identifier: while.alwaysTrue
+			count: 2
+			path: template-parts/term-posts.php

@@ -45,6 +45,10 @@ aranda_de_duero_the_header_image( '' );
 					);
 					?>
 
+					<div class="entry-content">
+						<?php the_content(); ?>
+					</div><!-- .entry-content -->
+
 					<section class="agenda-subscribe" aria-labelledby="agenda-subscribe-title">
 						<h2 id="agenda-subscribe-title" class="agenda-subscribe-title"><?php esc_html_e( 'Lleva la agenda en tu móvil', 'aranda-de-duero' ); ?></h2>
 						<p><?php esc_html_e( 'Suscríbete una vez y los actos aparecerán solos en tu calendario, y se actualizan cuando cambian. Cada evento tiene además sus propios botones iCal y Google.', 'aranda-de-duero' ); ?></p>
@@ -54,10 +58,6 @@ aranda_de_duero_the_header_image( '' );
 							<?php endforeach; ?>
 						</ul>
 					</section>
-
-					<div class="entry-content">
-						<?php the_content(); ?>
-					</div><!-- .entry-content -->
 
 					<?php if ( get_edit_post_link() ) : ?>
 						<footer class="entry-footer">

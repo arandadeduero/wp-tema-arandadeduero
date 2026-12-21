@@ -235,6 +235,7 @@ function aranda_de_duero_whistleblower_url() {
 function aranda_de_duero_my_calendar_strings( $translation, $text ) {
 	$overrides = array(
 		'Clear Filters' => 'Quitar filtros',
+		'Filter'        => 'Filtrar',
 	);
 
 	if ( $translation === $text && isset( $overrides[ $text ] ) ) {

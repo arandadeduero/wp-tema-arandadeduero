@@ -9,6 +9,10 @@ class MyCalendarStringsTest extends TestCase {
 		$this->assertSame( 'Quitar filtros', aranda_de_duero_my_calendar_strings( 'Clear Filters', 'Clear Filters' ) );
 	}
 
+	public function test_untranslated_filter_button_is_put_in_spanish() {
+		$this->assertSame( 'Filtrar', aranda_de_duero_my_calendar_strings( 'Filter', 'Filter' ) );
+	}
+
 	public function test_a_translation_from_the_plugin_wins() {
 		$this->assertSame( 'Borrar filtros', aranda_de_duero_my_calendar_strings( 'Borrar filtros', 'Clear Filters' ) );
 	}

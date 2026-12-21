@@ -56,6 +56,38 @@ Otras páginas, ya con todo (móvil):
 | Noticia «Ganadores del concurso de postales navideñas 2026» | 794 ms | 96 / 100 / 100 |
 | Agenda | 971 ms | 100 / 100 / 100 |
 
+## Caché de página con WP Super Cache (2026-12-21, PR #170)
+
+TTFB con `curl` desde Madrid (media de 3 pasadas por página, la caché ya llena):
+
+| Página | Sin caché | Con WP Super Cache | Mejora |
+|---|---|---|---|
+| Portada | 337 ms | 167 ms | **−50 % (2,0× más rápido)** |
+| Noticia | 295 ms | 166 ms | −44 % (1,8×) |
+| Agenda | 496 ms | 167 ms | **−66 % (3,0×)** |
+| `/farmacia-de-guardia/` (excluida a propósito) | 302 ms | 301 ms | = |
+
+Portada en Chrome, 5 pasadas (móvil, Fast 4G, CPU 4×, sin caché del navegador):
+
+| Pasada | TTFB | LCP | Retraso de pintado |
+|---|---|---|---|
+| 1 | 166 ms | 856 ms | 169 ms |
+| 2 | 166 ms | 775 ms | 167 ms |
+| 3 | 166 ms | 784 ms | 173 ms |
+| 4 | 166 ms | 1116 ms | 514 ms |
+| 5 | 166 ms | 2344 ms | 1739 ms |
+| **Mediana** | **166 ms** (antes 254 ms, −35 %) | **856 ms** (antes 836 ms: igual) | |
+
+- El TTFB sale idéntico en las 5 pasadas: el HTML viene del fichero guardado, sin PHP ni base de datos.
+- En laboratorio el LCP no cambia: el servidor ya respondía rápido desde aquí y lo que pesa es descargar la imagen
+  (~400 ms) y pintar. Las pasadas 4 y 5 se fueron por el retraso de pintado (CSS que bloquea y CPU), no por el servidor.
+- Donde debe notarse es en los **usuarios reales**: su TTFB (CrUX, p75) es de 815 ms, el 63 % de su LCP de 1,30 s.
+  Se verá en CrUX a lo largo de enero.
+- Lighthouse (móvil): accesibilidad, buenas prácticas y SEO a 100. La cabecera CSP sigue saliendo en las páginas
+  cacheadas (comprobado con `curl`).
+- Tests del tema: 276, todos en verde (incluido el del filtro `wpsc_known_headers`); phpcs, phpstan, ESLint y stylelint sin
+  errores.
+
 ## Qué se ha hecho
 
 ### Octubre de 2026
@@ -80,6 +112,8 @@ Otras páginas, ya con todo (móvil):
 - **Elementor fuera** de la única página que lo usaba (`/enlaces-de-interes/`).
 - **PHP 7.4 → 8.3** en el servidor (2026-10-25, Viavox). TTFB medido después: 0,28-0,36 s; no hay medida anterior.
 - **Cache Enabler desactivado** (2026-10-25). No hay caché de página.
+- **WP Super Cache** (2026-12-21): caché de página en modo Sencillo, 30 min. TTFB medido con `curl` desde Madrid, media de 3:
+  portada 337 → 167 ms, noticia 295 → 166 ms, agenda 496 → 167 ms; `/farmacia-de-guardia/` (excluida) sigue en ~300 ms.
 
 ### Diciembre de 2026
 
@@ -91,6 +125,8 @@ Otras páginas, ya con todo (móvil):
 - Resultado: −46 % de peso de imágenes en móvil y −41 % en escritorio; LCP de 1077 a 836 ms en móvil.
 
 ## Pendiente
+
+- **Caché de objetos** (Redis o Memcached): la recomienda Salud del sitio; depende de que Viavox la ofrezca.
 
 - **CSS de Bootstrap** (≈ 233 KB, 31 KB gzip): solo se usa ~12 % de las reglas. Es lo que más retrasa el primer pintado.
 - **Cabeceras de caché del navegador** para estáticos (`Cache-Control`/`Expires`): van en el `.htaccess`, el tema no puede

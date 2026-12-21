@@ -37,7 +37,7 @@ Para trabajar con Claude Code en este repositorio. El detalle está en [DEVELOPM
 
 ## Producción (www.arandadeduero.es)
 
-- Cache Enabler está desactivado desde 2026-10-25: no hay caché de página. Si se reactiva, hay que vaciarla tras desplegar y, para ver código nuevo, usar `?sin-cache=x` o `Accept: text/html`.
+- Caché de página: **WP Super Cache** desde 2026-12-21 (Cache Enabler desactivado), modo Sencillo, 30 min, sin caché para usuarios con sesión ni URL con parámetros, `/farmacia-de-guardia/` excluida. Tras desplegar, vaciarla (Ajustes → WP Super Cache → Eliminar caché); para ver código nuevo sin vaciar, usar `?sin-cache=x`.
 - Un despliegue **no borra** los ficheros que se quitan del repositorio.
 - No hay WordPress local ni entorno de pruebas: se verifica con tests, una copia del HTML real con el CSS nuevo y,
   sobre todo, la web publicada.

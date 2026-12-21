@@ -70,6 +70,20 @@ function aranda_de_duero_csp_send_header() {
 add_action( 'send_headers', 'aranda_de_duero_csp_send_header' );
 
 /**
+ * WP Super Cache only stores the headers on its own list in the cached page, and the Report-Only header is not on it:
+ * without this, cached pages would go out without the policy.
+ *
+ * @param array<int, string> $headers Header names WP Super Cache keeps.
+ * @return array<int, string>
+ */
+function aranda_de_duero_csp_cached_headers( $headers ) {
+	$headers[] = aranda_de_duero_csp_header_name();
+
+	return array_values( array_unique( $headers ) );
+}
+add_filter( 'wpsc_known_headers', 'aranda_de_duero_csp_cached_headers' );
+
+/**
  * Turn one browser report (the "csp-report" object of report-uri) into the three things worth keeping. Nothing that
  * identifies the visitor is kept: the page goes without its query string and the blocked resource as its host only.
  *

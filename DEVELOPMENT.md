@@ -103,8 +103,8 @@ No hay entorno de pruebas ni WordPress en local. Se verifica con:
 3. Inyectar CSS en la página publicada con las herramientas del navegador.
 4. Tras desplegar: Lighthouse sobre la web real y medición del LCP (red Fast 4G, CPU ×4).
 
-Cache Enabler está desactivado desde 2026-10-25: no hay caché de página. Si se reactiva, devuelve la versión anterior hasta que
-se vacía: para ver código recién desplegado, añadir un parámetro a la URL (`/?sin-cache=x`) o enviar `Accept: text/html` si se usa `curl`.
+Caché de página: WP Super Cache desde 2026-12-21 (antes Cache Enabler, desactivado el 2026-10-25). Devuelve la versión anterior hasta
+que se vacía o caduca (30 min): para ver código recién desplegado, añadir un parámetro a la URL (`/?sin-cache=x`), que no se cachea.
 
 ## Dependencias y seguridad
 

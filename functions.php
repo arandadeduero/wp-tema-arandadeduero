@@ -458,7 +458,7 @@ require get_template_directory() . '/inc/eu-funds.php';
 require get_template_directory() . '/inc/author.php';
 
 /**
- * Content-Security-Policy (report-only for now) and the list of reports in Tools.
+ * Content-Security-Policy header.
  */
 require get_template_directory() . '/inc/csp.php';
 

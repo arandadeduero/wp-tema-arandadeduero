@@ -133,25 +133,21 @@ historial de git.
   lee el usuario sin esos filtros: `jetpack_seo_schema_article_authors` pone como autor el nodo `#organization`. La API
   `/wp/v2/users` se quita a quien no tiene sesión (`rest_endpoints`). Se quitó la firma «por …» de las plantillas. En wp-admin se sigue viendo el autor real.
 - Content-Security-Policy desde el tema (`inc/csp.php`), no en Apache, para ajustarla sin depender del hosting; las cabeceras
-  fijas (`nosniff`, `Referrer-Policy`, `Permissions-Policy`, sin `X-Powered-By`) las pone Viavox en Apache. Desde
-  2026-12-21 en modo prueba (`Report-Only`): los navegadores mandan los avisos a `/wp-json/aranda-de-duero/v1/csp`, que
-  guarda solo regla, dominio bloqueado y ruta de la página (sin IP ni query string), agrupados, 30 días y 300 grupos como
-  mucho; se ven en Herramientas → «Avisos CSP». Lleva `'unsafe-inline'` porque WordPress y los plugins imprimen scripts en
-  línea sin nonce. Desde 2026-12-21 va además una `Content-Security-Policy` que sí bloquea, laxa a propósito
-  (`aranda_de_duero_csp_enforced_policy()`: `default-src * data: blob: 'unsafe-inline' 'unsafe-eval'; base-uri 'self'`): no
-  bloquea nada de lo que la web carga hoy y solo impide un `<base>` a otro sitio; se irá apretando cuando los avisos de la
-  estricta estén limpios. Sustituye a la «fase 2» (pasar la estricta a bloquear). WP Super Cache solo
-  guarda en la página cacheada las cabeceras de su lista, sin la `-Report-Only`: el filtro `wpsc_known_headers`
-  (`aranda_de_duero_csp_cached_headers()`) la añade, y el plugin tiene activado «Almacenar en la caché las cabeceras HTTP».
-  Ajustes tras el primer día de avisos (2026-12-21, unos 290 grupos): `'self'` en `object-src` y `frame-src` para los PDF
-  propios que el bloque «Archivo» incrusta con `<object>`; sin política para usuarios con sesión (`aranda_de_duero_csp_applies()`:
-  la barra de administración y Jetpack cargan de wordpress.com y usan `eval`, y con la política activa se les rompería); y los
-  `[video]` antiguos con enlace de YouTube se pintan como `<iframe>` de `youtube-nocookie` (`wp_video_shortcode_override`),
-  en vez de MediaElement con el script de YouTube en la página. Siguen bloqueados a propósito: Google Signals de Analytics
-  (`google.es`, `doubleclick.net`; se desactiva en GA), `connect.facebook.net` (no está en nuestro HTML: lo inyecta el
-  navegador interno de la app de Facebook al abrir enlaces compartidos allí) e imágenes enlazadas desde otros dominios. El
-  mapa incrustado de las fichas de lugar de My Calendar se quitó borrando la clave de Google Maps en sus ajustes (2026-12-21);
-  quedan los enlaces «ver en Google Maps», que no cargan nada.
+  fijas (`nosniff`, `Referrer-Policy`, `Permissions-Policy`, sin `X-Powered-By`) las pone Viavox en Apache. Es laxa a
+  propósito (`default-src * data: blob: 'unsafe-inline' 'unsafe-eval'; base-uri 'self'`): no bloquea nada de lo que la web
+  carga y solo impide un `<base>` a otro sitio. No se envía a usuarios con sesión (`aranda_de_duero_csp_applies()`). WP Super
+  Cache la guarda en las páginas cacheadas (está en su lista de cabeceras y tiene activado «Almacenar en la caché las
+  cabeceras HTTP»).
+  - **Retirada el 2026-12-22 la política estricta en modo prueba** (`Report-Only`) con su página «Avisos CSP»: ya había
+    servido para encontrar los recursos de terceros, y no se iba a pasar a bloquear. Está en el historial (PR #165, #172 y
+    #178) por si hiciera falta otra revisión.
+  - Lo que encontró: Google Signals (`google.es`, `doubleclick.net`; desactivado en GA), los mapas de las fichas de lugar de
+    My Calendar (quitados borrando la clave de Google Maps en sus ajustes; quedan los enlaces «ver en Google Maps», que no
+    cargan nada), webs incrustadas por oEmbed en 16 actividades antiguas y emojis de `s.w.org` pegados como imagen (cambiados
+    por enlaces y texto el 2026-12-22). `connect.facebook.net` no está en nuestro HTML: seguramente lo inyecta el navegador
+    interno de la app de Facebook.
+  - Los `[video]` antiguos con enlace de YouTube se pintan como `<iframe>` de `youtube-nocookie`
+    (`wp_video_shortcode_override`), en vez de MediaElement con el script de YouTube en la página.
 - Código dividido en `inc/`: iconos, patrones, Customizer, eventos, contraste de color, metadatos
   sociales, datos estructurados, Speculation Rules y Jetpack.
 

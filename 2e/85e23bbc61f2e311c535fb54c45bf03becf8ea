@@ -1,0 +1,33 @@
+DEVELOPMENT.md
+  s_1f116899423422::t_15c3c6051f98d5 89
+MEJORAS-OTROS-AYUNTAMIENTOS.md
+  s_1f116899423422::t_fc749abe8c5699 272
+css/aranda-de-duero.css
+  s_1f116899423422::t_0d586a7a169a42 4050-4200
+functions.php
+  s_1f116899423422::t_d0135418f167ef 278-291
+inc/services.php
+  s_1f116899423422::t_bd06f510e79e6c 191-192,195
+inc/situations.php
+  s_1f116899423422::t_1e230da33f8769 119
+js/norms-list.js
+  s_1f116899423422::t_7f62dd18b9f3bc 1-181
+tests/SearchTest.php
+  s_1f116899423422::t_84fa57310f7cde 317-319
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2e85e23bbc61f2e311c535fb54c45bf03becf8ea",
+  "prompts": {},
+  "sessions": {
+    "s_1f116899423422": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ebcb9ec-0d61-4210-bc45-1bf35e3b282f",
+        "model": "unknown"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

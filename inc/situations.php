@@ -116,7 +116,7 @@ function aranda_de_duero_situations() {
 		),
 		array(
 			'title' => __( 'Pago mis impuestos y tasas', 'aranda-de-duero' ),
-			'items' => array( $procedures['ibi'], $procedures['ivtm'], $procedures['plusvalia'], 'Pagos y recibos', 'Calendario fiscal', 'Ordenanzas fiscales' ),
+			'items' => array( $procedures['ibi'], $procedures['ivtm'], $procedures['plusvalia'], 'Pagos y recibos', 'Calendario fiscal', 'Ordenanzas fiscales y municipales' ),
 		),
 		array(
 			'title' => __( 'Busco empleo o ayudas', 'aranda-de-duero' ),

@@ -314,6 +314,9 @@ class SearchTest extends TestCase {
 		foreach ( array( 'reglamento', 'reglamentos', 'uniones civiles' ) as $query ) {
 			$this->assertContains( 'Reglamentos municipales', $this->titles( aranda_de_duero_search_services( $query ) ), $query );
 		}
+		foreach ( array( 'ordenanza', 'ordenanzas municipales', 'ordenanza terrazas', 'ordenanza ruido', 'venta ambulante' ) as $query ) {
+			$this->assertContains( 'Ordenanzas fiscales y municipales', $this->titles( aranda_de_duero_search_services( $query ) ), $query );
+		}
 	}
 
 	public function test_the_photos_of_the_council_are_found_and_open_in_a_new_tab() {

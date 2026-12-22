@@ -4047,3 +4047,154 @@ a.link-pill:focus-visible {
     color: var(--color-white);
     text-decoration: none;
 }
+
+/* Listados de ordenanzas y reglamentos (js/norms-list.js): pestañas, buscador, accesos por sección y botón de cada PDF. */
+.norm-tabs {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin: 1.25rem 0;
+}
+
+.entry-content .norm-tabs a {
+    flex: 1;
+    padding: var(--spacing-md);
+    border: 2px solid var(--color-primary-accessible);
+    border-radius: 8px;
+    color: var(--color-primary-accessible);
+    font-size: 1.125rem;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.entry-content .norm-tabs a:hover {
+    background: var(--color-primary-light);
+}
+
+.entry-content .norm-tabs a[aria-current] {
+    background: var(--color-primary-accessible);
+    color: var(--color-white);
+}
+
+.norm-search {
+    display: block;
+    margin: 1.25rem 0 1rem;
+}
+
+.norm-search label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+}
+
+.norm-search input[type='search'] {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--color-gray-75);
+    border-radius: 8px;
+    background: var(--color-white);
+    color: var(--color-text);
+    font-family: Outfit, sans-serif;
+    font-size: 1.125rem;
+}
+
+.norm-search input[type='search']:focus-visible {
+    border-color: var(--color-primary-accessible);
+    outline: 3px solid var(--color-primary-40);
+}
+
+.norm-jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.entry-content .norm-jump a {
+    padding: var(--spacing-sm) 0.875rem;
+    border-radius: 999px;
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    text-decoration: none;
+}
+
+.entry-content .norm-jump a:hover {
+    text-decoration: underline;
+}
+
+.entry-content .norm-jump a[hidden],
+.entry-content .norm-item[hidden] {
+    display: none;
+}
+
+.norm-status {
+    margin: var(--spacing-md) 0 0;
+    color: var(--color-gray-75);
+}
+
+.entry-content h2:has(+ .norm-list) {
+    margin: 2rem 0 var(--spacing-sm);
+}
+
+.entry-content .norm-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.entry-content .norm-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--spacing-xs) 1.25rem;
+    align-items: center;
+    margin: 0;
+    padding: 1rem 0;
+    border-top: 1px solid var(--color-black-15);
+}
+
+.norm-item > .norm-list {
+    grid-column: 1 / -1;
+    padding-left: 1.5rem;
+}
+
+.norm-title {
+    font-size: 1.125rem;
+    font-weight: 500;
+}
+
+.entry-content .norm-meta {
+    margin: var(--spacing-xs) 0 0;
+    color: var(--color-gray-75);
+}
+
+.norm-meta summary {
+    color: var(--color-primary-accessible);
+    cursor: pointer;
+}
+
+.norm-meta ul {
+    margin: var(--spacing-xs) 0 0;
+}
+
+.entry-content .norm-pdf {
+    padding: var(--spacing-sm) 1rem;
+    border-radius: 8px;
+    background: var(--color-primary-accessible);
+    color: var(--color-white);
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.entry-content .norm-pdf:hover {
+    background: var(--color-primary-dark);
+}
+
+@media (width <= 575px) {
+    .entry-content .norm-item {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .entry-content .norm-pdf {
+        justify-self: start;
+    }
+}

@@ -275,6 +275,20 @@ function aranda_de_duero_scripts() {
 		);
 	}
 
+	// Lists of ordinances and regulations: search box, sections and PDF buttons.
+	if ( is_page( array( 'listado-completo-ordenanzas-fiscales-vigentes', 'reglamentos' ) ) ) {
+		wp_enqueue_script(
+			'aranda-de-duero-norms-list',
+			get_template_directory_uri() . '/js/norms-list.js',
+			array(),
+			aranda_de_duero_asset_version( '/js/norms-list.js' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+
 	// Comment reply for threaded comments
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );

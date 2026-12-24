@@ -1,0 +1,25 @@
+data/farmacias/2027.json
+  s_ec75a5e89abc8f::t_236944d3f9d3d5 1-1474
+docs/farmacias-de-guardia.md
+  s_ec75a5e89abc8f::t_236944d3f9d3d5 74
+tests/PharmaciesTest.php
+  s_ec75a5e89abc8f::t_236944d3f9d3d5 21,26-33
+MEJORAS-OTROS-AYUNTAMIENTOS.md
+  s_ec75a5e89abc8f::t_a13fd95cb13a38 169
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d1e1b0c0094fcd9cb8ac20b76cb25bbbf47ab3bf",
+  "prompts": {},
+  "sessions": {
+    "s_ec75a5e89abc8f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ae02833b-f73a-42c5-9340-7da4b71467a5",
+        "model": "claude-sonnet-5-6"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

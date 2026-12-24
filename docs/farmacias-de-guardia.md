@@ -71,7 +71,7 @@ con el Colegio que se puede publicar en la web municipal.
    - Una entrada por día, con `date` (`AAAA-MM-DD`) y `pharmacyId`: el `id` de esa farmacia en `catalogo.json`.
    - Solo `schedule` es obligatorio; `meta` es informativo salvo `lowConfidenceDates`.
    - Si un día no está claro en el documento, ponerlo en `lowConfidenceDates`: la página lo marca «por confirmar» y avisa de que se contraste con el Colegio.
-3. Comprobar que el fichero es JSON válido y que cada `pharmacyId` existe: `composer run test` lo vigila para 2026 (el test de calendario completo); para el año nuevo, copiar ese test o revisar a mano.
+3. Comprobar que el fichero es JSON válido y que cada `pharmacyId` existe: `composer run test` lo vigila: añadir el año nuevo a la lista del test de calendario completo (`tests/PharmaciesTest.php`).
 4. `npm run release`, subir el tema completo y vaciar la caché.
 
 No hay que tocar PHP. Si falta el fichero del año en curso, la página muestra un aviso con enlace al Colegio en lugar de la farmacia.

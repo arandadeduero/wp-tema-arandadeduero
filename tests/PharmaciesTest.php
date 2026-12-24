@@ -18,16 +18,19 @@ class PharmaciesTest extends TestCase {
 		);
 	}
 
-	public function test_the_calendar_of_2026_has_every_day_and_every_pharmacy_is_in_the_catalog() {
+	public function test_every_loaded_calendar_has_every_day_and_every_pharmacy_is_in_the_catalog() {
 		$this->mocks();
 
-		$year    = aranda_de_duero_pharmacy_guard_year( 2026 );
 		$catalog = aranda_de_duero_pharmacy_catalog();
-
-		$this->assertCount( 365, $year['schedule'] );
 		$this->assertCount( 12, $catalog );
-		foreach ( $year['schedule'] as $date => $id ) {
-			$this->assertArrayHasKey( $id, $catalog, $date );
+
+		foreach ( array( 2026, 2027 ) as $number ) {
+			$schedule = aranda_de_duero_pharmacy_guard_year( $number )['schedule'];
+			$this->assertCount( 365, $schedule );
+			foreach ( $schedule as $date => $id ) {
+				$this->assertStringStartsWith( $number . '-', $date );
+				$this->assertArrayHasKey( $id, $catalog, $date );
+			}
 		}
 	}
 

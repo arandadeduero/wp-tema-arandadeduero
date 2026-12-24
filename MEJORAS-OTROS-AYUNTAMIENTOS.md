@@ -166,6 +166,7 @@ Una línea por cada mejora implementada, la más reciente arriba.
 
 | Fecha | Mejora | Commit / PR | Cómo se verificó |
 |---|---|---|---|
+| 2026-12-24 | **C4 (farmacias de guardia), calendario 2027:** `data/farmacias/2027.json`, 365 días del PDF del Colegio Oficial de Farmacéuticos de Burgos | PR farmacias-2027 | El mismo método sobre el PDF de 2026 da `2026.json` sin diferencias; test de calendario completo para 2026 y 2027 |
 | 2026-12-22 | **CSP de prueba retirada:** fuera la cabecera `Report-Only`, la ruta que recibía los avisos y la página Herramientas → «Avisos CSP»; se queda la `Content-Security-Policy` laxa. Desactivada la tarea del 11 de enero que iba a pasar la estricta a bloquear | PR #190 | Tests; cabeceras con `curl` en la web publicada |
 | 2026-12-22 | **Terceros fuera del contenido:** 16 actividades antiguas cargaban una web ajena incrustada (Caja de Burgos, compañías de teatro…), ahora enlace normal; 6 emojis de `s.w.org` en 3 noticias, ahora texto. Agenda: el título de la semana pasa de «Semana de Dic 21st» a «Semana del 21 de diciembre» (ajuste de My Calendar) | Contenido y ajustes en wp-admin | 19 páginas publicadas sin peticiones a terceros; título en 3 semanas |
 | 2026-12-22 | **Agenda en móvil, filas vacías:** al ocultar los días pasados quedaban filas del calendario sin celdas, que los lectores de pantalla anuncian (Lighthouse, accesibilidad 96); ahora se ocultan también | PR #188 | 6 vistas de la agenda con el CSS nuevo: 0 filas vacías y los mismos días y eventos |

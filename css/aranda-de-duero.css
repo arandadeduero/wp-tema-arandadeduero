@@ -3825,6 +3825,84 @@ a.service-card:focus-visible .service-card-title {
     outline-offset: 2px;
 }
 
+/* Calendario fiscal (page-calendario-fiscal.php): qué toca pagar ahora y los plazos de cada año. */
+.fiscal-now {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg) var(--spacing-xl);
+    align-items: center;
+    justify-content: space-between;
+    margin: var(--spacing-xl) 0 var(--spacing-2xl);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border-left: 6px solid var(--color-primary);
+    border-radius: var(--border-radius-lg);
+    background: var(--color-primary-light);
+}
+
+.fiscal-now p {
+    margin: var(--spacing-xs) 0 0;
+}
+
+.fiscal-now .fiscal-now-title {
+    margin: 0;
+    color: var(--color-primary-accessible);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.fiscal-now .fiscal-now-answer {
+    font-size: clamp(1.35rem, 4vw, 1.6rem);
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.fiscal-periods {
+    margin: var(--spacing-lg) 0;
+    padding: 0;
+    list-style: none;
+}
+
+.fiscal-periods li {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--spacing-xs) var(--spacing-xl);
+    align-items: center;
+    margin: 0 0 var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: 1px solid var(--color-primary-15);
+    border-radius: var(--border-radius-lg);
+    line-height: 1.4;
+}
+
+.fiscal-periods li.is-current {
+    border-color: var(--color-primary);
+    box-shadow: inset 5px 0 0 var(--color-primary);
+}
+
+.fiscal-periods .fiscal-tax {
+    font-size: 1.15rem;
+}
+
+.fiscal-periods strong {
+    font-weight: 600;
+}
+
+.fiscal-periods small {
+    display: block;
+    color: var(--color-gray-75);
+    font-size: 0.9rem;
+}
+
+.fiscal-past {
+    padding: var(--spacing-md) var(--spacing-lg);
+}
+
+@media (width <= 767px) {
+    .fiscal-periods li {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Recogida de residuos (page-residuos.php y su tarjeta de la portada): «¿Puedo sacar la basura hoy?», en rojo claro el día que no. */
 .waste-today {
     margin: 0 0 var(--spacing-xl);

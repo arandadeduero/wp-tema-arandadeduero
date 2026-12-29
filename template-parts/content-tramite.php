@@ -119,10 +119,12 @@
 					<td><strong><?php esc_html_e( 'Procedimiento', 'aranda-de-duero' ); ?> </strong></td>
 					<td><?php echo wp_kses_post( aranda_de_duero_field( 'tramite_procedimiento' ) ); ?></td>
 				</tr>
+				<?php if ( aranda_de_duero_field( 'tramite_fichero' ) ) : ?>
 				<tr>
 					<td><strong><?php esc_html_e( 'Fichero adjunto', 'aranda-de-duero' ); ?></strong></td>
 					<td><a class="text-dark" href="<?php echo esc_url( aranda_de_duero_field( 'tramite_fichero' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Descargar', 'aranda-de-duero' ); ?><?php aranda_de_duero_the_new_tab_notice(); ?></a></td>
 				</tr>
+				<?php endif; ?>
 			</tbody>
 		</table>
 		<?php

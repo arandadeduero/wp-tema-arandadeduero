@@ -29,7 +29,7 @@ class SituationsTest extends TestCase {
 
 		$procedures = aranda_de_duero_portal_procedures();
 
-		$this->assertCount( 17, $procedures );
+		$this->assertCount( 16, $procedures );
 		foreach ( $procedures as $key => $procedure ) {
 			$this->assertStringStartsWith( 'https://www.arandadeduero.es/tramite/', $procedure['url'], $key );
 			$this->assertStringEndsWith( '/', $procedure['url'], $key );

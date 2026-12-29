@@ -1,0 +1,35 @@
+MEJORAS-OTROS-AYUNTAMIENTOS.md
+  s_c54cb3462eb791::t_621ecee3b5ba00 277
+css/aranda-de-duero.css
+  s_c54cb3462eb791::t_3739a048c5035d 3957-4034
+data/fiscal/plazos.json
+  s_c54cb3462eb791::t_1eb23f64e05331 1-135
+docs/calendario-fiscal.md
+  s_c54cb3462eb791::t_33ad4aa0bfbc91 1-17
+functions.php
+  s_c54cb3462eb791::t_e8d9d49d81a10a 459-463
+inc/fiscal.php
+  s_c54cb3462eb791::t_9cc0154dccc5b3 1-101
+page-calendario-fiscal.php
+  s_c54cb3462eb791::t_fec75b686c5689 1-127
+template-parts/fiscal-year.php
+  s_c54cb3462eb791::t_f4bea097727edf 1-51
+tests/FiscalTest.php
+  s_c54cb3462eb791::t_8615cdeb6af8bf 1-55
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bde69bd15ce39f7c0ef28c7789547e050bdce9da",
+  "prompts": {},
+  "sessions": {
+    "s_c54cb3462eb791": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ebdd0d7-9e82-4fea-b4f7-3708ed69bed3",
+        "model": "unknown"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

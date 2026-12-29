@@ -3,7 +3,7 @@
  * Template Name: Plantilla Recogida de residuos
  *
  * How to separate and leave the waste, the bulky-items phone, the recycling centre and who to call. The data (phones, contacts) are in
- * inc/waste.php; the days on which waste cannot be deposited are in data/residuos/dias-sin-deposito.json.
+ * inc/waste.php; the days on which «resto» must not be taken out are in data/residuos/dias-sin-deposito.json.
  *
  * Create a page with the slug `recogida-de-residuos` and this template (the card of the home page and the search look for it).
  *
@@ -16,10 +16,18 @@ aranda_de_duero_the_header_image( '' );
 $aranda_waste    = aranda_de_duero_waste_info();
 $aranda_today    = current_time( 'Y-m-d' );
 $aranda_ban      = aranda_de_duero_waste_ban( $aranda_today );
-$aranda_next     = aranda_de_duero_waste_next_bans( $aranda_today, 5 );
-$aranda_day_text = static function ( $date ) {
-	return wp_date( 'l j \d\e F', (int) strtotime( $date . ' 12:00:00' ) );
-};
+$aranda_next     = aranda_de_duero_waste_next_bans( $aranda_today, 1 );
+$aranda_ban_days = aranda_de_duero_waste_ban_days();
+$aranda_calendar = aranda_de_duero_waste_calendar( $aranda_today );
+$aranda_weekdays = array(
+	'L' => __( 'lunes', 'aranda-de-duero' ),
+	'M' => __( 'martes', 'aranda-de-duero' ),
+	'X' => __( 'miércoles', 'aranda-de-duero' ),
+	'J' => __( 'jueves', 'aranda-de-duero' ),
+	'V' => __( 'viernes', 'aranda-de-duero' ),
+	'S' => __( 'sábado', 'aranda-de-duero' ),
+	'D' => __( 'domingo', 'aranda-de-duero' ),
+);
 
 // Containers: title, what goes in, the hours when the leaflet gives them, and the colour of the container (leaflet).
 $aranda_containers = array(
@@ -90,13 +98,70 @@ $aranda_special = array(
 					);
 					?>
 
-					<?php if ( null !== $aranda_ban ) : ?>
-						<div class="waste-ban" role="status">
-							<p class="waste-ban-title"><?php esc_html_e( 'HOY PROHIBIDO DEPOSITAR BASURA', 'aranda-de-duero' ); ?></p>
-							<?php if ( '' !== $aranda_ban['reason'] ) : ?>
-								<p class="mb-0"><?php echo esc_html( $aranda_ban['reason'] ); ?></p>
+					<?php if ( aranda_de_duero_waste_has_calendar( $aranda_today ) ) : ?>
+						<section class="waste-today<?php echo null !== $aranda_ban ? ' is-banned' : ''; ?>" aria-labelledby="waste-today-title">
+							<h2 id="waste-today-title" class="waste-today-title">
+								<?php
+								/* translators: %s: day of the week and date, e.g. «jueves 31 de diciembre». */
+								echo esc_html( sprintf( __( '¿Puedo sacar la basura hoy, %s?', 'aranda-de-duero' ), aranda_de_duero_waste_day_text( $aranda_today ) ) );
+								?>
+							</h2>
+							<p class="waste-today-answer">
+								<?php null !== $aranda_ban ? esc_html_e( 'NO. Hoy no hay que sacar el resto', 'aranda-de-duero' ) : esc_html_e( 'SÍ, de 21:00 a 23:00 h', 'aranda-de-duero' ); ?>
+							</p>
+							<?php if ( null !== $aranda_ban && '' !== $aranda_ban['reason'] ) : ?>
+								<p><?php echo esc_html( $aranda_ban['reason'] ); ?></p>
 							<?php endif; ?>
-						</div>
+							<p>
+								<?php
+								esc_html_e( 'Este aviso es solo para el contenedor de resto (tapa verde).', 'aranda-de-duero' );
+								if ( isset( $aranda_next[0] ) ) {
+									/* translators: %s: day of the week and date, e.g. «jueves 31 de diciembre». */
+									echo ' ' . esc_html( sprintf( __( 'Próximo día que no: %s.', 'aranda-de-duero' ), aranda_de_duero_waste_day_text( $aranda_next[0]['date'] ) ) );
+								}
+								?>
+							</p>
+						</section>
+					<?php endif; ?>
+
+					<?php if ( array() !== $aranda_calendar ) : ?>
+						<details class="service-section waste-calendar" id="calendario">
+							<summary><?php esc_html_e( 'Calendario: días en los que no hay que sacar el resto', 'aranda-de-duero' ); ?></summary>
+							<div class="waste-calendar-body">
+								<p><?php esc_html_e( 'En rojo y tachado, los días de no sacarlo.', 'aranda-de-duero' ); ?></p>
+								<div class="waste-months">
+									<?php foreach ( $aranda_calendar as $aranda_month => $aranda_weeks ) : ?>
+										<table>
+											<caption><?php echo esc_html( (string) wp_date( 'F Y', (int) strtotime( $aranda_month . '-01 12:00:00' ) ) ); ?></caption>
+											<thead>
+												<tr>
+													<?php foreach ( $aranda_weekdays as $aranda_letter => $aranda_weekday ) : ?>
+														<th scope="col"><span aria-hidden="true"><?php echo esc_html( $aranda_letter ); ?></span><span class="screen-reader-text"><?php echo esc_html( $aranda_weekday ); ?></span></th>
+													<?php endforeach; ?>
+												</tr>
+											</thead>
+											<tbody>
+												<?php foreach ( $aranda_weeks as $aranda_week ) : ?>
+													<tr>
+														<?php foreach ( $aranda_week as $aranda_day ) : ?>
+															<?php $aranda_day_ban = '' !== $aranda_day && isset( $aranda_ban_days[ $aranda_day ] ); ?>
+															<td<?php echo $aranda_day_ban ? ' class="is-banned"' : ''; ?><?php echo $aranda_day === $aranda_today ? ' aria-current="date"' : ''; ?>>
+																<?php if ( '' !== $aranda_day ) : ?>
+																	<?php echo esc_html( (string) (int) substr( $aranda_day, 8 ) ); ?>
+																	<?php if ( $aranda_day_ban ) : ?>
+																		<span class="screen-reader-text"><?php esc_html_e( '(no sacar el resto)', 'aranda-de-duero' ); ?></span>
+																	<?php endif; ?>
+																<?php endif; ?>
+															</td>
+														<?php endforeach; ?>
+													</tr>
+												<?php endforeach; ?>
+											</tbody>
+										</table>
+									<?php endforeach; ?>
+								</div>
+							</div>
+						</details>
 					<?php endif; ?>
 
 					<section class="waste-bulky" id="enseres" aria-labelledby="waste-bulky-title">
@@ -109,22 +174,6 @@ $aranda_special = array(
 						</p>
 						<p class="waste-phone"><a href="<?php echo esc_url( $aranda_waste['bulky_href'] ); ?>"><?php echo esc_html( $aranda_waste['bulky_phone'] ); ?></a></p>
 					</section>
-
-					<?php if ( array() !== $aranda_next ) : ?>
-						<section class="waste-next" aria-labelledby="waste-next-title">
-							<h2 id="waste-next-title" class="h4"><?php esc_html_e( 'Próximos días sin depósito de basura', 'aranda-de-duero' ); ?></h2>
-							<ul>
-								<?php foreach ( $aranda_next as $aranda_day ) : ?>
-									<li>
-										<strong><?php echo esc_html( $aranda_day_text( $aranda_day['date'] ) ); ?></strong>
-										<?php if ( '' !== $aranda_day['reason'] ) : ?>
-											· <?php echo esc_html( $aranda_day['reason'] ); ?>
-										<?php endif; ?>
-									</li>
-								<?php endforeach; ?>
-							</ul>
-						</section>
-					<?php endif; ?>
 
 					<section class="waste-containers" id="contenedores" aria-labelledby="waste-containers-title">
 						<h2 id="waste-containers-title" class="h4"><?php esc_html_e( 'Cómo depositar los residuos domésticos', 'aranda-de-duero' ); ?></h2>

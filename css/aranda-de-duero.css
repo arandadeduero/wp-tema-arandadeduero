@@ -3769,25 +3769,89 @@ a.service-card:focus-visible .service-card-title {
     outline-offset: 2px;
 }
 
-/* Recogida de residuos (page-residuos.php y su tarjeta de la portada): rojo claro el día que no se puede depositar basura. */
-.waste-ban {
+/* Recogida de residuos (page-residuos.php y su tarjeta de la portada): «¿Puedo sacar la basura hoy?», en rojo claro el día que no. */
+.waste-today {
     margin: 0 0 var(--spacing-xl);
     padding: var(--spacing-lg) var(--spacing-xl);
-    border-left: 6px solid var(--color-red);
+    border-left: 6px solid var(--color-primary);
     border-radius: var(--border-radius-lg);
-    background: var(--color-red-15);
+    background: var(--color-primary-light);
     color: var(--color-black);
 }
 
-.waste-ban-title {
+.waste-today.is-banned {
+    border-left-color: var(--color-red);
+    background: var(--color-red-15);
+}
+
+.waste-today .waste-today-title {
+    margin: 0 0 var(--spacing-xs);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.waste-today p {
+    margin: var(--spacing-xs) 0 0;
+}
+
+.waste-today .waste-today-answer {
     margin: 0;
-    font-size: clamp(1.25rem, 3.5vw, 2rem);
+    font-size: clamp(1.4rem, 4vw, 2rem);
     font-weight: 800;
     line-height: 1.2;
 }
 
-.waste-ban-title + p {
-    margin-top: var(--spacing-sm);
+/* Calendario plegado (es un .service-section): un mes por tabla. */
+.waste-calendar {
+    margin-bottom: var(--spacing-xl);
+}
+
+.waste-calendar-body {
+    padding: var(--spacing-md);
+}
+
+.waste-months {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: var(--spacing-xl);
+    align-items: start;
+}
+
+.waste-months table {
+    width: 100%;
+    margin: 0;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.waste-months caption {
+    padding: 0 0 var(--spacing-xs);
+    caption-side: top;
+    color: var(--color-black);
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.waste-months th {
+    color: var(--color-gray-75);
+    font-weight: 600;
+    text-align: center;
+}
+
+.waste-months td {
+    padding: var(--spacing-xs) 0;
+}
+
+.waste-months td.is-banned {
+    border: 1px solid var(--color-white);
+    background: var(--color-red);
+    color: var(--color-white);
+    font-weight: 700;
+    text-decoration: line-through;
+}
+
+.waste-months td[aria-current='date'] {
+    outline: 2px solid var(--color-black);
 }
 
 .waste-phone {
@@ -3800,10 +3864,29 @@ div.service-card.service-card-waste.is-banned {
     background: var(--color-red-15);
 }
 
-.service-card-waste-ban {
+.service-card-waste-question {
     color: var(--color-black);
+    font-weight: 700;
+}
+
+.service-card-waste-answer {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.service-card-waste-pill {
+    flex: none;
+    padding: 0 var(--spacing-md);
+    border-radius: var(--border-radius-lg);
+    background: var(--color-primary-accessible);
+    color: var(--color-white);
+    font-size: 1.375rem;
     font-weight: 800;
-    text-transform: uppercase;
+}
+
+.is-banned .service-card-waste-pill {
+    background: var(--color-red);
 }
 
 /* Cada contenedor con su color claro, el del folleto. */

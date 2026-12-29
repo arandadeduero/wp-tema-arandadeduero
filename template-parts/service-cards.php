@@ -4,7 +4,7 @@
  *
  * Passed with get_template_part() as the third argument:
  * - `items` (array<int, array<string, mixed>>) The cards: title, text, url, new_tab; the pharmacy on duty also has `pharmacy` (name,
- *   address, phone, phone_href, map) and the waste card has `waste` (ban, bulky_phone, bulky_href, bulky_label).
+ *   address, phone, phone_href, map) and the waste card has `waste` (known, ban, next, bulky_phone, bulky_href, bulky_label).
  *
  * @package Aranda_de_Duero
  */
@@ -22,12 +22,29 @@ if ( array() === $aranda_cards['items'] ) {
 	<?php foreach ( $aranda_cards['items'] as $aranda_card ) : ?>
 		<?php if ( ! empty( $aranda_card['waste'] ) ) : ?>
 			<?php $aranda_waste_card = $aranda_card['waste']; ?>
-			<?php /* Waste: not one link, because it has the bulky-items phone inside. Light red on a day without deposit. */ ?>
+			<?php /* Waste: not one link, because it has the bulky-items phone inside. Light red on a day when «resto» must not be taken out. */ ?>
 			<li>
 				<div class="service-card service-card-waste<?php echo $aranda_waste_card['ban'] ? ' is-banned' : ''; ?>">
 					<a class="service-card-title stretched-link" href="<?php echo esc_url( $aranda_card['url'] ); ?>"><?php echo esc_html( $aranda_card['title'] ); ?></a>
-					<?php if ( $aranda_waste_card['ban'] ) : ?>
-						<span class="service-card-waste-ban"><?php esc_html_e( 'HOY PROHIBIDO DEPOSITAR BASURA', 'aranda-de-duero' ); ?></span>
+					<?php if ( $aranda_waste_card['known'] ) : ?>
+						<span class="service-card-waste-question"><?php esc_html_e( '¿Puedo sacar la basura hoy?', 'aranda-de-duero' ); ?></span>
+						<span class="service-card-waste-answer">
+							<?php if ( $aranda_waste_card['ban'] ) : ?>
+								<span class="service-card-waste-pill"><?php esc_html_e( 'NO', 'aranda-de-duero' ); ?></span>
+								<span class="service-card-text"><?php esc_html_e( 'Hoy no se saca el resto.', 'aranda-de-duero' ); ?></span>
+							<?php else : ?>
+								<span class="service-card-waste-pill"><?php esc_html_e( 'SÍ', 'aranda-de-duero' ); ?></span>
+								<span class="service-card-text"><?php esc_html_e( 'Contenedor de resto: de 21:00 a 23:00 h.', 'aranda-de-duero' ); ?></span>
+							<?php endif; ?>
+						</span>
+						<?php if ( '' !== $aranda_waste_card['next'] ) : ?>
+							<span class="service-card-text">
+								<?php
+								/* translators: %s: day of the week and date, e.g. «jueves 31 de diciembre». */
+								echo esc_html( sprintf( __( 'Próximo día que no: %s.', 'aranda-de-duero' ), aranda_de_duero_waste_day_text( $aranda_waste_card['next'] ) ) );
+								?>
+							</span>
+						<?php endif; ?>
 					<?php else : ?>
 						<span class="service-card-text"><?php echo esc_html( $aranda_card['text'] ); ?></span>
 					<?php endif; ?>

@@ -3802,7 +3802,7 @@ a.service-card:focus-visible .service-card-title {
 }
 
 /* Calendario plegado (es un .service-section): un mes por tabla. */
-.waste-calendar {
+.service-section.waste-calendar {
     margin-bottom: var(--spacing-xl);
 }
 

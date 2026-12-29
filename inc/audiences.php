@@ -101,7 +101,7 @@ function aranda_de_duero_audiences() {
 		),
 		array(
 			'title' => __( 'Nuevos vecinos', 'aranda-de-duero' ),
-			'items' => array( $procedures['padron'], 'Certificado de padrón', 'Cita previa', 'Movilidad y transportes', 'Agenda de eventos', 'Turismo', 'Teléfonos de interés', 'Preguntas frecuentes' ),
+			'items' => array( $procedures['padron'], 'Certificado de padrón', 'Cita previa', 'Movilidad y transportes', 'Agenda de eventos', 'Turismo', 'Teléfonos de interés' ),
 		),
 		array(
 			'title' => __( 'Asociaciones', 'aranda-de-duero' ),

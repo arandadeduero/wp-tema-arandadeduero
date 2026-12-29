@@ -35,6 +35,15 @@
 		<p class="mt-3"><a class="link-pill" href="<?php echo esc_url( $sede_url ); ?>"><?php esc_html_e( 'Enlace a la sede electrónica', 'aranda-de-duero' ); ?></a></p>
 	<?php endif; ?>
 
+	<?php
+	// Several procedures in the electronic office for one sheet (property tax, census): a list of links (ACF field, optional).
+	$sede_links = aranda_de_duero_field( 'tramite_sede_enlaces' );
+	if ( $sede_links ) :
+		?>
+		<h2 class="h5 mt-3"><?php esc_html_e( 'Trámites en la sede electrónica', 'aranda-de-duero' ); ?></h2>
+		<?php echo wp_kses_post( $sede_links ); ?>
+	<?php endif; ?>
+
 	<?php aranda_de_duero_post_thumbnail(); ?>
 
 	<div class="entry-content">

@@ -13,7 +13,7 @@ get_header();
 aranda_de_duero_the_header_image( '' );
 ?>
 
-	<div class="container">
+	<div class="container mt-4">
 		<div class="row">
 			<div class="col-lg-12">
 				<main id="primary" class="site-main">

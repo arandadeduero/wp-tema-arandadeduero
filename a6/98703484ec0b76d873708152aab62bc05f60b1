@@ -1,0 +1,19 @@
+css/aranda-de-duero.css
+  s_c54cb3462eb791::t_9886473c9742cd 3805
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a698703484ec0b76d873708152aab62bc05f60b1",
+  "prompts": {},
+  "sessions": {
+    "s_c54cb3462eb791": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ebdd0d7-9e82-4fea-b4f7-3708ed69bed3",
+        "model": "unknown"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

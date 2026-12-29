@@ -24,7 +24,7 @@ function aranda_de_duero_portal_procedures() {
 		'padron'       => array( 'informacion-de-documentacion-requerida-para-altas-cambio-de-domicilio-renovacion-confirmacion-en-padron-de-habitantes', __( 'Altas, cambios de domicilio y renovaciones del padrón', 'aranda-de-duero' ), __( 'Documentación que necesitas para darte de alta, cambiar de domicilio o renovar tu inscripción en el padrón.', 'aranda-de-duero' ), 'padron empadronamiento empadronarme alta baja cambio domicilio renovacion confirmacion mudanza' ),
 		'veladores'    => array( 'solicitud-de-autorizacion-renovacion-para-la-instalacion-de-veladores-en-la-via-publica-y-o-licencia-de-obra-de-cerramiento-de-terraza-con-construccion-ligera', __( 'Veladores y terrazas', 'aranda-de-duero' ), __( 'Solicita o renueva la autorización de veladores en la vía pública o la licencia de cerramiento de terraza.', 'aranda-de-duero' ), 'velador veladores terraza terrazas bar hosteleria cerramiento licencia obra' ),
 		'ite'          => array( 'solicitud-para-el-acceso-al-registro-municipal-de-i-t-e', __( 'Registro municipal de ITE', 'aranda-de-duero' ), __( 'Solicitud para el acceso al registro municipal de ITE.', 'aranda-de-duero' ), 'ite inspeccion tecnica edificios registro municipal' ),
-		'via-publica'  => array( 'solicitud-de-ocupacion-de-via-publica', __( 'Ocupación de la vía pública', 'aranda-de-duero' ), __( 'Solicita la ocupación de la vía pública.', 'aranda-de-duero' ), 'ocupacion via publica calle vallas contenedor andamio' ),
+		'via-publica'  => array( 'solicitud-de-ocupacion-de-via-publica', __( 'Ocupación de la vía pública', 'aranda-de-duero' ), __( 'Solicita la ocupación de la vía pública.', 'aranda-de-duero' ), 'ocupacion via publica calle vallas contenedor andamio tasa terrenos materiales construccion obra' ),
 		'ambiental'    => array( 'modelo-comunicacion-ambiental-antes-inicio-actividad-inocua', __( 'Comunicación ambiental', 'aranda-de-duero' ), __( 'Modelo de comunicación ambiental (antes, inicio de actividad inocua).', 'aranda-de-duero' ), 'ambiental actividad inocua negocio local abrir apertura comunicacion' ),
 		'inicio-lic'   => array( 'comunicacion-de-inicio-de-actividad-sometida-a-licencia-ambiental', __( 'Inicio de actividad con licencia ambiental', 'aranda-de-duero' ), __( 'Comunicación de inicio de una actividad sometida a licencia ambiental.', 'aranda-de-duero' ), 'ambiental actividad licencia inicio abrir apertura negocio local' ),
 		'licencia-amb' => array( 'solicitud-de-licencia-ambiental', __( 'Licencia ambiental', 'aranda-de-duero' ), __( 'Solicita una licencia ambiental.', 'aranda-de-duero' ), 'licencia ambiental actividad negocio local abrir apertura' ),
@@ -34,7 +34,6 @@ function aranda_de_duero_portal_procedures() {
 		'obra-mayor'   => array( 'solicitud-de-obra-mayor', __( 'Obra mayor', 'aranda-de-duero' ), __( 'Solicita una obra mayor.', 'aranda-de-duero' ), 'obra obras mayor licencia construir reforma edificar construccion' ),
 		'matrimonio'   => array( 'solicitud-para-contraer-matrimonio-civil', __( 'Matrimonio civil', 'aranda-de-duero' ), __( 'Solicita contraer matrimonio civil.', 'aranda-de-duero' ), 'matrimonio civil boda bodas contraer' ),
 		'catastro'     => array( 'punto-de-informacion-catastral', __( 'Punto de información catastral', 'aranda-de-duero' ), __( 'Consulta información catastral.', 'aranda-de-duero' ), 'catastro catastral informacion punto parcela referencia' ),
-		'tasa-terreno' => array( 'tasa-ocupacion-de-terrenos-con-materiales-construccion', __( 'Tasa por ocupar terrenos con materiales de construcción', 'aranda-de-duero' ), __( 'Tasa por ocupar terrenos con materiales de construcción.', 'aranda-de-duero' ), 'tasa ocupacion terrenos materiales construccion obra' ),
 		'plusvalia'    => array( 'impuesto-plus-valias', __( 'Impuesto de plusvalías', 'aranda-de-duero' ), __( 'Información del impuesto de plusvalías.', 'aranda-de-duero' ), 'plusvalia plusvalias incremento valor terrenos impuesto venta herencia' ),
 		'ibi'          => array( 'impuesto-sobre-bienes-inmuebles-i-b-i', __( 'Impuesto sobre bienes inmuebles (IBI)', 'aranda-de-duero' ), __( 'Información del impuesto sobre bienes inmuebles.', 'aranda-de-duero' ), 'ibi bienes inmuebles impuesto vivienda contribucion recibo' ),
 		'ivtm'         => array( 'impuesto-sobre-vehiculos-de-traccion-mecanica', __( 'Impuesto sobre vehículos de tracción mecánica', 'aranda-de-duero' ), __( 'Información del impuesto sobre vehículos.', 'aranda-de-duero' ), 'ivtm vehiculos traccion mecanica impuesto coche circulacion' ),
@@ -112,7 +111,7 @@ function aranda_de_duero_situations() {
 		),
 		array(
 			'title' => __( 'Voy a hacer obras o construir', 'aranda-de-duero' ),
-			'items' => array( $procedures['obra-mayor'], $procedures['derribo'], $procedures['parcelacion'], $procedures['primera-ocup'], $procedures['tasa-terreno'], $procedures['catastro'], $procedures['ite'] ),
+			'items' => array( $procedures['obra-mayor'], $procedures['derribo'], $procedures['parcelacion'], $procedures['primera-ocup'], $procedures['via-publica'], $procedures['catastro'], $procedures['ite'] ),
 		),
 		array(
 			'title' => __( 'Pago mis impuestos y tasas', 'aranda-de-duero' ),
@@ -120,16 +119,7 @@ function aranda_de_duero_situations() {
 		),
 		array(
 			'title' => __( 'Busco empleo o ayudas', 'aranda-de-duero' ),
-			'items' => array(
-				'Empleo público',
-				'Ayudas y subvenciones',
-				array(
-					'title'   => __( 'Convocatorias de ayudas', 'aranda-de-duero' ),
-					'text'    => __( 'Ayudas a asociaciones, a estudiantes y a asociaciones de padres: están entre los trámites del portal.', 'aranda-de-duero' ),
-					'url'     => home_url( '/tramites/' ),
-					'new_tab' => false,
-				),
-			),
+			'items' => array( 'Empleo público', 'Ayudas y subvenciones' ),
 		),
 		array(
 			'title' => __( 'Quiero presentar un documento o una queja', 'aranda-de-duero' ),

@@ -166,6 +166,9 @@ llaman a WordPress, así que tampoco lo comprueban (`tests/AudiencesTest.php`).
   Muestra una tabla con: fecha, concejalía, categoría, y los campos ACF `tramite_dirigido`, `tramite_gestor`,
   `tramite_normativa`, `tramite_pago`, `tramite_procedimiento`, `tramite_fichero` (`template-parts/content-tramite.php:64-105`), y el
   contenido normal como «Descripción» (`:82`).
+- **Botón «Enlace a la sede electrónica»:** sale bajo el título si el campo ACF `tramite_sede` (URL) tiene valor. Se rellena en la edición del
+  trámite con su página del catálogo: `https://sede.arandadeduero.es/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=CATALOGO&DETALLE=<id>`; los
+  `id` están en `data/sede/tramites.json`.
 - **Concejalía en la ficha:** se leen los términos con `wp_get_post_terms( $post->ID, 'concejalia' )` (`:33`) y se escriben
   los nombres uno detrás de otro, **sin enlace y sin separador** (`:46-48`). Con dos concejalías saldría «JuventudCultura»
   (VERIFICADO por el código). No lleva a `/concejalia/<slug>/`, y esa página no lista trámites de todos modos.

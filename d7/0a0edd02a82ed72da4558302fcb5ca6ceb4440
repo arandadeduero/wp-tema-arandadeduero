@@ -1,0 +1,23 @@
+template-parts/content-tramite.php
+  s_c54cb3462eb791::t_298f6814f34132 30-37
+MEJORAS-OTROS-AYUNTAMIENTOS.md
+  s_c54cb3462eb791::t_a1b7e569f67d78 280
+docs/taxonomias-y-concejalias.md
+  s_c54cb3462eb791::t_281acf57a720d2 169-171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d70a0edd02a82ed72da4558302fcb5ca6ceb4440",
+  "prompts": {},
+  "sessions": {
+    "s_c54cb3462eb791": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6ebdd0d7-9e82-4fea-b4f7-3708ed69bed3",
+        "model": "unknown"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

@@ -27,6 +27,14 @@
 		<?php endif; ?>
 	</header><!-- .entry-header -->
 
+	<?php
+	// Where the procedure is really done: its page in the catalogue of the electronic office (ACF field, optional).
+	$sede_url = aranda_de_duero_field( 'tramite_sede' );
+	if ( $sede_url ) :
+		?>
+		<p class="mt-3"><a class="link-pill" href="<?php echo esc_url( $sede_url ); ?>"><?php esc_html_e( 'Enlace a la sede electrónica', 'aranda-de-duero' ); ?></a></p>
+	<?php endif; ?>
+
 	<?php aranda_de_duero_post_thumbnail(); ?>
 
 	<div class="entry-content">

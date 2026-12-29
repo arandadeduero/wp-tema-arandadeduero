@@ -178,6 +178,8 @@ function aranda_de_duero_replaced_post_redirect_target( $path ) {
 		// The old «perfil del contratante» page (12319, unpublished 2026-11-10: buttons without links, a repealed law), now the
 		// Ayuntamiento's contracting site.
 		'perfil-del-contratante'                                 => 'https://contratos.arandadeduero.es/',
+		// The page with two frequent questions, one of them unusable (unpublished 2026-12-29): those of the electronic office.
+		'preguntas-mas-frecuentes'                               => aranda_de_duero_sede_url( '/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=PTS2_FAQS' ),
 	);
 	$path     = trim( (string) $path, '/' );
 	if ( ! isset( $replaced[ $path ] ) ) {

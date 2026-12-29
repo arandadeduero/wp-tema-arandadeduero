@@ -56,7 +56,7 @@ class AudiencesTest extends TestCase {
 				'Personas mayores'     => 7,
 				'Jóvenes'              => 6,
 				'Empresas y comercios' => 8,
-				'Nuevos vecinos'       => 8,
+				'Nuevos vecinos'       => 7,
 				'Asociaciones'         => 4,
 			),
 			$counts

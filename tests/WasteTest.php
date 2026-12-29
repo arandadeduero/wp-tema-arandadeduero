@@ -30,11 +30,45 @@ class WasteTest extends TestCase {
 		file_put_contents( $this->dir . '/data/residuos/dias-sin-deposito.json', $json );
 	}
 
-	public function test_the_data_file_of_the_theme_is_valid_and_starts_empty() {
-		$real = json_decode( (string) file_get_contents( dirname( __DIR__ ) . '/data/residuos/dias-sin-deposito.json' ), true );
+	public function test_the_data_file_of_the_theme_has_the_days_of_the_calendars_of_valoriza() {
+		copy( dirname( __DIR__ ) . '/data/residuos/dias-sin-deposito.json', $this->dir . '/data/residuos/dias-sin-deposito.json' );
+		$days = array_keys( aranda_de_duero_waste_ban_days() );
 
-		$this->assertIsArray( $real );
-		$this->assertArrayHasKey( 'days', $real );
+		$this->assertCount( 63, $days );
+		$this->assertSame(
+			array( '2026-12-24', '2026-12-31', '2027-01-05', '2027-03-25', '2027-04-22', '2027-09-13', '2027-10-11', '2027-12-07', '2027-12-24' ),
+			array_values(
+				array_filter(
+					$days,
+					function ( $day ) {
+						return 'Sat' !== gmdate( 'D', (int) strtotime( $day . ' 12:00:00 UTC' ) );
+					}
+				)
+			)
+		);
+	}
+
+	public function test_a_year_without_days_has_no_calendar() {
+		$this->days( '{"days":[{"date":"2027-01-02"}]}' );
+
+		$this->assertTrue( aranda_de_duero_waste_has_calendar( '2027-12-31' ) );
+		$this->assertFalse( aranda_de_duero_waste_has_calendar( '2028-01-01' ) );
+	}
+
+	public function test_the_calendar_goes_from_this_month_to_the_last_one_in_weeks_from_monday() {
+		$this->days( '{"days":[{"date":"2026-12-31"},{"date":"2027-02-06"}]}' );
+
+		$months = aranda_de_duero_waste_calendar( '2026-12-29' );
+
+		$this->assertSame( array( '2026-12', '2027-01', '2027-02' ), array_keys( $months ) );
+		$this->assertSame( array( '', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06' ), $months['2026-12'][0] );
+		$this->assertSame( array( '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '', '', '' ), $months['2026-12'][4] );
+		$this->assertCount( 4, $months['2027-02'] );
+		$this->assertSame( array(), aranda_de_duero_waste_calendar( '2027-03-01' ) );
+	}
+
+	public function test_without_days_there_is_no_calendar() {
+		$this->assertSame( array(), aranda_de_duero_waste_calendar( '2026-12-29' ) );
 	}
 
 	public function test_a_listed_day_is_a_day_without_deposit_with_its_reason() {

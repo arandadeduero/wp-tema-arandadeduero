@@ -92,7 +92,8 @@ function aranda_de_duero_everyday_services() {
 	$waste_url = aranda_de_duero_waste_page_url();
 	if ( '' !== $waste_url ) {
 		$waste = aranda_de_duero_waste_info();
-		$ban   = aranda_de_duero_waste_ban( current_time( 'Y-m-d' ) );
+		$today = current_time( 'Y-m-d' );
+		$next  = aranda_de_duero_waste_next_bans( $today, 1 );
 
 		$items[] = array(
 			'title'    => __( 'Recogida de residuos', 'aranda-de-duero' ),
@@ -101,7 +102,9 @@ function aranda_de_duero_everyday_services() {
 			'new_tab'  => false,
 			'keywords' => 'residuos basura basuras reciclaje reciclar contenedor contenedores vidrio papel carton envases organica organico resto punto limpio aceite ropa pilas medicamentos compost',
 			'waste'    => array(
-				'ban'         => null !== $ban,
+				'known'       => aranda_de_duero_waste_has_calendar( $today ),
+				'ban'         => null !== aranda_de_duero_waste_ban( $today ),
+				'next'        => isset( $next[0] ) ? $next[0]['date'] : '',
 				'bulky_phone' => $waste['bulky_phone'],
 				'bulky_href'  => $waste['bulky_href'],
 				'bulky_label' => __( 'Enseres', 'aranda-de-duero' ),

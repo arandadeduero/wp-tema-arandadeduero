@@ -4,8 +4,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Waste collection: the data the «Recogida de residuos» page, its card in «Accesos frecuentes» and the search share.
  *
- * Phones and contact data are here, once. The days on which waste cannot be left in the containers are a plain file,
- * data/residuos/dias-sin-deposito.json: when today is in it, the page and the card turn light red and say so.
+ * Phones and contact data are here, once. The days on which the «resto» waste must not be taken out are a plain file,
+ * data/residuos/dias-sin-deposito.json: the page and the card answer «¿Puedo sacar la basura hoy?» with it.
  *
  * @package Aranda_de_Duero
  */
@@ -105,4 +105,60 @@ function aranda_de_duero_waste_next_bans( $date, $limit = 5 ) {
 	}
 
 	return array_slice( $next, 0, max( 0, (int) $limit ) );
+}
+
+/**
+ * Whether there is a calendar for the year of a date. Without it nobody knows the answer, so nothing must say «SÍ».
+ *
+ * @param string $date Day, «YYYY-MM-DD».
+ * @return bool
+ */
+function aranda_de_duero_waste_has_calendar( $date ) {
+	foreach ( array_keys( aranda_de_duero_waste_ban_days() ) as $day ) {
+		if ( substr( $day, 0, 4 ) === substr( $date, 0, 4 ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
+ * The months of the calendar, from the month of a date to the last one with days, as weeks from Monday to Sunday.
+ *
+ * @param string $date Day, «YYYY-MM-DD».
+ * @return array<string,array<int,array<int,string>>> Month «YYYY-MM» => weeks of seven days «YYYY-MM-DD» ('' outside the month).
+ */
+function aranda_de_duero_waste_calendar( $date ) {
+	$last = substr( (string) array_key_last( aranda_de_duero_waste_ban_days() ), 0, 7 );
+
+	$months = array();
+	$first  = new DateTimeImmutable( substr( $date, 0, 7 ) . '-01' );
+	while ( $first->format( 'Y-m' ) <= $last ) {
+		$month = $first->format( 'Y-m' );
+		$cells = array_fill( 0, (int) $first->format( 'N' ) - 1, '' );
+		foreach ( range( 1, (int) $first->format( 't' ) ) as $day ) {
+			$cells[] = sprintf( '%s-%02d', $month, $day );
+		}
+		$months[ $month ] = array_map(
+			static function ( $week ) {
+				return array_pad( $week, 7, '' );
+			},
+			array_chunk( $cells, 7 )
+		);
+
+		$first = $first->modify( '+1 month' );
+	}
+
+	return $months;
+}
+
+/**
+ * A day in words, e.g. «jueves 31 de diciembre».
+ *
+ * @param string $date Day, «YYYY-MM-DD».
+ * @return string
+ */
+function aranda_de_duero_waste_day_text( $date ) {
+	return (string) wp_date( 'l j \d\e F', (int) strtotime( $date . ' 12:00:00' ) );
 }

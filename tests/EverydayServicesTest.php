@@ -82,13 +82,15 @@ class EverydayServicesTest extends TestCase {
 	public function test_the_waste_card_carries_the_bulky_phone_and_the_ban() {
 		$this->mocks( array( 'recogida-de-residuos' ) );
 		\WP_Mock::userFunction( 'get_template_directory' )->andReturn( dirname( __DIR__ ) );
-		\WP_Mock::userFunction( 'current_time' )->andReturn( '2026-10-25' );
+		\WP_Mock::userFunction( 'current_time' )->andReturn( '2026-12-31' );
 
 		$items = aranda_de_duero_everyday_services();
 
 		$this->assertCount( 2, $items );
 		$this->assertSame( '947 50 60 50', $items[0]['waste']['bulky_phone'] );
-		$this->assertFalse( $items[0]['waste']['ban'] );
+		$this->assertTrue( $items[0]['waste']['ban'] );
+		$this->assertTrue( $items[0]['waste']['known'] );
+		$this->assertSame( '2027-01-02', $items[0]['waste']['next'] );
 	}
 
 	public function test_omic_and_lost_found_are_plain_links_with_their_keywords() {

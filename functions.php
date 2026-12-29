@@ -457,6 +457,11 @@ require get_template_directory() . '/inc/pharmacies.php';
 require get_template_directory() . '/inc/waste.php';
 
 /**
+ * Tax calendar: payment periods by year (page-calendario-fiscal.php).
+ */
+require get_template_directory() . '/inc/fiscal.php';
+
+/**
  * «Servicios cotidianos» of the home page (farmacia de guardia, residuos, OMIC, objetos perdidos, autobús urbano).
  */
 require get_template_directory() . '/inc/everyday-services.php';

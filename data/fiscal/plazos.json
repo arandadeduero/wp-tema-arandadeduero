@@ -1,0 +1,135 @@
+{
+	"source": "BOP de Burgos: 2027, núm. 206 de 29-10-2026 (BOPBUR-2026-04619). 2026: noticia /calendario-fiscal-2026/.",
+	"years": {
+		"2026": {
+			"instalments": [
+				"2026-06-05",
+				"2026-08-05",
+				"2026-10-05"
+			],
+			"periods": [
+				{
+					"tax": "Impuesto de vehículos",
+					"detail": "IVTM 2026",
+					"start": "2026-03-02",
+					"end": "2026-05-06",
+					"charge": "2026-03-20"
+				},
+				{
+					"tax": "Agua",
+					"detail": "4.º trimestre de 2025",
+					"start": "2026-03-02",
+					"end": "2026-05-05",
+					"charge": "2026-03-23"
+				},
+				{
+					"tax": "Agua",
+					"detail": "1.er trimestre de 2026",
+					"start": "2026-05-06",
+					"end": "2026-07-07",
+					"charge": "2026-06-08"
+				},
+				{
+					"tax": "IBI, urbana y rústica",
+					"detail": "Impuesto sobre bienes inmuebles 2026",
+					"start": "2026-07-01",
+					"end": "2026-09-04",
+					"charge": "2026-08-05"
+				},
+				{
+					"tax": "Agua",
+					"detail": "2.º trimestre de 2026",
+					"start": "2026-08-03",
+					"end": "2026-10-05",
+					"charge": "2026-09-04"
+				},
+				{
+					"tax": "Actividades económicas",
+					"detail": "IAE 2026",
+					"start": "2026-09-01",
+					"end": "2026-11-06",
+					"charge": "2026-10-02"
+				},
+				{
+					"tax": "Vados y entradas de vehículos",
+					"detail": "2026",
+					"start": "2026-09-01",
+					"end": "2026-11-06",
+					"charge": "2026-10-02"
+				},
+				{
+					"tax": "Agua",
+					"detail": "3.er trimestre de 2026",
+					"start": "2026-10-23",
+					"end": "2026-12-28",
+					"charge": "2026-12-04"
+				}
+			]
+		},
+		"2027": {
+			"instalments": [
+				"2027-06-04",
+				"2027-08-05",
+				"2027-10-05"
+			],
+			"periods": [
+				{
+					"tax": "Impuesto de vehículos",
+					"detail": "IVTM 2027",
+					"start": "2027-03-02",
+					"end": "2027-05-06",
+					"charge": "2027-03-18"
+				},
+				{
+					"tax": "Agua",
+					"detail": "4.º trimestre de 2026",
+					"start": "2027-03-02",
+					"end": "2027-05-04",
+					"charge": "2027-04-01"
+				},
+				{
+					"tax": "Agua",
+					"detail": "1.er trimestre de 2027",
+					"start": "2027-05-10",
+					"end": "2027-07-12",
+					"charge": "2027-06-07"
+				},
+				{
+					"tax": "IBI, urbana y rústica",
+					"detail": "Impuesto sobre bienes inmuebles 2027",
+					"start": "2027-07-01",
+					"end": "2027-09-06",
+					"charge": "2027-08-05"
+				},
+				{
+					"tax": "Agua",
+					"detail": "2.º trimestre de 2027",
+					"start": "2027-08-03",
+					"end": "2027-10-05",
+					"charge": "2027-09-02"
+				},
+				{
+					"tax": "Actividades económicas",
+					"detail": "IAE 2027",
+					"start": "2027-09-01",
+					"end": "2027-11-04",
+					"charge": "2027-10-04"
+				},
+				{
+					"tax": "Vados y entradas de vehículos",
+					"detail": "2027",
+					"start": "2027-09-01",
+					"end": "2027-11-04",
+					"charge": "2027-10-04"
+				},
+				{
+					"tax": "Agua",
+					"detail": "3.er trimestre de 2027",
+					"start": "2027-11-03",
+					"end": "2028-01-07",
+					"charge": "2027-12-02"
+				}
+			]
+		}
+	}
+}

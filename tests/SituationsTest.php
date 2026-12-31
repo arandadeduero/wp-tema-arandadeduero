@@ -137,13 +137,12 @@ class SituationsTest extends TestCase {
 		}
 	}
 
-	public function test_the_two_full_lists_are_offered_at_the_end() {
+	public function test_the_full_catalogue_is_offered_at_the_end() {
 		$this->mocks();
 
 		$more = aranda_de_duero_more_procedures();
 
-		$this->assertCount( 2, $more );
-		$this->assertStringEndsWith( '/tramites/', $more[0]['url'] );
-		$this->assertStringEndsWith( 'PAGE_CODE=CATALOGO', $more[1]['url'] );
+		$this->assertCount( 1, $more );
+		$this->assertStringEndsWith( 'PAGE_CODE=CATALOGO', $more[0]['url'] );
 	}
 }

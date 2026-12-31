@@ -80,7 +80,6 @@ function aranda_de_duero_chatbot_key_pages() {
 		'/bandos/'                       => 'bandos',
 		'/notas-de-prensa/'              => 'notas de prensa',
 		'/subvenciones/'                 => 'ayudas y subvenciones',
-		'/tramites/'                     => 'trámites del portal',
 		'/para-ti/'                      => 'servicios por perfil',
 	);
 }

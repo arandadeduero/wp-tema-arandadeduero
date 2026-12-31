@@ -185,18 +185,12 @@ function aranda_de_duero_situations() {
 }
 
 /**
- * The two full lists, shown at the end of the page for whoever does not find their situation.
+ * The full catalogue, shown at the end of the page for whoever does not find their situation.
  *
  * @return array<int, array{title: string, text: string, url: string, new_tab: bool}>
  */
 function aranda_de_duero_more_procedures() {
 	return array(
-		array(
-			'title'   => __( 'Los trámites más usados', 'aranda-de-duero' ),
-			'text'    => __( 'Los más usados y los demás, por temas.', 'aranda-de-duero' ),
-			'url'     => home_url( '/tramites/' ),
-			'new_tab' => false,
-		),
 		array(
 			'title'   => __( 'Catálogo de trámites de la sede', 'aranda-de-duero' ),
 			'text'    => __( 'El catálogo completo, organizado por materias, en la sede electrónica.', 'aranda-de-duero' ),

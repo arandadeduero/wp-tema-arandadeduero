@@ -34,6 +34,7 @@ la ofrece. Cada situación agrupa trámites y servicios de la sede. Para añadir
 alguien renombra un trámite en WordPress, su tarjeta dará 404; hay que revisarlas de vez en cuando (ver la memoria del proyecto).
 
 ## Página «Trámites» (`/tramites/`)
+**Desde el 2026-12-31 nada del portal enlaza a esta página**: menús, buscador, asistente y «Trámites por situaciones» van al catálogo de la sede.
 Plantilla `page-tramite.php`; los grupos y las tarjetas están en `aranda_de_duero_procedure_groups()` (`inc/situations.php`). **Ya no lista sola las fichas
 de WordPress**: una ficha nueva hay que añadirla a mano a esa función (sale sola en el índice `/tramite/`). Se eligieron por el número de
 presentaciones en la sede entre el 1-1-2025 y el 26-12-2026.

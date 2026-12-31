@@ -243,7 +243,7 @@ $query = aranda_de_duero_content(
 		<div class="row justify-content-center">
 			<div class="p-0 col-6 text-center">
 				<div class="home-more-news col-8 p-0 mx-auto">
-					<a href="<?php echo esc_url( trailingslashit( $aranda_news_url ) . 'page/2/' ); ?>" class="home-more-news-button">
+					<a href="<?php echo esc_url( $aranda_news_url ); ?>" class="home-more-news-button">
 						<p class="mb-0 py-2"><?php esc_html_e( 'Más actualidad', 'aranda-de-duero' ); ?></p>
 					</a>
 				</div>
@@ -347,8 +347,8 @@ $query = aranda_de_duero_content(
 				</div>
 			</div>
 		</div>
-</div>
 <?php endif; ?>
+</div>
 <!-- Fin agenda de eventos  -->
 
 <!-- Featured Specials Section -->

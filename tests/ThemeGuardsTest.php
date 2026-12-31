@@ -42,4 +42,41 @@ class ThemeGuardsTest extends TestCase {
 
 		$this->assertSame( 'https://example.test/cabecera.jpg', aranda_de_duero_field( 'cabecera_de_pagina' ) );
 	}
+
+	/**
+	 * What aranda_de_duero_archive_page_size() sets on the main query of an archive.
+	 *
+	 * @param bool $is_term Whether it is the archive of a concejalía or tema.
+	 * @return array<string, mixed>
+	 */
+	private function archive_settings( $is_term ) {
+		\WP_Mock::userFunction( 'is_admin' )->andReturn( false );
+		$query = \Mockery::mock();
+		$query->shouldReceive( 'is_main_query' )->andReturn( true );
+		$query->shouldReceive( 'is_archive' )->andReturn( true );
+		$query->shouldReceive( 'is_feed' )->andReturn( false );
+		$query->shouldReceive( 'is_tax' )->with( array( 'concejalia', 'tema' ) )->andReturn( $is_term );
+		$set = array();
+		$query->shouldReceive( 'set' )->andReturnUsing(
+			function ( $key, $value ) use ( &$set ) {
+				$set[ $key ] = $value;
+			}
+		);
+		aranda_de_duero_archive_page_size( $query );
+		return $set;
+	}
+
+	public function test_the_main_query_of_a_term_is_the_list_that_is_shown() {
+		$this->assertSame(
+			array(
+				'posts_per_page' => 25,
+				'post_type'      => 'post',
+			),
+			$this->archive_settings( true )
+		);
+	}
+
+	public function test_the_other_archives_keep_twelve_entries() {
+		$this->assertSame( array( 'posts_per_page' => 12 ), $this->archive_settings( false ) );
+	}
 }

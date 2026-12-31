@@ -1983,6 +1983,11 @@ h3.event-name {
     outline-offset: 2px;
 }
 
+/* Sobre los fondos azules y oscuros el anillo azul no se distingue. */
+:is(.top-bar, .home-buscador, .home-especial-title, .site-footer) a:focus-visible {
+    outline-color: var(--color-white);
+}
+
 /* Smooth scrolling for all browsers */
 html {
     scroll-behavior: smooth;
@@ -2935,6 +2940,19 @@ a.service-card:focus-visible .service-card-title {
     text-decoration: underline;
 }
 
+/* Pantallas muy bajas (zoom del 400 %, móvil apaisado): si se quedara fija, la cabecera taparía el contenido. */
+@media (height <= 500px) {
+    .top-bar,
+    .site-header-wrapper {
+        position: static;
+    }
+}
+
+/* Un correo largo no ensancha la página en las pantallas estrechas. */
+a[href^='mailto:'] {
+    overflow-wrap: anywhere;
+}
+
 /* Franja del buscador de la portada: destaca «¿Qué necesitas?» sobre el fondo de marca, centrado. */
 
 /*
@@ -2955,6 +2973,12 @@ a.service-card:focus-visible .service-card-title {
     background: var(--color-primary-accessible);
     color: var(--color-white);
     text-align: center;
+}
+
+@media (height <= 500px) {
+    .home-buscador {
+        position: static;
+    }
 }
 
 /* !important: los colores de encabezado del Personalizador (inc/customizer-css.php) también lo llevan y darían texto oscuro sobre el azul. */
@@ -3012,6 +3036,20 @@ a.service-card:focus-visible .service-card-title {
     padding: var(--spacing-sm) 0;
     border-bottom: var(--buscador-delta, 0) solid transparent;
     background-clip: padding-box;
+    pointer-events: none; /* El borde transparente taparía los enlaces de debajo. */
+}
+
+/* La parte azul sí recoge el puntero (el recuadro no incluye el borde): lo que pasa por detrás no se puede pulsar. */
+.home-buscador.is-compact::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+}
+
+.home-buscador.is-compact::before,
+.home-buscador.is-compact > * {
+    pointer-events: auto;
 }
 
 .home-buscador.is-compact .home-buscador-title,
@@ -4125,6 +4163,11 @@ a.service-card:focus-visible .service-card-title {
 div.service-card.service-card-waste.is-banned {
     border-left-color: var(--color-red);
     background: var(--color-red-15);
+}
+
+/* #0073ad se queda en 3,99:1 sobre el rojo claro. */
+div.service-card.service-card-waste.is-banned a {
+    color: var(--color-primary-dark);
 }
 
 .service-card-waste-question {

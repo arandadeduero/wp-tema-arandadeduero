@@ -52,6 +52,35 @@ class SocialMetaTest extends TestCase {
 		$this->assertNull( aranda_de_duero_social_image() );
 	}
 
+	public function test_a_protected_entry_does_not_leak_its_text() {
+		\WP_Mock::userFunction( 'is_front_page' )->andReturn( false );
+		\WP_Mock::userFunction( 'is_singular' )->andReturnUsing(
+			function ( $type = '' ) {
+				return '' === $type;
+			}
+		);
+		\WP_Mock::userFunction( 'post_password_required' )->andReturn( true );
+		\WP_Mock::userFunction( 'get_post_field' )->never();
+		\WP_Mock::userFunction( 'get_the_excerpt' )->never();
+		\WP_Mock::userFunction( 'get_the_title' )->andReturn( 'Protegido' );
+		\WP_Mock::userFunction( 'get_permalink' )->andReturn( 'https://example.test/protegido/' );
+		\WP_Mock::userFunction( 'get_bloginfo' )->andReturn( 'Descripción general' );
+		\WP_Mock::userFunction( 'has_post_thumbnail' )->andReturn( false );
+		\WP_Mock::userFunction( 'get_theme_mod' )->andReturn( '' );
+		\WP_Mock::userFunction( 'wp_strip_all_tags' )->andReturnArg( 0 );
+		\WP_Mock::userFunction( 'esc_attr' )->andReturnArg( 0 );
+		\WP_Mock::userFunction( 'esc_url' )->andReturnArg( 0 );
+
+		ob_start();
+		aranda_de_duero_social_meta_tags();
+
+		$this->assertStringContainsString( 'og:description" content="Descripción general"', ob_get_clean() );
+	}
+
+	public function test_the_sitemap_lists_the_services_and_the_projects() {
+		$this->assertSame( array( 'post', 'page', 'servicio-municipal', 'proyecto-europeo' ), aranda_de_duero_sitemap_post_types( array( 'post', 'page' ) ) );
+	}
+
 	public function test_detects_seo_plugin(): void {
 		// Constants can't be undefined, so this must stay the last test in the file.
 		define( 'WPSEO_VERSION', '1.0' );

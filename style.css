@@ -347,15 +347,6 @@ a:active {
     color: var(--color-primary-dark);
 }
 
-a:focus {
-    outline: thin dotted;
-}
-
-a:hover,
-a:active {
-    outline: 0;
-}
-
 /* Forms
 --------------------------------------------- */
 button:active,
@@ -674,7 +665,7 @@ select {
 }
 
 .screen-reader-text:focus {
-    background-color: var(--color-black-5);
+    background-color: var(--color-white);
     border-radius: 3px;
     box-shadow: 0 0 2px 2px var(--color-black-60);
     clip: auto !important;

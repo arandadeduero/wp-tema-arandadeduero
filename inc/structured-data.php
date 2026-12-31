@@ -49,6 +49,32 @@ function aranda_de_duero_breadcrumb_list( $crumbs ) {
 }
 
 /**
+ * Start and end of a My Calendar event for schema.org, in the time zone of the site.
+ *
+ * The end time is left out when the editor hides it (My Calendar then stores an invented one, an hour after the start).
+ *
+ * @param array<string, mixed> $data `_mc_event_data` of the event, with a non-empty `event_begin`.
+ * @return array<string, string>
+ */
+function aranda_de_duero_event_dates( $data ) {
+	$iso = static function ( $date, $time ) {
+		$moment = date_create_immutable( trim( $date . ' ' . $time ), wp_timezone() );
+		return $moment ? $moment->format( '' === $time ? 'Y-m-d' : 'c' ) : '';
+	};
+
+	$begin    = (string) $data['event_begin'];
+	$end      = empty( $data['event_end'] ) ? $begin : (string) $data['event_end'];
+	$end_time = empty( $data['event_hide_end'] ) && ! empty( $data['event_endtime'] ) ? (string) $data['event_endtime'] : '';
+
+	$dates = array( 'startDate' => $iso( $begin, empty( $data['event_time'] ) ? '' : (string) $data['event_time'] ) );
+	if ( '' !== $end_time || $end > $begin ) {
+		$dates['endDate'] = $iso( $end, $end_time );
+	}
+
+	return array_filter( $dates );
+}
+
+/**
  * Build the schema.org graph for the current request.
  *
  * @return array<int, array<string, mixed>>
@@ -130,11 +156,7 @@ function aranda_de_duero_structured_data_graph() {
 				'organizer' => array( '@id' => $org_id ),
 			);
 			if ( is_array( $event_data ) && ! empty( $event_data['event_begin'] ) ) {
-				$begin              = ( ! empty( $event_data['event_time'] ) ) ? $event_data['event_begin'] . ' ' . $event_data['event_time'] : $event_data['event_begin'];
-				$event['startDate'] = wp_date( 'c', strtotime( $begin ) );
-				if ( ! empty( $event_data['event_end'] ) ) {
-					$event['endDate'] = wp_date( 'c', strtotime( $event_data['event_end'] ) );
-				}
+				$event = array_merge( $event, aranda_de_duero_event_dates( $event_data ) );
 			}
 			if ( $image ) {
 				$event['image'] = array( $image );

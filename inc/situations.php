@@ -22,14 +22,14 @@ function aranda_de_duero_sede_procedure_url( $id ) {
 }
 
 /**
- * The permanent procedures: slug, title, description, synonyms and, when the procedure is no longer explained in this site, its
- * number in the electronic office. With that number the cards lead to the office and so does the old address `/tramite/<slug>/`.
+ * The permanent procedures: slug, title, description, synonyms and, when its old sheet was withdrawn, where it is now: its number in
+ * the electronic office or the path of a service of this site. The cards lead there and so does the old address `/tramite/<slug>/`.
  *
  * @return array<string, array<int, string>>
  */
 function aranda_de_duero_procedure_rows() {
 	return array(
-		'padron'       => array( 'informacion-de-documentacion-requerida-para-altas-cambio-de-domicilio-renovacion-confirmacion-en-padron-de-habitantes', __( 'Altas y cambios en el padrón', 'aranda-de-duero' ), __( 'Alta, cambio de domicilio, renovación y documentos necesarios.', 'aranda-de-duero' ), 'padron empadronamiento empadronarme alta baja cambio domicilio renovacion confirmacion mudanza' ),
+		'padron'       => array( 'informacion-de-documentacion-requerida-para-altas-cambio-de-domicilio-renovacion-confirmacion-en-padron-de-habitantes', __( 'Altas y cambios en el padrón', 'aranda-de-duero' ), __( 'Alta, cambio de domicilio, renovación y documentos necesarios.', 'aranda-de-duero' ), 'padron empadronamiento empadronarme alta baja cambio domicilio renovacion confirmacion mudanza', '/servicios/padron-municipal/' ),
 		'veladores'    => array( 'solicitud-de-autorizacion-renovacion-para-la-instalacion-de-veladores-en-la-via-publica-y-o-licencia-de-obra-de-cerramiento-de-terraza-con-construccion-ligera', __( 'Veladores y terrazas', 'aranda-de-duero' ), __( 'Pide o renueva la autorización, o cierra la terraza.', 'aranda-de-duero' ), 'velador veladores terraza terrazas bar hosteleria cerramiento licencia obra' ),
 		'ite'          => array( 'solicitud-para-el-acceso-al-registro-municipal-de-i-t-e', __( 'Inspección técnica de edificios (ITE)', 'aranda-de-duero' ), __( 'Presenta la inspección de tu edificio.', 'aranda-de-duero' ), 'ite inspeccion tecnica edificios registro municipal', '6269004131923185699500' ),
 		'via-publica'  => array( 'solicitud-de-ocupacion-de-via-publica', __( 'Ocupación de la vía pública por obras', 'aranda-de-duero' ), __( 'Contenedores, andamios, vallas o materiales.', 'aranda-de-duero' ), 'ocupacion via publica calle vallas contenedor andamio tasa terrenos materiales construccion obra' ),
@@ -41,15 +41,27 @@ function aranda_de_duero_procedure_rows() {
 		'primera-ocup' => array( 'solicitud-de-primera-ocupacion', __( 'Primera ocupación', 'aranda-de-duero' ), __( 'Declaración responsable al terminar la obra.', 'aranda-de-duero' ), 'primera ocupacion vivienda habitabilidad obra nueva', '6269004138474046105225' ),
 		'obra-mayor'   => array( 'solicitud-de-obra-mayor', __( 'Obra mayor', 'aranda-de-duero' ), __( 'Licencia para construir, ampliar o hacer una reforma integral.', 'aranda-de-duero' ), 'obra obras mayor licencia construir reforma edificar construccion', '6269004131923150599500' ),
 		'matrimonio'   => array( 'solicitud-para-contraer-matrimonio-civil', __( 'Matrimonio civil', 'aranda-de-duero' ), __( 'Solicita casarte en el Ayuntamiento.', 'aranda-de-duero' ), 'matrimonio civil boda bodas contraer', '6269004131922831999500' ),
-		'catastro'     => array( 'punto-de-informacion-catastral', __( 'Punto de información catastral', 'aranda-de-duero' ), __( 'Consultas y certificados del Catastro.', 'aranda-de-duero' ), 'catastro catastral informacion punto parcela referencia' ),
+		'catastro'     => array( 'punto-de-informacion-catastral', __( 'Punto de información catastral', 'aranda-de-duero' ), __( 'Consultas y certificados del Catastro.', 'aranda-de-duero' ), 'catastro catastral informacion punto parcela referencia', '/servicios/punto-de-informacion-catastral/' ),
 		'plusvalia'    => array( 'impuesto-plus-valias', __( 'Plusvalía: declaración', 'aranda-de-duero' ), __( 'Si vendes, donas o heredas un inmueble urbano.', 'aranda-de-duero' ), 'plusvalia plusvalias incremento valor terrenos impuesto venta herencia', '6269004152662353505225' ),
-		'ibi'          => array( 'impuesto-sobre-bienes-inmuebles-i-b-i', __( 'Impuesto sobre bienes inmuebles (IBI)', 'aranda-de-duero' ), __( 'Pago, bonificaciones y domiciliación.', 'aranda-de-duero' ), 'ibi bienes inmuebles impuesto vivienda contribucion recibo' ),
-		'ivtm'         => array( 'impuesto-sobre-vehiculos-de-traccion-mecanica', __( 'Impuesto de vehículos', 'aranda-de-duero' ), __( 'Exenciones, bonificaciones, cambio de domicilio y bajas.', 'aranda-de-duero' ), 'ivtm vehiculos traccion mecanica impuesto coche circulacion' ),
+		'ibi'          => array( 'impuesto-sobre-bienes-inmuebles-i-b-i', __( 'Impuesto sobre bienes inmuebles (IBI)', 'aranda-de-duero' ), __( 'Pago, bonificaciones y domiciliación.', 'aranda-de-duero' ), 'ibi bienes inmuebles impuesto vivienda contribucion recibo', '/servicios/impuesto-sobre-bienes-inmuebles-ibi/' ),
+		'ivtm'         => array( 'impuesto-sobre-vehiculos-de-traccion-mecanica', __( 'Impuesto de vehículos', 'aranda-de-duero' ), __( 'Exenciones, bonificaciones, cambio de domicilio y bajas.', 'aranda-de-duero' ), 'ivtm vehiculos traccion mecanica impuesto coche circulacion', '/servicios/impuesto-de-vehiculos/' ),
 	);
 }
 
 /**
- * Where the old address of a procedure that moved to the electronic office must lead, or '' when it is not one of those.
+ * Where a procedure is: its own sheet, a service of this site or the electronic office.
+ *
+ * @param array<int, string> $row One of aranda_de_duero_procedure_rows().
+ * @return string
+ */
+function aranda_de_duero_procedure_url( $row ) {
+	$place = $row[4] ?? '/tramite/' . $row[0] . '/';
+
+	return str_starts_with( $place, '/' ) ? home_url( $place ) : aranda_de_duero_sede_procedure_url( $place );
+}
+
+/**
+ * Where the old address of a procedure whose sheet was withdrawn must lead, or '' when it is not one of those.
  *
  * @param string $path Path of the request, with or without slashes.
  * @return string
@@ -58,7 +70,7 @@ function aranda_de_duero_moved_procedure_redirect_target( $path ) {
 	$path = trim( (string) $path, '/' );
 	foreach ( aranda_de_duero_procedure_rows() as $row ) {
 		if ( isset( $row[4] ) && 'tramite/' . $row[0] === $path ) {
-			return aranda_de_duero_sede_procedure_url( $row[4] );
+			return aranda_de_duero_procedure_url( $row );
 		}
 	}
 
@@ -76,8 +88,8 @@ function aranda_de_duero_portal_procedures() {
 		$procedures[ $key ] = array(
 			'title'    => $row[1],
 			'text'     => $row[2],
-			'url'      => isset( $row[4] ) ? aranda_de_duero_sede_procedure_url( $row[4] ) : home_url( '/tramite/' . $row[0] . '/' ),
-			'new_tab'  => isset( $row[4] ),
+			'url'      => aranda_de_duero_procedure_url( $row ),
+			'new_tab'  => ! str_starts_with( $row[4] ?? '/', '/' ),
 			'keywords' => $row[3],
 		);
 	}

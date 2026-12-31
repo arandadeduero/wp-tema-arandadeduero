@@ -37,9 +37,12 @@ alguien renombra un trámite en WordPress, su tarjeta dará 404; hay que revisar
 **Retirada el 2026-12-31.** La página está en borrador y su dirección lleva (301) al catálogo de la sede
 (`aranda_de_duero_replaced_post_redirect_target()`). Menús, buscador y «Trámites por situaciones» van también al catálogo.
 
-**Fichas que se retiran porque el trámite ya se explica en la sede:** en `aranda_de_duero_procedure_rows()` se añade como quinto dato el número del
-trámite en la sede (`DETALLE`). Con eso las tarjetas, el buscador y la dirección antigua `/tramite/<slug>/` (301, solo cuando la ficha está en
-borrador) llevan a la sede. Para recuperar una ficha: publicarla y quitar ese número.
+**Fichas que se retiran:** en `aranda_de_duero_procedure_rows()` se añade como quinto dato dónde está ahora el trámite: su número en la sede
+(`DETALLE`) o la ruta de un servicio de esta web (`/servicios/…/`). Con eso las tarjetas, el buscador y la dirección antigua `/tramite/<slug>/`
+(301, solo cuando la ficha está en borrador) llevan allí. Para recuperar una ficha: publicarla y quitar ese dato.
+
+Desde el 2026-12-31, padrón (Alcaldía), IBI, vehículos y Punto de Información Catastral (Hacienda) son «Servicios» y salen como tarjeta en su
+concejalía. Solo quedan dos fichas de trámite, a la espera de que la sede aclare plazos e importes: veladores y ocupación de la vía pública.
 
 ## Buscador «¿Qué necesitas?»
 El campo de la home y de los resultados de búsqueda, y el bloque «Servicios y trámites» que sale encima de los resultados, leen de las mismas

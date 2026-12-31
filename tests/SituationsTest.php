@@ -31,7 +31,7 @@ class SituationsTest extends TestCase {
 
 		$this->assertCount( 16, $procedures );
 		foreach ( $procedures as $key => $procedure ) {
-			$start = $procedure['new_tab'] ? 'https://sede.arandadeduero.es/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=CATALOGO&DETALLE=6269' : 'https://www.arandadeduero.es/tramite/';
+			$start = $procedure['new_tab'] ? 'https://sede.arandadeduero.es/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=CATALOGO&DETALLE=6269' : 'https://www.arandadeduero.es/' . ( in_array( $key, array( 'veladores', 'via-publica' ), true ) ? 'tramite/' : 'servicios/' );
 			$this->assertStringStartsWith( $start, $procedure['url'], $key );
 			$this->assertNotSame( '', $procedure['title'], $key );
 			$this->assertNotSame( '', $procedure['text'], $key );
@@ -114,7 +114,8 @@ class SituationsTest extends TestCase {
 		$this->mocks();
 
 		$this->assertStringEndsWith( 'DETALLE=6269004131923150599500', aranda_de_duero_moved_procedure_redirect_target( '/tramite/solicitud-de-obra-mayor/' ) );
-		foreach ( array( '/', '/solicitud-de-obra-mayor/', '/tramite/', '/tramite/impuesto-sobre-bienes-inmuebles-i-b-i/', '/tramite/solicitud-de-ocupacion-de-via-publica/' ) as $path ) {
+		$this->assertSame( 'https://www.arandadeduero.es/servicios/impuesto-sobre-bienes-inmuebles-ibi/', aranda_de_duero_moved_procedure_redirect_target( '/tramite/impuesto-sobre-bienes-inmuebles-i-b-i/' ) );
+		foreach ( array( '/', '/solicitud-de-obra-mayor/', '/tramite/', '/tramite/solicitud-de-ocupacion-de-via-publica/' ) as $path ) {
 			$this->assertSame( '', aranda_de_duero_moved_procedure_redirect_target( $path ), $path );
 		}
 	}

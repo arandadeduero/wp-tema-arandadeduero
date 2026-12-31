@@ -1,0 +1,19 @@
+inc/template-functions.php
+  s_3ec2a6478eb375::t_70f18756e82ee3 221-222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "bce2489548e2ee52e5a775aed0f4e0bc66d9815f",
+  "prompts": {},
+  "sessions": {
+    "s_3ec2a6478eb375": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f271008-0e5b-4126-89a5-43db8d0c14bf",
+        "model": "unknown"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

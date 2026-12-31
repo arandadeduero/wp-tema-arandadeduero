@@ -218,7 +218,8 @@ function aranda_de_duero_redirect_old_paths() {
 		exit;
 	}
 }
-add_action( 'template_redirect', 'aranda_de_duero_redirect_old_paths' );
+// Before redirect_canonical() (10), which guesses a similar address: /tramites/ would lead to /tramites-por-situaciones/.
+add_action( 'template_redirect', 'aranda_de_duero_redirect_old_paths', 9 );
 
 /**
  * URL of the internal reporting channel (Ley 2/2023), or '' if none is configured.

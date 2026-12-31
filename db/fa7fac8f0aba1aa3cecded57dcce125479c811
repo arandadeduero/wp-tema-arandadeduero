@@ -1,0 +1,19 @@
+MEJORAS-OTROS-AYUNTAMIENTOS.md
+  s_3ec2a6478eb375::t_3e625addbbb78f 286
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "dbfa7fac8f0aba1aa3cecded57dcce125479c811",
+  "prompts": {},
+  "sessions": {
+    "s_3ec2a6478eb375": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f271008-0e5b-4126-89a5-43db8d0c14bf",
+        "model": "unknown"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

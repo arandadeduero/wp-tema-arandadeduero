@@ -260,7 +260,8 @@ function aranda_de_duero_is_apple_device( $user_agent ) {
 /**
  * The one map link for a pharmacy: Google Maps, or Apple Maps on an Apple device.
  *
- * It is chosen on the server from the User-Agent, so a page cache would have to vary on it (there is none now).
+ * It is chosen on the server from the User-Agent, so it only works on /farmacia-de-guardia/, which the page
+ * cache leaves out; a cached page passes an empty User-Agent and always gets Google Maps.
  *
  * @param array<string,mixed> $pharmacy   Pharmacy of the catalogue.
  * @param string|null         $user_agent User-Agent; the one of the request when omitted.

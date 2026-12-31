@@ -82,7 +82,7 @@ function aranda_de_duero_everyday_services() {
 				'address'    => (string) $pharmacy['address'],
 				'phone'      => aranda_de_duero_pharmacy_phone( isset( $pharmacy['phone'] ) ? $pharmacy['phone'] : '' ),
 				'phone_href' => empty( $pharmacy['phone'] ) ? '' : 'tel:' . $pharmacy['phone'],
-				'map'        => aranda_de_duero_pharmacy_map_link( $pharmacy ),
+				'map'        => aranda_de_duero_pharmacy_map_link( $pharmacy, '' ), // Google Maps for all: the home page is cached.
 			);
 		}
 

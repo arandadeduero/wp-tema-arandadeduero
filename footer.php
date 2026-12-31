@@ -52,7 +52,7 @@ $aranda_contact = aranda_de_duero_contact_info();
 							</a>
 						</li>
 						<li class="mb-2">
-							<a href="https://sede.arandadeduero.es/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=PTS2_TABLON">
+							<a href="<?php echo esc_url( aranda_de_duero_sede_url( '/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=PTS2_EMPLEO' ) ); ?>">
 								Ofertas de empleo
 							</a>
 						</li>

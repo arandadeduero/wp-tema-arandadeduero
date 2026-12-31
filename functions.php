@@ -782,44 +782,6 @@ function aranda_de_duero_content( $type, $order = null, $order_way = null, $limi
 	return new WP_Query( array_merge( $args, $extra_args ) );
 }
 
-function aranda_de_duero_temas( $slug ) {
-	$paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
-	$args  = array(
-		'post_type'      => 'post',
-		'order'          => 'desc',
-		'orderby'        => 'date',
-		'posts_per_page' => 25,
-		'paged'          => $paged,
-		'tax_query'      => array(
-			array(
-				'taxonomy' => 'tema',
-				'field'    => 'slug',
-				'terms'    => $slug,
-			),
-		),
-	);
-	return new WP_Query( $args );
-}
-
-function aranda_de_duero_concejalias( $slug ) {
-	$paged = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
-	$args  = array(
-		'post_type'      => 'post',
-		'order'          => 'desc',
-		'orderby'        => 'date',
-		'posts_per_page' => 25,
-		'paged'          => $paged,
-		'tax_query'      => array(
-			array(
-				'taxonomy' => 'concejalia',
-				'field'    => 'slug',
-				'terms'    => $slug,
-			),
-		),
-	);
-	return new WP_Query( $args );
-}
-
 /**
  * Registers an editor stylesheet for the theme.
  */

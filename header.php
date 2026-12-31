@@ -14,7 +14,9 @@
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-	<meta name="description" content="<?php echo esc_attr( get_bloginfo( 'description' ) ); ?>">
+	<?php if ( is_front_page() ) : // Jetpack prints the description of every other page. ?>
+		<meta name="description" content="<?php echo esc_attr( get_bloginfo( 'description' ) ); ?>">
+	<?php endif; ?>
 	<meta name="theme-color" content="<?php echo esc_attr( aranda_de_duero_brand_color() ); ?>">
 	<meta name="format-detection" content="telephone=no">
 
@@ -24,7 +26,7 @@
 <body <?php body_class(); ?>>
 	<?php wp_body_open(); ?>
 
-	<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'Skip to content', 'aranda-de-duero' ); ?></a>
+	<a class="skip-link screen-reader-text" href="#primary"><?php esc_html_e( 'Saltar al contenido', 'aranda-de-duero' ); ?></a>
 
 	<div id="page" class="site">
 		<?php $aranda_contact = aranda_de_duero_contact_info(); ?>
@@ -102,11 +104,11 @@
 					/* translators: %s: name of a menu item that has a submenu. */
 					$aranda_submenu_label = __( 'Mostrar submenú de %s', 'aranda-de-duero' );
 					?>
-					<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Primary Menu', 'aranda-de-duero' ); ?>" data-submenu-label="<?php echo esc_attr( $aranda_submenu_label ); ?>">
+					<nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Menú principal', 'aranda-de-duero' ); ?>" data-submenu-label="<?php echo esc_attr( $aranda_submenu_label ); ?>">
 						<button class="menu-toggle"
 							aria-controls="primary-menu"
 							aria-expanded="false"
-							aria-label="<?php esc_attr_e( 'Toggle navigation menu', 'aranda-de-duero' ); ?>"
+							aria-label="<?php esc_attr_e( 'Abrir o cerrar el menú', 'aranda-de-duero' ); ?>"
 							type="button">
 							<?php
 						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- aranda_de_duero_icon() returns SVG markup already sanitized by the WP 7.1 SVG Icon API (see inc/icons.php).

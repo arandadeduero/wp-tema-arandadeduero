@@ -95,11 +95,11 @@ msgid "Add widgets here."
 msgstr ""
 
 #: header.php:26
-msgid "Skip to content"
+msgid "Saltar al contenido"
 msgstr ""
 
 #: header.php:49
-msgid "Primary Menu"
+msgid "Menú principal"
 msgstr ""
 
 #. translators: %s: post date.

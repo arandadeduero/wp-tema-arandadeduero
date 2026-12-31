@@ -15,7 +15,7 @@
 get_header();
 $current_term = get_queried_object();
 aranda_de_duero_the_header_image( '', $current_term );
-$query = aranda_de_duero_concejalias( $current_term->slug );
+$query = $GLOBALS['wp_query']; // Posts only, 25 per page: aranda_de_duero_archive_page_size().
 ?>
 
 	<div class="container mt-4">

@@ -23,7 +23,7 @@
 get_header();
 $current_term = get_queried_object();
 aranda_de_duero_the_header_image( '', $current_term );
-$query = aranda_de_duero_temas( $current_term->slug );
+$query = $GLOBALS['wp_query']; // Posts only, 25 per page: aranda_de_duero_archive_page_size().
 
 $table_layout_terms = array( 'tributos', 'concursos', 'oposiciones-y-empleo', 'ayudas-y-subvenciones', 'empleo' );
 $is_table_layout    = in_array( $current_term->slug, $table_layout_terms, true );

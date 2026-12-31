@@ -110,4 +110,43 @@ class StructuredDataTest extends TestCase {
 		$this->assertSame( array( 'https://example.test/i.jpg' ), $graph[2]['image'] );
 		$this->assertCount( 2, $graph[3]['itemListElement'] );
 	}
+
+	public function test_event_dates_are_in_the_time_zone_of_the_site() {
+		\WP_Mock::userFunction( 'wp_timezone' )->andReturn( new DateTimeZone( 'Europe/Madrid' ) );
+		$event = array(
+			'event_begin'    => '2026-12-04',
+			'event_end'      => '2026-12-04',
+			'event_time'     => '19:00:00',
+			'event_endtime'  => '21:00:00',
+			'event_hide_end' => 0,
+		);
+
+		$this->assertSame(
+			array(
+				'startDate' => '2026-12-04T19:00:00+01:00',
+				'endDate'   => '2026-12-04T21:00:00+01:00',
+			),
+			aranda_de_duero_event_dates( $event )
+		);
+		$this->assertSame( '2027-07-04T19:00:00+02:00', aranda_de_duero_event_dates( array( 'event_begin' => '2027-07-04' ) + $event )['startDate'] );
+	}
+
+	public function test_a_hidden_end_time_is_not_published() {
+		\WP_Mock::userFunction( 'wp_timezone' )->andReturn( new DateTimeZone( 'Europe/Madrid' ) );
+		$event = array(
+			'event_begin'    => '2026-12-04',
+			'event_end'      => '2026-12-04',
+			'event_time'     => '19:00:00',
+			'event_endtime'  => '20:00:00',
+			'event_hide_end' => 1,
+		);
+
+		$this->assertArrayNotHasKey( 'endDate', aranda_de_duero_event_dates( $event ) );
+		$this->assertSame( '2026-12-06', aranda_de_duero_event_dates( array( 'event_end' => '2026-12-06' ) + $event )['endDate'] );
+	}
+
+	public function test_a_date_that_cannot_be_read_is_left_out() {
+		\WP_Mock::userFunction( 'wp_timezone' )->andReturn( new DateTimeZone( 'Europe/Madrid' ) );
+		$this->assertSame( array(), aranda_de_duero_event_dates( array( 'event_begin' => 'no es una fecha' ) ) );
+	}
 }

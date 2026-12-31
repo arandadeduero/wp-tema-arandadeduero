@@ -65,10 +65,7 @@ function aranda_de_duero_is_historic( $newest, $now ) {
 }
 
 /**
- * Page links of a custom query, in the markup the archives already style (.navigation.pagination).
- *
- * The main query of a term archive is not the one that is listed (it has its own, 25 per page), so
- * the_posts_pagination() would count the wrong pages.
+ * Page links of a query, in the markup the archives already style (.navigation.pagination).
  *
  * @param WP_Query $query Query being listed.
  * @return void

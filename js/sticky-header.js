@@ -20,14 +20,14 @@
 
     const setVar = (name, value) => root.style.setProperty(name, `${value}px`);
 
-    // The bar adds to the offset only while it sticks.
+    // On very low screens nothing sticks (see the CSS), so nothing adds to the offset nor shrinks.
+    const sticks = (element) => 'sticky' === getComputedStyle(element).position;
+
     const measure = () => {
         // Rounded down: the next bar then goes half a pixel under this one instead of leaving a gap where the page shows through.
-        const barHeight =
-            bar && 'sticky' === getComputedStyle(bar).position
-                ? Math.floor(bar.getBoundingClientRect().height)
-                : 0;
-        offset = barHeight + Math.floor(header.getBoundingClientRect().height);
+        const barHeight = bar && sticks(bar) ? Math.floor(bar.getBoundingClientRect().height) : 0;
+        offset =
+            barHeight + (sticks(header) ? Math.floor(header.getBoundingClientRect().height) : 0);
         setVar('--sticky-bar', barHeight);
         setVar('--sticky-offset', offset);
 
@@ -48,7 +48,10 @@
         if (!band || !sentinel) {
             return;
         }
-        band.classList.toggle('is-compact', sentinel.getBoundingClientRect().bottom <= offset + 1);
+        band.classList.toggle(
+            'is-compact',
+            sticks(band) && sentinel.getBoundingClientRect().bottom <= offset + 1
+        );
     };
 
     const onScroll = () => {

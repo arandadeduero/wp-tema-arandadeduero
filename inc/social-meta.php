@@ -119,7 +119,11 @@ function aranda_de_duero_social_meta_tags() {
 		$url   = get_permalink();
 		$type  = 'article';
 
-		$description = has_excerpt() ? get_the_excerpt() : wp_trim_words( wp_strip_all_tags( strip_shortcodes( get_post_field( 'post_content', get_the_ID() ) ) ), 55 );
+		if ( post_password_required() ) {
+			$description = ''; // The text of a protected entry stays out; the general description is used below.
+		} else {
+			$description = has_excerpt() ? get_the_excerpt() : wp_trim_words( wp_strip_all_tags( strip_shortcodes( get_post_field( 'post_content', get_the_ID() ) ) ), 55 );
+		}
 	} else {
 		global $wp;
 		$title       = wp_get_document_title();
@@ -173,3 +177,14 @@ add_action( 'wp_head', 'aranda_de_duero_social_meta_tags', 1 );
 
 // Avoid duplicate tags if Jetpack's own Open Graph module is active.
 add_filter( 'jetpack_enable_open_graph', '__return_false' );
+
+/**
+ * Add the services and the European projects to Jetpack's sitemap, which only lists posts and pages by default.
+ *
+ * @param string[] $post_types Post types of the sitemap.
+ * @return string[]
+ */
+function aranda_de_duero_sitemap_post_types( $post_types ) {
+	return array_values( array_unique( array_merge( (array) $post_types, array( 'servicio-municipal', 'proyecto-europeo' ) ) ) );
+}
+add_filter( 'jetpack_sitemap_post_types', 'aranda_de_duero_sitemap_post_types' );

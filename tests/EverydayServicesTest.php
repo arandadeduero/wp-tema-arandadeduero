@@ -4,6 +4,7 @@ use WP_Mock\Tools\TestCase;
 require_once dirname( __DIR__ ) . '/inc/template-functions.php';
 require_once dirname( __DIR__ ) . '/inc/pharmacies.php';
 require_once dirname( __DIR__ ) . '/inc/waste.php';
+require_once dirname( __DIR__ ) . '/inc/urban-bus.php';
 require_once dirname( __DIR__ ) . '/inc/everyday-services.php';
 
 class EverydayServicesTest extends TestCase {
@@ -37,18 +38,30 @@ class EverydayServicesTest extends TestCase {
 		$items = aranda_de_duero_everyday_services();
 
 		$this->assertCount( 1, $items );
-		$this->assertSame( 'Transporte: autobús urbano', $items[0]['title'] );
+		$this->assertSame( 'Autobús urbano', $items[0]['title'] );
 		$this->assertSame( 'https://busurbanoaranda.com/', $items[0]['url'] );
 		$this->assertTrue( $items[0]['new_tab'] );
 	}
 
-	public function test_the_bus_leads_to_its_service_once_published() {
+	private function bus_card_on( $day ) {
 		$this->mocks( array( 'transporte-urbano' ) );
+		\WP_Mock::userFunction( 'get_template_directory' )->andReturn( dirname( __DIR__ ) );
+		\WP_Mock::userFunction( 'current_time' )->andReturn( $day );
 
-		$items = aranda_de_duero_everyday_services();
+		return aranda_de_duero_everyday_services()[0];
+	}
 
-		$this->assertSame( 'https://www.arandadeduero.es/transporte-urbano/', $items[0]['url'] );
-		$this->assertFalse( $items[0]['new_tab'] );
+	public function test_the_bus_leads_to_its_service_once_published_and_says_when_it_comes_back() {
+		$card = $this->bus_card_on( '2027-01-01' );
+
+		$this->assertSame( 'https://www.arandadeduero.es/transporte-urbano/', $card['url'] );
+		$this->assertFalse( $card['new_tab'] );
+		$this->assertFalse( $card['bus']['runs'] );
+		$this->assertSame( '2027-01-02', $card['bus']['back'] );
+	}
+
+	public function test_the_bus_card_is_a_plain_link_without_the_holidays_of_the_year() {
+		$this->assertArrayNotHasKey( 'bus', $this->bus_card_on( '2028-01-03' ) );
 	}
 
 	public function test_every_page_appears_once_published_in_order_with_the_bus_last() {
@@ -61,7 +74,7 @@ class EverydayServicesTest extends TestCase {
 		$items = aranda_de_duero_everyday_services();
 
 		$this->assertSame(
-			array( 'Farmacia de guardia', 'Recogida de residuos', 'OMIC: información al consumidor', 'Objetos perdidos', 'Transporte: autobús urbano' ),
+			array( 'Farmacia de guardia', 'Recogida de residuos', 'OMIC: información al consumidor', 'Objetos perdidos', 'Autobús urbano' ),
 			array_column( $items, 'title' )
 		);
 	}

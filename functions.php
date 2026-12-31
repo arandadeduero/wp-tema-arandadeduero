@@ -457,6 +457,11 @@ require get_template_directory() . '/inc/pharmacies.php';
 require get_template_directory() . '/inc/waste.php';
 
 /**
+ * Urban bus: whether it runs today (data/autobus/festivos.json), for its card of the home page.
+ */
+require get_template_directory() . '/inc/urban-bus.php';
+
+/**
  * Tax calendar: payment periods by year (page-calendario-fiscal.php).
  */
 require get_template_directory() . '/inc/fiscal.php';

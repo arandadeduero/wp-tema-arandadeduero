@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "note": "Festivos en los que no hay autobús urbano (los domingos no hace falta ponerlos). Una entrada por día: {\"date\": \"AAAA-MM-DD\", \"reason\": \"motivo\"}. Un año sin ningún día aquí se considera sin calendario: la tarjeta de la portada no dice ni sí ni no.",
+    "source": "Decreto 7/2026, de 26 de marzo (fiestas laborales de Castilla y León en 2027) y BOP de Burgos n.º 145, de 4 de agosto de 2026 (fiestas locales). De 2026 solo está la Navidad: la tarjeta empezó el 2026-12-31. «No hay servicio» en domingos y festivos: carteles de busurbanoaranda.com, 2026-12-31."
+  },
+  "days": [
+    { "date": "2026-12-25", "reason": "Navidad" },
+    { "date": "2027-01-01", "reason": "Año Nuevo" },
+    { "date": "2027-01-06", "reason": "Epifanía del Señor" },
+    { "date": "2027-03-25", "reason": "Jueves Santo" },
+    { "date": "2027-03-26", "reason": "Viernes Santo" },
+    { "date": "2027-04-23", "reason": "Fiesta de Castilla y León" },
+    { "date": "2027-05-01", "reason": "Fiesta del Trabajo" },
+    { "date": "2027-08-16", "reason": "Lunes siguiente a la Asunción" },
+    { "date": "2027-09-13", "reason": "Fiesta local" },
+    { "date": "2027-09-14", "reason": "Fiesta local" },
+    { "date": "2027-10-12", "reason": "Fiesta Nacional de España" },
+    { "date": "2027-11-01", "reason": "Todos los Santos" },
+    { "date": "2027-12-06", "reason": "Día de la Constitución" },
+    { "date": "2027-12-08", "reason": "Inmaculada Concepción" },
+    { "date": "2027-12-25", "reason": "Navidad" }
+  ]
+}

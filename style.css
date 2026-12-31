@@ -438,7 +438,7 @@ select {
 }
 
 .main-navigation ul ul li:hover > ul,
-.main-navigation ul ul li.focus > ul {
+.main-navigation ul ul li:focus-within > ul {
     display: block;
     left: auto;
 }

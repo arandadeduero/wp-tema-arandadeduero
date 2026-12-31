@@ -224,7 +224,8 @@ input[type='submit']:hover {
 .current-menu-item > a,
 .current-menu-item > a:hover,
 .current-menu-parent > a,
-.current-menu-parent > a:hover {
+.current-menu-parent > a:hover,
+.current-menu-parent > .submenu-toggle {
     color: var(--color-white) !important;
 }
 
@@ -509,9 +510,79 @@ header .custom-logo-link {
     color: var(--color-primary);
 }
 
-/* Botón de submenú que añade js/navigation.js: solo se ve en el menú móvil. */
+/* Botón de submenú que añade js/navigation.js. Flecha dibujada con CSS: apunta abajo y gira al abrir. */
 .submenu-toggle {
-    display: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.submenu-toggle::before {
+    content: '';
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: 0 auto;
+    border-right: 2px solid currentcolor;
+    border-bottom: 2px solid currentcolor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform var(--transition-fast);
+}
+
+.submenu-toggle[aria-expanded='true']::before {
+    transform: translateY(2px) rotate(-135deg);
+}
+
+/* Un padre sin página propia no es un enlace, pero al tocarlo abre su submenú. */
+#primary-menu a:not([href]) {
+    cursor: pointer;
+}
+
+@media (width >= 768px) {
+    #primary-menu > .menu-item-has-children {
+        display: flex;
+        align-items: center;
+    }
+
+    .submenu-toggle {
+        flex: none;
+        width: 1.5rem;
+        height: 1.5rem;
+        margin-right: -0.5rem;
+    }
+
+    /* Con JavaScript manda la clase is-open; cerrados, sus enlaces no reciben el foco. */
+    #primary-menu.has-submenu-toggles li:not(.is-open) > .sub-menu {
+        visibility: hidden;
+    }
+
+    #primary-menu .is-open > .sub-menu {
+        left: 0;
+    }
+}
+
+@media (width >= 768px) and (width < 900px) {
+    #primary-menu > li {
+        padding-inline: var(--spacing-xs);
+    }
+
+    .submenu-toggle {
+        margin-inline: -0.25rem;
+    }
+}
+
+/* Sin JavaScript no hay botón que abra el panel del móvil: se muestra siempre. */
+@media (scripting: none) and (width <= 767px) {
+    body .main-navigation .menu-toggle {
+        display: none;
+    }
+
+    body .main-navigation #primary-menu,
+    body .main-navigation #primary-menu .sub-menu {
+        display: block;
+    }
 }
 
 /*
@@ -614,7 +685,7 @@ header .custom-logo-link {
         text-decoration: none;
     }
 
-    body #primary-menu > li:hover {
+    body #primary-menu > li:not(.sub-menu):hover {
         text-decoration: none;
     }
 
@@ -629,28 +700,7 @@ header .custom-logo-link {
         right: 0;
         width: 3rem;
         height: 3rem;
-        padding: 0;
-        border: 0;
-        background: none;
         color: var(--color-text);
-        cursor: pointer;
-    }
-
-    /* Flecha dibujada con CSS: apunta abajo y gira al abrir. */
-    .submenu-toggle::before {
-        content: '';
-        display: block;
-        width: 0.5rem;
-        height: 0.5rem;
-        margin: 0 auto;
-        border-right: 2px solid currentcolor;
-        border-bottom: 2px solid currentcolor;
-        transform: translateY(-2px) rotate(45deg);
-        transition: transform var(--transition-fast);
-    }
-
-    .submenu-toggle[aria-expanded='true']::before {
-        transform: translateY(2px) rotate(-135deg);
     }
 
     /* Submenús: ocultos hasta pulsar su botón (solo si el JS lo ha añadido, para no esconderlos sin él). */
@@ -718,11 +768,10 @@ header .custom-logo-link {
 
 /* Main Navigation */
 .main-navigation li:hover > ul,
-.main-navigation li:focus > ul,
 .main-navigation li > ul {
     background: var(--color-white);
     text-align: left;
-    top: 55px;
+    top: 100%;
     flex-direction: column;
 }
 
@@ -742,7 +791,7 @@ header .custom-logo-link {
 }
 
 .main-navigation ul li:hover > ul,
-.main-navigation ul li.focus > ul {
+.main-navigation ul li:focus-within > ul {
     left: 0;
 }
 

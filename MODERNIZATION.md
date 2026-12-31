@@ -9,6 +9,9 @@ historial de git.
 - Sin jQuery ni JavaScript de terceros: todo es JavaScript moderno (`const`/`let`, funciones flecha, `querySelector`) y
   son ficheros propios en `js/`: `navigation.js` (menú móvil), `sticky-header.js` (cabecera fija), `home-carousel.js` (carrusel de la portada), `search-suggest.js` (sugerencias del buscador),
   `event-poster.js` (cartel del evento, solo en `single-mc-events`), `norms-list.js` (ordenanzas), `chatbot.js` (asistente) y `aranda-de-duero.js`.
+- Menú principal (`navigation.js`, 2026-12-31): un submenú abierto es la clase `is-open`, lo abra el ratón, un toque o el teclado (la flecha es un botón con
+  `aria-expanded`). Lo cierran Escape, tocar fuera, salir con el ratón o con el foco. Los padres con `#` pierden el `href`, así que no saltan arriba ni
+  duplican paradas de tabulador. Sin JavaScript abre el CSS con `:hover` y `:focus-within`, y en móvil el panel sale desplegado.
 - Los scripts del tema se cargan con `defer` y en el pie (`functions.php`).
 - ESLint con `--max-warnings 0` (`npm run lint:js`).
 

@@ -107,7 +107,7 @@ No hay entorno de pruebas ni WordPress en local. Se verifica con:
 4. Tras desplegar: Lighthouse sobre la web real y medición del LCP (red Fast 4G, CPU ×4).
 
 Caché de página: WP Super Cache desde 2026-12-21 (antes Cache Enabler, desactivado el 2026-10-25). Devuelve la versión anterior hasta
-que se vacía o caduca (30 min): para ver código recién desplegado, añadir un parámetro a la URL (`/?sin-cache=x`), que no se cachea.
+que se vacía o caduca (30 min; `/farmacia-de-guardia/` y `/recogida-de-residuos/` están excluidas porque cambian cada día): para ver código recién desplegado, añadir un parámetro a la URL (`/?sin-cache=x`), que no se cachea.
 
 ## Dependencias y seguridad
 

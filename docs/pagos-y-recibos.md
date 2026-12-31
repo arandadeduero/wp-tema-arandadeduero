@@ -29,9 +29,18 @@ siguen lo que la propia sede dice de cada servicio. Se editan en `aranda_de_duer
 ## Trámites por situaciones
 Plantilla `page-tramites-situaciones.php` (datos en `inc/situations.php`). **Hay que crear la página en WordPress:** título «Trámites por
 situaciones», dirección (slug) `tramites-por-situaciones` y plantilla **«Plantilla Trámites por situaciones»**. Mientras no exista, el buscador no
-la ofrece. Cada situación agrupa trámites del portal (`/tramite/<slug>/`) y servicios de la sede. Para añadir un trámite: añadirlo a
-`aranda_de_duero_portal_procedures()` (con su dirección exacta) y a la situación que corresponda. **Las direcciones están escritas a mano**: si
+la ofrece. Cada situación agrupa trámites y servicios de la sede. Para añadir un trámite: añadirlo a
+`aranda_de_duero_procedure_rows()` (con su dirección exacta) y a la situación que corresponda. **Las direcciones están escritas a mano**: si
 alguien renombra un trámite en WordPress, su tarjeta dará 404; hay que revisarlas de vez en cuando (ver la memoria del proyecto).
+
+## Página «Trámites» (`/tramites/`)
+Plantilla `page-tramite.php`; los grupos y las tarjetas están en `aranda_de_duero_procedure_groups()` (`inc/situations.php`). **Ya no lista sola las fichas
+de WordPress**: una ficha nueva hay que añadirla a mano a esa función (sale sola en el índice `/tramite/`). Se eligieron por el número de
+presentaciones en la sede entre el 1-1-2025 y el 26-12-2026.
+
+**Fichas que se retiran porque el trámite ya se explica en la sede:** en `aranda_de_duero_procedure_rows()` se añade como quinto dato el número del
+trámite en la sede (`DETALLE`). Con eso las tarjetas, el buscador y la dirección antigua `/tramite/<slug>/` (301, solo cuando la ficha está en
+borrador) llevan a la sede. Para recuperar una ficha: publicarla y quitar ese número.
 
 ## Buscador «¿Qué necesitas?»
 El campo de la home y de los resultados de búsqueda, y el bloque «Servicios y trámites» que sale encima de los resultados, leen de las mismas

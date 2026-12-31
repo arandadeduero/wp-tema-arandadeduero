@@ -118,7 +118,7 @@ function aranda_de_duero_service_directory() {
 	}
 
 	// OMIC, objetos perdidos and the bus come from aranda_de_duero_everyday_services(), already in the pool.
-	$entries[] = aranda_de_duero_directory_entry( __( 'Trámites del portal', 'aranda-de-duero' ), __( 'Todos los trámites con página propia en este portal.', 'aranda-de-duero' ), home_url( '/tramites/' ), 'tramites tramite solicitudes modelos documentacion', false );
+	$entries[] = aranda_de_duero_directory_entry( __( 'Los trámites más usados', 'aranda-de-duero' ), __( 'Los más usados y los demás, por temas.', 'aranda-de-duero' ), home_url( '/tramites/' ), 'tramites tramite solicitudes modelos documentacion', false );
 
 	$situations = aranda_de_duero_situations_url();
 	if ( '' !== $situations ) {

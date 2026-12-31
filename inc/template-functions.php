@@ -208,6 +208,9 @@ function aranda_de_duero_redirect_old_paths() {
 	if ( '' === $target ) {
 		$target = aranda_de_duero_replaced_post_redirect_target( $path );
 	}
+	if ( '' === $target ) {
+		$target = aranda_de_duero_moved_procedure_redirect_target( $path );
+	}
 	if ( '' !== $target ) {
 		wp_redirect( $target, 301 ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- fixed addresses of the theme, not user input.
 		exit;

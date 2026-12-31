@@ -27,9 +27,11 @@ $aranda_intro = wp_parse_args(
 	<?php foreach ( $aranda_intro['lead'] as $aranda_paragraph ) : ?>
 		<p class="page-intro-lead"><?php echo esc_html( $aranda_paragraph ); ?></p>
 	<?php endforeach; ?>
+	<?php if ( array() !== $aranda_intro['tips'] ) : ?>
 	<ul class="page-intro-tips">
 		<?php foreach ( $aranda_intro['tips'] as $aranda_tip ) : ?>
 			<li><strong><?php echo esc_html( $aranda_tip[0] ); ?></strong> <?php echo esc_html( $aranda_tip[1] ); ?></li>
 		<?php endforeach; ?>
 	</ul>
+	<?php endif; ?>
 </header><!-- .page-intro -->

@@ -24,19 +24,19 @@ class SituationsTest extends TestCase {
 		\WP_Mock::userFunction( 'is_wp_error' )->andReturn( false );
 	}
 
-	public function test_every_procedure_points_to_its_page_in_this_site() {
+	public function test_every_procedure_points_to_its_page_or_to_the_office() {
 		$this->mocks();
 
 		$procedures = aranda_de_duero_portal_procedures();
 
 		$this->assertCount( 16, $procedures );
 		foreach ( $procedures as $key => $procedure ) {
-			$this->assertStringStartsWith( 'https://www.arandadeduero.es/tramite/', $procedure['url'], $key );
-			$this->assertStringEndsWith( '/', $procedure['url'], $key );
+			$start = $procedure['new_tab'] ? 'https://sede.arandadeduero.es/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=CATALOGO&DETALLE=6269' : 'https://www.arandadeduero.es/tramite/';
+			$this->assertStringStartsWith( $start, $procedure['url'], $key );
 			$this->assertNotSame( '', $procedure['title'], $key );
 			$this->assertNotSame( '', $procedure['text'], $key );
-			$this->assertFalse( $procedure['new_tab'], $key );
 		}
+		$this->assertCount( 10, array_filter( array_column( $procedures, 'new_tab' ) ) );
 		$urls = array_column( $procedures, 'url' );
 		$this->assertSame( $urls, array_values( array_unique( $urls ) ) );
 	}
@@ -102,11 +102,38 @@ class SituationsTest extends TestCase {
 			'ibi'           => 'Impuesto sobre bienes inmuebles (IBI)',
 			'obra'          => 'Obra mayor',
 			'terraza'       => 'Veladores y terrazas',
-			'plusvalia'     => 'Impuesto de plusvalías',
-			'empadronarme'  => 'Altas, cambios de domicilio y renovaciones del padrón',
+			'plusvalia'     => 'Plusvalía: declaración',
+			'empadronarme'  => 'Altas y cambios en el padrón',
 		);
 		foreach ( $expected as $query => $title ) {
 			$this->assertContains( $title, array_column( aranda_de_duero_search_services( $query ), 'title' ), $query );
+		}
+	}
+
+	public function test_the_old_address_of_a_moved_procedure_leads_to_the_office() {
+		$this->mocks();
+
+		$this->assertStringEndsWith( 'DETALLE=6269004131923150599500', aranda_de_duero_moved_procedure_redirect_target( '/tramite/solicitud-de-obra-mayor/' ) );
+		foreach ( array( '/', '/solicitud-de-obra-mayor/', '/tramite/', '/tramite/impuesto-sobre-bienes-inmuebles-i-b-i/', '/tramite/solicitud-de-ocupacion-de-via-publica/' ) as $path ) {
+			$this->assertSame( '', aranda_de_duero_moved_procedure_redirect_target( $path ), $path );
+		}
+	}
+
+	public function test_the_procedures_page_only_lists_procedures_of_the_catalogue_once() {
+		$this->mocks( new WP_Post() );
+		$catalog = json_decode( file_get_contents( dirname( __DIR__ ) . '/data/sede/tramites.json' ), true );
+		$ids     = array_column( $catalog['procedures'], 'id' );
+
+		$items = array_merge( ...array_column( aranda_de_duero_procedure_groups(), 'items' ) );
+		$urls  = array_column( $items, 'url' );
+
+		$this->assertCount( 30, $items );
+		$this->assertSame( $urls, array_values( array_unique( $urls ) ) );
+		foreach ( $items as $item ) {
+			$this->assertSame( str_starts_with( $item['url'], 'https://sede.' ), '' !== $item['note'], $item['title'] );
+			if ( preg_match( '/DETALLE=(\\d+)$/', $item['url'], $match ) ) {
+				$this->assertContains( $match[1], $ids, $item['title'] );
+			}
 		}
 	}
 

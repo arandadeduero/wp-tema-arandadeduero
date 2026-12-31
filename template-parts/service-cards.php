@@ -3,7 +3,7 @@
  * A list of service cards (title, one-line description, link): «Accesos frecuentes» and «Pagos y recibos».
  *
  * Passed with get_template_part() as the third argument:
- * - `items` (array<int, array<string, mixed>>) The cards: title, text, url, new_tab; the pharmacy on duty also has `pharmacy` (name,
+ * - `items` (array<int, array<string, mixed>>) The cards: title, text, url, new_tab, and an optional `note` (a second line); the pharmacy on duty also has `pharmacy` (name,
  *   address, phone, phone_href, map), the waste card has `waste` (known, ban, next, bulky_phone, bulky_href, bulky_label) and the
  *   urban bus has `bus` (runs, text, back, phone, phone_href).
  *
@@ -128,6 +128,9 @@ if ( array() === $aranda_cards['items'] ) {
 					target="_blank" rel="noopener"<?php endif; ?>>
 				<span class="service-card-title"><?php echo esc_html( $aranda_card['title'] ); ?></span>
 				<span class="service-card-text"><?php echo esc_html( $aranda_card['text'] ); ?></span>
+				<?php if ( ! empty( $aranda_card['note'] ) ) : ?>
+					<span class="service-card-text"><?php echo esc_html( $aranda_card['note'] ); ?></span>
+				<?php endif; ?>
 				<?php
 				if ( $aranda_card['new_tab'] ) {
 					aranda_de_duero_the_new_tab_notice();

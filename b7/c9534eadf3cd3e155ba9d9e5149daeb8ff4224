@@ -1,0 +1,27 @@
+docs/pagos-y-recibos.md
+  s_3ec2a6478eb375::t_fd9813eb6fb5ff 37-38
+tests/ContactInfoTest.php
+  s_3ec2a6478eb375::t_fd9813eb6fb5ff 79
+MEJORAS-OTROS-AYUNTAMIENTOS.md
+  s_3ec2a6478eb375::t_fd9813eb6fb5ff 292
+inc/template-functions.php
+  s_3ec2a6478eb375::t_fd9813eb6fb5ff 183-184
+template-parts/service-cards.php
+  s_3ec2a6478eb375::t_4c7449dfab81a6 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b7c9534eadf3cd3e155ba9d9e5149daeb8ff4224",
+  "prompts": {},
+  "sessions": {
+    "s_3ec2a6478eb375": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f271008-0e5b-4126-89a5-43db8d0c14bf",
+        "model": "unknown"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

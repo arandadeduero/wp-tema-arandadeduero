@@ -86,4 +86,30 @@ class SocialMetaTest extends TestCase {
 		define( 'WPSEO_VERSION', '1.0' );
 		$this->assertTrue( aranda_de_duero_has_external_og_tags() );
 	}
+
+	private function archive_canonical( $paged ) {
+		foreach ( array( 'is_category' => false, 'is_tag' => false, 'is_tax' => true, 'is_wp_error' => false ) as $function => $value ) {
+			\WP_Mock::userFunction( $function )->andReturn( $value );
+		}
+		\WP_Mock::userFunction( 'get_queried_object' )->andReturn( (object) array( 'term_id' => 7 ) );
+		\WP_Mock::userFunction( 'get_term_link' )->andReturn( 'https://www.arandadeduero.es/tema/salud/' );
+		\WP_Mock::userFunction( 'get_query_var' )->with( 'paged' )->andReturn( $paged );
+		\WP_Mock::userFunction( 'get_pagenum_link' )->andReturnUsing(
+			function ( $page ) {
+				return 'https://www.arandadeduero.es/tema/salud/page/' . $page . '/';
+			}
+		);
+		\WP_Mock::userFunction( 'esc_url' )->andReturnArg( 0 );
+		ob_start();
+		aranda_de_duero_archive_canonical();
+		return trim( ob_get_clean() );
+	}
+
+	public function test_the_first_page_of_an_archive_is_canonical_without_a_number() {
+		$this->assertSame( '<link rel="canonical" href="https://www.arandadeduero.es/tema/salud/" />', $this->archive_canonical( 0 ) );
+	}
+
+	public function test_every_other_page_of_an_archive_is_its_own_canonical() {
+		$this->assertSame( '<link rel="canonical" href="https://www.arandadeduero.es/tema/salud/page/3/" />', $this->archive_canonical( 3 ) );
+	}
 }

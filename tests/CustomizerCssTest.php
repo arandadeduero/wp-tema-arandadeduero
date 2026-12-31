@@ -36,4 +36,19 @@ class CustomizerCssTest extends TestCase {
 		$this->assertSame( '#005b99', $variables['--aranda-link-color'] );
 		$this->assertSame( '#000000', $variables['--aranda-text-color'] );
 	}
+
+	private function saved_script( $allowed ) {
+		\WP_Mock::userFunction( 'current_user_can' )->with( 'unfiltered_html' )->andReturn( $allowed );
+		\WP_Mock::userFunction( 'get_theme_mod' )->andReturn( 'stored' );
+
+		return aranda_de_duero_sanitize_custom_script( 'submitted' );
+	}
+
+	public function test_only_who_may_post_unfiltered_html_changes_the_custom_script() {
+		$this->assertSame( 'submitted', $this->saved_script( true ) );
+	}
+
+	public function test_the_custom_script_stays_as_it_was_for_the_rest() {
+		$this->assertSame( 'stored', $this->saved_script( false ) );
+	}
 }

@@ -1,0 +1,42 @@
+inc/urban-bus.php
+  s_3ec2a6478eb375::t_d02dbb7f054d8a 1-75
+docs/servicios-cotidianos.md
+  s_3ec2a6478eb375::t_d02dbb7f054d8a 53-59
+data/autobus/festivos.json
+  s_3ec2a6478eb375::t_d02dbb7f054d8a 1-23
+tests/EverydayServicesTest.php
+  s_3ec2a6478eb375::t_736d4cb7e60e00 46,48-49,51-61,63-64
+  s_3ec2a6478eb375::t_d02dbb7f054d8a 7,41,77
+tests/SearchTest.php
+  s_3ec2a6478eb375::t_d02dbb7f054d8a 197
+inc/everyday-services.php
+  s_3ec2a6478eb375::t_736d4cb7e60e00 139,148-149
+  s_3ec2a6478eb375::t_d02dbb7f054d8a 140,147,150-159
+  s_3ec2a6478eb375::t_1bd8bc60be9879 160
+functions.php
+  s_3ec2a6478eb375::t_d02dbb7f054d8a 460-463
+  s_3ec2a6478eb375::t_98799cc65dd4ac 459
+template-parts/service-cards.php
+  s_3ec2a6478eb375::t_d02dbb7f054d8a 7-8,59-85
+  s_3ec2a6478eb375::t_2b9230caf829b3 86-89
+tests/UrbanBusTest.php
+  s_3ec2a6478eb375::t_d02dbb7f054d8a 1-42
+MEJORAS-OTROS-AYUNTAMIENTOS.md
+  s_3ec2a6478eb375::t_fe5c7244a44f7c 289
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6b4dcda874833e0257610c69866b3fd6f29b7761",
+  "prompts": {},
+  "sessions": {
+    "s_3ec2a6478eb375": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f271008-0e5b-4126-89a5-43db8d0c14bf",
+        "model": "unknown"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

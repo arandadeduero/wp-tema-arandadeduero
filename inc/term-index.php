@@ -2,10 +2,9 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Index pages /tema/, /concejalia/ and /tramite/.
+ * Index pages /tema/ and /concejalia/.
  *
- * WordPress has no page there (the taxonomies and the post type are registered by the Custom Post Type UI plugin without an
- * archive), so those addresses were a 404. This answers them with a list of what exists: the terms that have content for
+ * WordPress has no page there (a taxonomy has no page of its own), so those addresses were a 404. This answers them with a list of what exists: the terms that have content for
  * everybody, and every term with its numbers and an edit link for administrators, to see at a glance what is in use.
  * They are not for search engines (noindex).
  *
@@ -19,12 +18,12 @@ defined( 'ABSPATH' ) || exit;
  * Which index a request path is, or '' when it is none.
  *
  * @param string $path Path of the request without the site address, as in $wp->request («tema», «concejalia/»…).
- * @return string `tema`, `concejalia`, `tramite` or ''.
+ * @return string `tema`, `concejalia` or ''.
  */
 function aranda_de_duero_term_index_kind( $path ) {
 	$path = strtolower( trim( $path, '/' ) );
 
-	return in_array( $path, array( 'tema', 'concejalia', 'tramite' ), true ) ? $path : '';
+	return in_array( $path, array( 'tema', 'concejalia' ), true ) ? $path : '';
 }
 
 /**
@@ -91,8 +90,7 @@ add_filter( 'template_include', 'aranda_de_duero_term_index_template', 99 );
 /**
  * Do not let WordPress guess another address for an index.
  *
- * Before answering a 404, WordPress looks for a post whose slug starts with the requested one and redirects to it: /tramite/ went
- * to the first procedure whose slug begins with «tramite-…», so the index was never reached.
+ * Before answering a 404, WordPress looks for a post whose slug starts with the requested one and redirects to it.
  *
  * @param string|null $pre Address WordPress guessed, or null to let it guess.
  * @return string|false|null
@@ -112,7 +110,6 @@ function aranda_de_duero_term_index_title( $title ) {
 	$labels = array(
 		'tema'       => __( 'Temas', 'aranda-de-duero' ),
 		'concejalia' => __( 'Concejalías', 'aranda-de-duero' ),
-		'tramite'    => __( 'Trámites', 'aranda-de-duero' ),
 	);
 	$kind   = aranda_de_duero_current_term_index();
 

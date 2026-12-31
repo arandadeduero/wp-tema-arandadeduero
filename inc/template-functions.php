@@ -183,7 +183,7 @@ function aranda_de_duero_replaced_post_redirect_target( $path ) {
 		// The «Trámites» page (12359, unpublished 2026-12-31): the catalogue of the electronic office.
 		'tramites'                                               => aranda_de_duero_catalog_url(),
 		// Procedure sheet with nothing but the name of the fee (12209, unpublished 2026-12-29), merged into the one it belongs to.
-		'tramite/tasa-ocupacion-de-terrenos-con-materiales-construccion' => home_url( '/tramite/solicitud-de-ocupacion-de-via-publica/' ),
+		'tramite/tasa-ocupacion-de-terrenos-con-materiales-construccion' => home_url( '/servicios/ocupacion-de-la-via-publica/' ),
 	);
 	$path     = trim( (string) $path, '/' );
 	if ( ! isset( $replaced[ $path ] ) ) {
@@ -336,13 +336,12 @@ add_filter( 'wp_video_shortcode_override', 'aranda_de_duero_youtube_video_shortc
 /**
  * Whether the current post is more than 2 years old.
  *
- * A procedure counts from its last modification, because its sheet is reviewed in place. The news count from their publication:
- * bulk edits (the reclassification of 2026) changed the modification date of all of them.
+ * It counts from the publication: bulk edits (the reclassification of 2026) changed the modification date of all the news.
  *
  * @return bool
  */
 function aranda_de_duero_is_post_old() {
-	$date = 'tramite' === get_post_type() ? get_the_modified_date( 'U' ) : get_the_date( 'U' );
+	$date = get_the_date( 'U' );
 	// phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested -- intentional: get_the_date('U') is likewise a site-local-time value read as a timestamp, so the two stay consistent with each other.
 	$now = current_time( 'U' );
 

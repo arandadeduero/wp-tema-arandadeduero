@@ -78,7 +78,7 @@ class ContactInfoTest extends TestCase {
 		$this->assertSame( 'https://contratos.arandadeduero.es/', aranda_de_duero_replaced_post_redirect_target( '/perfil-del-contratante/' ) );
 		$this->assertStringEndsWith( '/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=CATALOGO', aranda_de_duero_replaced_post_redirect_target( '/tramites/' ) );
 		$this->assertStringEndsWith( '/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=PTS2_FAQS', aranda_de_duero_replaced_post_redirect_target( '/preguntas-mas-frecuentes/' ) );
-		$this->assertSame( 'https://www.arandadeduero.es/tramite/solicitud-de-ocupacion-de-via-publica/', aranda_de_duero_replaced_post_redirect_target( '/tramite/tasa-ocupacion-de-terrenos-con-materiales-construccion/' ) );
+		$this->assertSame( 'https://www.arandadeduero.es/servicios/ocupacion-de-la-via-publica/', aranda_de_duero_replaced_post_redirect_target( '/tramite/tasa-ocupacion-de-terrenos-con-materiales-construccion/' ) );
 		$this->assertSame( '', aranda_de_duero_replaced_post_redirect_target( '/trenes-destinos-horarios-y-tarifas/' ) );
 	}
 

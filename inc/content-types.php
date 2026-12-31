@@ -4,7 +4,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Content types and taxonomies of the site. Most were registered by the Custom Post Type UI plugin.
  *
- * The arguments of `seccion-principal`, `actividad`, `especial`, `tramite` and the six original taxonomies are the ones that
+ * The arguments of `seccion-principal`, `actividad`, `especial` and the five original taxonomies are the ones that
  * plugin exported («Obtener el código», 2026-10-20), so nothing changes for their content, addresses or editors. `servicio-municipal`
  * (2026-10-25) is new, added by the theme itself: the «Biblioteca», «Escuela de música»… services of each concejalía, as their own
  * pages (`concejalia` is the taxonomy that links a service to its concejalía; the old `servicio` taxonomy is unrelated classification
@@ -91,12 +91,6 @@ function aranda_de_duero_post_types() {
 			'Especiales',
 			array( 'taxonomies' => array( 'concejalia' ) )
 		),
-		'tramite' => aranda_de_duero_post_type_args(
-			'tramite',
-			'Trámite',
-			'Trámites',
-			array( 'taxonomies' => array( 'concejalia' ) )
-		),
 		'servicio-municipal' => aranda_de_duero_post_type_args(
 			'servicio-municipal',
 			'Servicio',
@@ -173,7 +167,7 @@ function aranda_de_duero_taxonomy_args( $slug, $singular, $plural, $hierarchy = 
 /**
  * The taxonomies: slug => array( object types, arguments ).
  *
- * The types that also list a taxonomy in their own `taxonomies` argument (actividad, especial, tramite) get it from there.
+ * The types that also list a taxonomy in their own `taxonomies` argument (actividad, especial) get it from there.
  *
  * @return array<string,array{0:string[],1:array<string,mixed>}>
  */
@@ -183,7 +177,6 @@ function aranda_de_duero_taxonomies() {
 		'concejalia'            => array( array( 'post' ), aranda_de_duero_taxonomy_args( 'concejalia', 'Concejalía', 'Concejalías' ) ),
 		'tema'                  => array( array( 'post' ), aranda_de_duero_taxonomy_args( 'tema', 'Tema', 'Temas' ) ),
 		'servicio'              => array( array( 'post' ), aranda_de_duero_taxonomy_args( 'servicio', 'Servicio', 'Servicios' ) ),
-		'categoria_tramite'     => array( array( 'tramite' ), aranda_de_duero_taxonomy_args( 'categoria_tramite', 'Categoría de Trámite', 'Categorías de Trámite' ) ),
 		'home_section_category' => array( array( 'seccion-principal' ), aranda_de_duero_taxonomy_args( 'home_section_category', 'Categoría de sección principal', 'Categorias de Sección Principal', true ) ),
 	);
 }

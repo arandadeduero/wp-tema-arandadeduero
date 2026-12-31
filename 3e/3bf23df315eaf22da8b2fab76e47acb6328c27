@@ -1,0 +1,44 @@
+inc/situations.php
+  s_3ec2a6478eb375::t_a154df80a13f1f 58,60
+  s_3ec2a6478eb375::t_f3776bf0d6b322 8,15,17-26,28,30-47,49,51-57,59,61-73,75,79-80,195-196,208-305
+template-parts/service-cards.php
+  s_3ec2a6478eb375::t_f3776bf0d6b322 6,131-133
+docs/pagos-y-recibos.md
+  s_3ec2a6478eb375::t_a154df80a13f1f 32-33,36-43
+  s_3ec2a6478eb375::t_f61e1194213fc8 44
+tests/SituationsTest.php
+  s_3ec2a6478eb375::t_f3776bf0d6b322 27,34-35,39,105-106,113-138
+  s_3ec2a6478eb375::t_af9f1347a2114b 139
+inc/services.php
+  s_3ec2a6478eb375::t_f3776bf0d6b322 84
+inc/search.php
+  s_3ec2a6478eb375::t_f3776bf0d6b322 121
+inc/template-functions.php
+  s_3ec2a6478eb375::t_f3776bf0d6b322 211-213
+tests/SearchTest.php
+  s_3ec2a6478eb375::t_a154df80a13f1f 100,120
+MODERNIZATION.md
+  s_3ec2a6478eb375::t_a154df80a13f1f 78-80
+template-parts/page-intro.php
+  s_3ec2a6478eb375::t_f3776bf0d6b322 30,36
+page-tramite.php
+  s_3ec2a6478eb375::t_f3776bf0d6b322 21-37
+MEJORAS-OTROS-AYUNTAMIENTOS.md
+  s_3ec2a6478eb375::t_a154df80a13f1f 291
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3e3bf23df315eaf22da8b2fab76e47acb6328c27",
+  "prompts": {},
+  "sessions": {
+    "s_3ec2a6478eb375": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f271008-0e5b-4126-89a5-43db8d0c14bf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

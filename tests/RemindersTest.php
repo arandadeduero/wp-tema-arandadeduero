@@ -2,6 +2,10 @@
 use WP_Mock\Tools\TestCase;
 
 require_once dirname( __DIR__ ) . '/inc/reminders.php';
+require_once dirname( __DIR__ ) . '/inc/pharmacies.php';
+require_once dirname( __DIR__ ) . '/inc/waste.php';
+require_once dirname( __DIR__ ) . '/inc/urban-bus.php';
+require_once dirname( __DIR__ ) . '/inc/fiscal.php';
 
 class RemindersTest extends TestCase {
 
@@ -9,6 +13,7 @@ class RemindersTest extends TestCase {
 
 	private function mocks() {
 		$this->stub_wp_basics();
+		\WP_Mock::userFunction( 'get_template_directory' )->andReturn( dirname( __DIR__ ) );
 	}
 
 	public function test_both_addresses_receive_the_reminders() {
@@ -115,5 +120,32 @@ class RemindersTest extends TestCase {
 
 		aranda_de_duero_periodic_reminders_check();
 		$this->assertTrue( true );
+	}
+
+	private function calendar_reminders( $year ) {
+		return array_values(
+			array_filter(
+				aranda_de_duero_periodic_reminders( $year ),
+				static function ( $reminder ) {
+					return str_starts_with( $reminder['id'], 'calendarios-' );
+				}
+			)
+		);
+	}
+
+	public function test_no_calendar_is_asked_for_when_next_year_is_loaded() {
+		$this->mocks();
+		$this->assertSame( array(), $this->calendar_reminders( 2026 ) );
+	}
+
+	public function test_the_missing_calendars_are_asked_for_three_times_in_december() {
+		$this->mocks();
+		$reminders = $this->calendar_reminders( 2098 );
+
+		$this->assertSame( array( '2098-12-16', '2098-12-21', '2098-12-26' ), array_column( $reminders, 'date' ) );
+		$this->assertSame( 'Faltan calendarios de 2099 en la web', $reminders[0]['subject'] );
+		foreach ( array( 'data/farmacias/2099.json', 'data/autobus/festivos.json', 'data/residuos/dias-sin-deposito.json', 'data/fiscal/plazos.json' ) as $file ) {
+			$this->assertStringContainsString( $file, $reminders[0]['message'] );
+		}
 	}
 }

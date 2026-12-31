@@ -49,6 +49,20 @@ if ( ! function_exists( 'aranda_de_duero_posted_categories' ) ) :
 		}
 	}
 endif;
+
+if ( ! function_exists( 'aranda_de_duero_edit_link' ) ) :
+	/**
+	 * Prints the «Editar» link of the current entry, only for those who can edit it.
+	 */
+	function aranda_de_duero_edit_link() {
+		edit_post_link(
+			esc_html__( 'Editar', 'aranda-de-duero' ) . ' <span class="screen-reader-text">' . esc_html( get_the_title() ) . '</span>',
+			'<span class="edit-link">',
+			'</span>'
+		);
+	}
+endif;
+
 if ( ! function_exists( 'aranda_de_duero_entry_footer' ) ) :
 	/**
 	 * Prints HTML with meta information for the categories, tags and comments.
@@ -67,51 +81,11 @@ if ( ! function_exists( 'aranda_de_duero_entry_footer' ) ) :
 			$tags_list = get_the_tag_list( '', esc_html_x( ', ', 'list item separator', 'aranda-de-duero' ) );
 			if ( $tags_list ) {
 				/* translators: 1: list of tags. */
-				printf( '<span class="tags-links">' . esc_html__( 'Tagged %1$s', 'aranda-de-duero' ) . '</span>', $tags_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				printf( '<span class="tags-links">' . esc_html__( 'Etiquetas: %1$s', 'aranda-de-duero' ) . '</span>', $tags_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			}
 		}
 
-		edit_post_link(
-			sprintf(
-				wp_kses(
-					/* translators: %s: Name of current post. Only visible to screen readers */
-					__( 'Editar <span class="screen-reader-text">%s</span>', 'aranda-de-duero' ),
-					array(
-						'span' => array(
-							'class' => array(),
-						),
-					)
-				),
-				wp_kses_post( get_the_title() )
-			),
-			'<span class="edit-link">',
-			'</span>'
-		);
-	}
-endif;
-
-if ( ! function_exists( 'aranda_de_duero_entry_search_footer' ) ) :
-	/**
-	 * Prints HTML with meta information for the categories, tags and comments.
-	 */
-	function aranda_de_duero_entry_search_footer() {
-
-		edit_post_link(
-			sprintf(
-				wp_kses(
-					/* translators: %s: Name of current post. Only visible to screen readers */
-					__( 'Editar <span class="screen-reader-text">%s</span>', 'aranda-de-duero' ),
-					array(
-						'span' => array(
-							'class' => array(),
-						),
-					)
-				),
-				wp_kses_post( get_the_title() )
-			),
-			'<span class="edit-link">',
-			'</span>'
-		);
+		aranda_de_duero_edit_link();
 	}
 endif;
 
@@ -141,22 +115,7 @@ if ( ! function_exists( 'aranda_de_duero_entry_topics_footer' ) ) :
 			}
 		}
 
-		edit_post_link(
-			sprintf(
-				wp_kses(
-					/* translators: %s: Name of current post. Only visible to screen readers */
-					__( ' Editar <span class="screen-reader-text">%s</span>', 'aranda-de-duero' ),
-					array(
-						'span' => array(
-							'class' => array(),
-						),
-					)
-				),
-				wp_kses_post( get_the_title() )
-			),
-			'<span class="edit-link">',
-			'</span>'
-		);
+		aranda_de_duero_edit_link();
 	}
 endif;
 

@@ -2,7 +2,7 @@
 
 Tipo de contenido `servicio-municipal` (slug de la URL: `/servicios/<página>/`), para los servicios que dependen de una
 concejalía: por ejemplo, Biblioteca o Escuela de Música dentro de Cultura. Se registra en `inc/content-types.php`,
-igual que `tramite` o `especial`.
+igual que `especial`.
 
 ## Por qué se llama «servicio-municipal» y no «servicio»
 
@@ -16,7 +16,7 @@ La taxonomía `servicio` sigue existiendo tal cual, sin tocar; es un asunto apar
 
 ## Cómo se relaciona con la concejalía
 
-Cada servicio lleva la taxonomía `concejalia` (la misma que ya usan `tramite` y `especial`). En la página de cada
+Cada servicio lleva la taxonomía `concejalia` (la misma que ya usa `especial`). En la página de cada
 concejalía (`taxonomy-concejalia.php`), si tiene algún servicio publicado, sale una sección «Servicios» con una
 tarjeta por cada uno, antes de las noticias. Si la concejalía no tiene ningún servicio, esa sección no aparece.
 

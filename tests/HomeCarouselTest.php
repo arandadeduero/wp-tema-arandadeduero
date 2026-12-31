@@ -140,4 +140,21 @@ class HomeCarouselTest extends TestCase {
 		$this->assertSame( '', aranda_de_duero_slide_video_url( 11 ), 'a file that is not an MP4 is ignored' );
 		$this->assertSame( '', aranda_de_duero_slide_video_url( 12 ), 'a slide with no video chosen' );
 	}
+
+	public function test_nothing_is_saved_without_permission() {
+		$_POST = array(
+			'aranda_slide_link_nonce' => 'valid',
+			'aranda_slide_url' => '1',
+		);
+		\WP_Mock::userFunction( 'wp_unslash' )->andReturnArg( 0 );
+		\WP_Mock::userFunction( 'sanitize_text_field' )->andReturnArg( 0 );
+		\WP_Mock::userFunction( 'wp_verify_nonce' )->andReturn( 1 );
+		\WP_Mock::userFunction( 'current_user_can' )->once()->andReturn( false );
+		\WP_Mock::userFunction( 'update_post_meta' )->never();
+		\WP_Mock::userFunction( 'delete_post_meta' )->never();
+
+		aranda_de_duero_slide_save( 7 );
+		$_POST = array();
+		$this->assertTrue( true );
+	}
 }

@@ -420,7 +420,7 @@ add_action( 'wp_enqueue_scripts', 'aranda_de_duero_drop_my_calendar_assets', 100
  * @return array<string, string>
  */
 function aranda_de_duero_logo_attributes( $attr ) {
-	$attr['sizes']         = '(max-width: 767px) 200px, 282px';
+	$attr['sizes']         = '(max-width: 767px) 200px, 340px'; // It measures 282 px; the 300 px file looked soft on ordinary screens.
 	$attr['fetchpriority'] = 'auto';
 
 	return $attr;

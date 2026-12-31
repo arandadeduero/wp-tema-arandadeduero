@@ -13,15 +13,8 @@ defined( 'ABSPATH' ) || exit;
  * @return array<int,array{instalments: array<int,string>, periods: array<int,array<string,string>>}> By year, the first one first.
  */
 function aranda_de_duero_fiscal_years() {
-	$path = get_template_directory() . '/data/fiscal/plazos.json';
-	if ( ! is_readable( $path ) ) {
-		return array();
-	}
-
-	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a file of the theme, not a URL.
-	$raw  = file_get_contents( $path );
-	$data = false === $raw ? null : json_decode( $raw, true );
-	if ( ! is_array( $data ) || empty( $data['years'] ) || ! is_array( $data['years'] ) ) {
+	$data = aranda_de_duero_read_data( 'fiscal/plazos.json' );
+	if ( empty( $data['years'] ) || ! is_array( $data['years'] ) ) {
 		return array();
 	}
 	ksort( $data['years'] );

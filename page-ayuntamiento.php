@@ -45,7 +45,7 @@ $aranda_side_menu = aranda_de_duero_get_submenu_html( ARANDA_DE_DUERO_AYUNTAMIEN
 
 					<?php if ( get_edit_post_link() ) : ?>
 						<footer class="entry-footer">
-							<?php edit_post_link( esc_html__( 'Edit', 'aranda-de-duero' ), '<span class="edit-link">', '</span>' ); ?>
+							<?php aranda_de_duero_edit_link(); ?>
 						</footer><!-- .entry-footer -->
 					<?php endif; ?>
 				</article><!-- #post-<?php the_ID(); ?> -->

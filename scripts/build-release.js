@@ -11,13 +11,13 @@
 
 const fs = require('fs');
 const path = require('path');
+const { execFileSync } = require('child_process');
 const postcss = require('postcss');
 
 // Theme information
 const THEME_NAME = 'aranda-de-duero';
 const THEME_VERSION = '2.0.0';
 const DIST_DIR = path.join(__dirname, '..', 'dist');
-const RELEASE_DIR = path.join(DIST_DIR, THEME_NAME);
 const OUTPUT_ZIP = path.join(DIST_DIR, `${THEME_NAME}-${THEME_VERSION}.zip`);
 
 const ROOT = path.join(__dirname, '..');
@@ -44,6 +44,7 @@ const DIRECTORIES_TO_INCLUDE = [
 
 const FILES_METADATA = [
     'LICENSE',
+    'LICENSE-EUPL',
     'README.md',
 ];
 
@@ -74,68 +75,18 @@ function minifyCss(file) {
     return css.toString();
 }
 
+// Only what is in git goes in the package: not a .DS_Store nor a draft left in a folder.
+const TRACKED = new Set(execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' }).split('\0'));
+
+// The complete Bootstrap is only the source of bootstrap.theme.min.css.
+const inPackage = (file) => TRACKED.has(file) && !CSS_TO_MINIFY.includes(file) && file !== 'css/bootstrap.min.css';
+
 // Clean and create dist directory
 function ensureDistDirectory() {
     if (fs.existsSync(DIST_DIR)) {
         fs.rmSync(DIST_DIR, { recursive: true, force: true });
     }
     fs.mkdirSync(DIST_DIR, { recursive: true });
-}
-
-// Copy file
-function copyFile(src, dest) {
-    const srcPath = path.join(__dirname, '..', src);
-    const destPath = path.join(RELEASE_DIR, dest || src);
-
-    // Ensure destination directory exists
-    const destDir = path.dirname(destPath);
-    if (!fs.existsSync(destDir)) {
-        fs.mkdirSync(destDir, { recursive: true });
-    }
-
-    if (fs.existsSync(srcPath)) {
-        fs.copyFileSync(srcPath, destPath);
-        return true;
-    }
-    return false;
-}
-
-// Recursively copy directory, excluding specific files/patterns
-function copyDir(src, dest, excludePatterns = []) {
-    const srcPath = path.join(__dirname, '..', src);
-    const destPath = path.join(RELEASE_DIR, dest || src);
-
-    if (!fs.existsSync(srcPath)) {
-        return;
-    }
-
-    fs.mkdirSync(destPath, { recursive: true });
-
-    const entries = fs.readdirSync(srcPath);
-
-    entries.forEach((entry) => {
-        const srcEntry = path.join(srcPath, entry);
-        const destEntry = path.join(destPath, entry);
-        const stat = fs.statSync(srcEntry);
-
-        // Check if should exclude
-        const shouldExclude = excludePatterns.some((pattern) => {
-            if (typeof pattern === 'string') {
-                return entry === pattern;
-            }
-            return pattern.test(entry);
-        });
-
-        if (shouldExclude) {
-            return;
-        }
-
-        if (stat.isDirectory()) {
-            copyDir(path.join(src, entry), path.join(dest || src, entry), excludePatterns);
-        } else {
-            fs.copyFileSync(srcEntry, destEntry);
-        }
-    });
 }
 
 // Create archive
@@ -189,7 +140,7 @@ async function createArchive() {
             const srcPath = path.join(__dirname, '..', dir);
             if (fs.existsSync(srcPath)) {
                 archive.directory(srcPath, path.join(THEME_NAME, dir), (entry) =>
-                    CSS_TO_MINIFY.includes(`${dir}/${entry.name}`) ? false : entry
+                    inPackage(`${dir}/${entry.name}`) ? entry : false
                 );
             }
         });
@@ -212,6 +163,17 @@ async function build() {
     console.log(`📦 Theme: ${THEME_NAME} v${THEME_VERSION}\n`);
 
     try {
+        // A new file without «git add» would be missing from the package, and a missing inc/*.php takes the site down.
+        const untracked = execFileSync('git', ['ls-files', '--others', '--exclude-standard', '--', '*.php', ...DIRECTORIES_TO_INCLUDE], {
+            cwd: ROOT,
+            encoding: 'utf8',
+        })
+            .split('\n')
+            .filter((file) => file && (!file.includes('/') || DIRECTORIES_TO_INCLUDE.includes(file.split('/')[0])));
+        if (untracked.length) {
+            throw new Error(`Files of the theme not in git (git add them or delete them): ${untracked.join(', ')}`);
+        }
+
         console.log('🗂️  Preparing dist directory...');
         ensureDistDirectory();
 

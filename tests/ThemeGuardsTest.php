@@ -2,6 +2,9 @@
 use WP_Mock\Tools\TestCase;
 
 require_once dirname( __DIR__ ) . '/inc/template-functions.php';
+require_once dirname( __DIR__ ) . '/inc/services.php';
+require_once dirname( __DIR__ ) . '/inc/search.php';
+require_once dirname( __DIR__ ) . '/inc/situations.php';
 
 class ThemeGuardsTest extends TestCase {
 
@@ -78,5 +81,52 @@ class ThemeGuardsTest extends TestCase {
 
 	public function test_the_other_archives_keep_twelve_entries() {
 		$this->assertSame( array( 'posts_per_page' => 12 ), $this->archive_settings( false ) );
+	}
+
+	private function request( $path, $is_404 ) {
+		$_SERVER['REQUEST_URI'] = $path;
+		\WP_Mock::userFunction( 'wp_unslash' )->andReturnArg( 0 );
+		\WP_Mock::userFunction( 'esc_url_raw' )->andReturnArg( 0 );
+		\WP_Mock::userFunction( 'wp_parse_url' )->andReturnUsing( 'parse_url' );
+		\WP_Mock::userFunction( 'is_404' )->andReturn( $is_404 );
+		// The function ends with exit: the exception stops it before.
+		\WP_Mock::userFunction( 'wp_redirect' )->andReturnUsing(
+			function ( $url, $status ) {
+				throw new RuntimeException( $status . ' ' . $url );
+			}
+		);
+		try {
+			aranda_de_duero_redirect_old_paths();
+		} catch ( RuntimeException $redirect ) {
+			return $redirect->getMessage();
+		} finally {
+			unset( $_SERVER['REQUEST_URI'] );
+		}
+		return '';
+	}
+
+	private function redirect_stubs() {
+		\WP_Mock::userFunction( 'home_url' )->andReturnUsing(
+			function ( $path = '' ) {
+				return 'https://www.arandadeduero.es' . $path;
+			}
+		);
+		\WP_Mock::userFunction( 'get_theme_mod' )->andReturn( '' );
+		\WP_Mock::userFunction( 'get_page_by_path' )->andReturn( null );
+	}
+
+	public function test_a_page_that_exists_is_never_redirected() {
+		$this->redirect_stubs();
+		$this->assertSame( '', $this->request( '/tramites/', false ) );
+	}
+
+	public function test_an_old_address_that_is_gone_is_redirected() {
+		$this->redirect_stubs();
+		$this->assertSame( '301 https://sede.arandadeduero.es/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=CATALOGO', $this->request( '/tramites/', true ) );
+	}
+
+	public function test_an_old_procedure_is_redirected_even_when_wordpress_finds_something() {
+		$this->redirect_stubs();
+		$this->assertSame( '301 https://sede.arandadeduero.es/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=CATALOGO', $this->request( '/tramite/veladores/', false ) );
 	}
 }

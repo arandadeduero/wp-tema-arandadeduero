@@ -184,7 +184,7 @@ function aranda_de_duero_search_concejalias_and_services() {
 			$entries[] = aranda_de_duero_directory_entry(
 				/* translators: %s: name of the concejalía. */
 				sprintf( __( 'Concejalía de %s', 'aranda-de-duero' ), $term->name ),
-				__( 'Noticias, trámites y servicios de esta concejalía.', 'aranda-de-duero' ),
+				__( 'Noticias y servicios de esta concejalía.', 'aranda-de-duero' ),
 				$link,
 				'',
 				false
@@ -350,11 +350,8 @@ function aranda_de_duero_sede_catalog_keywords( $title ) {
  * @return array<int, array{title: string, text: string, url: string, new_tab: bool, keywords: string}>
  */
 function aranda_de_duero_sede_catalog_entries() {
-	$file = get_template_directory() . '/data/sede/tramites.json';
-	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a file of the theme, not a URL.
-	$raw  = is_readable( $file ) ? file_get_contents( $file ) : false;
-	$data = false === $raw ? null : json_decode( $raw, true );
-	if ( ! is_array( $data ) || empty( $data['procedures'] ) || ! is_array( $data['procedures'] ) ) {
+	$data = aranda_de_duero_read_data( 'sede/tramites.json' );
+	if ( empty( $data['procedures'] ) || ! is_array( $data['procedures'] ) ) {
 		return array();
 	}
 

@@ -61,7 +61,7 @@ class EverydayServicesTest extends TestCase {
 	}
 
 	public function test_the_bus_card_is_a_plain_link_without_the_holidays_of_the_year() {
-		$this->assertArrayNotHasKey( 'bus', $this->bus_card_on( '2028-01-03' ) );
+		$this->assertArrayNotHasKey( 'bus', $this->bus_card_on( '2099-01-03' ) );
 	}
 
 	public function test_every_page_appears_once_published_in_order_with_the_bus_last() {

@@ -136,7 +136,7 @@ function aranda_de_duero_everyday_services() {
 
 	// The «Transporte urbano» service when it is published (it links the operator, the routes and the map); the operator until then.
 	$bus_url = aranda_de_duero_page_url( 'transporte-urbano', 'servicio-municipal' );
-	$bus = array(
+	$bus     = array(
 		'title'    => __( 'Autobús urbano', 'aranda-de-duero' ),
 		'text'     => __( 'Líneas, horarios y paradas del autobús urbano.', 'aranda-de-duero' ),
 		'url'      => '' !== $bus_url ? $bus_url : aranda_de_duero_transport_url(),

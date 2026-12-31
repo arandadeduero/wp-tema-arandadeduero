@@ -28,7 +28,7 @@ Para que lo vea todo el mundo, *Ajustes → WP Super Cache → Eliminar caché*.
 | Las diapositivas de la portada | *Portada → Diapositivas*. La imagen destacada es obligatoria: sin ella no sale. [Más](docs/portada-diapositivas-con-video.md) |
 | Las tarjetas «Especiales» de la portada | Tipo de contenido *Especiales*: imagen, título y enlace. Se retiran a mano cuando caducan |
 | La ficha de un servicio municipal | *Servicios*, con su concejalía. Sale sola en la página de esa concejalía. [Más](docs/servicios.md) |
-| Un trámite | Tipo de contenido *Trámites* |
+| Un trámite | En la sede electrónica; si necesita explicación en la web, como servicio en *Servicios* |
 | Concejal, teléfono o correo de una concejalía | *Entradas → Concejalías*. [Más](docs/concejalias-vigentes-y-terminos.md) |
 | Un proyecto con fondos europeos | *Proyectos europeos*. [Más](docs/fondos-europeos.md) |
 | El menú principal | *Apariencia → Menús* |
@@ -72,10 +72,10 @@ La lista completa está en
 | Febrero o marzo | Actualizar el censo de `/inspeccion-tecnica-de-edificios/` |
 | Antes de septiembre | Cambiar las fechas del aviso de Fiestas en `page-home.php` |
 | Finales de octubre | Cargar el calendario fiscal del año siguiente, desde el BOP de Burgos |
-| Diciembre | Cargar las farmacias de guardia y los días sin depósito de basura del año siguiente |
+| Diciembre | Cargar las farmacias de guardia, los días sin depósito de basura y los festivos del autobús del año siguiente |
 | Cuando caduquen | Retirar los «Especiales» y las diapositivas de actos ya pasados |
 
-El tema está preparado para avisar por correo de los trámites, las concejalías y las farmacias (`inc/reminders.php`). No está
+El tema está preparado para avisar por correo de los trámites, las concejalías y los calendarios que falten del año siguiente (`inc/reminders.php`). No está
 comprobado que esos correos lleguen, así que no hay que depender de ellos.
 
 ### Subir un cambio del tema

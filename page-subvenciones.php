@@ -37,29 +37,11 @@ aranda_de_duero_the_header_image( '' );
 					)
 				);
 
-				$current_page = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1;
-				$query        = new WP_Query(
-					array(
-						'post_type'      => 'post',
-						'posts_per_page' => 12,
-						'paged'          => $current_page,
-						'orderby'        => 'publish_date',
-						'order'          => 'DESC',
-						'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- the posts of one category.
-							array(
-								'taxonomy' => 'category',
-								'field'    => 'slug',
-								'terms'    => 'subvenciones',
-							),
-						),
-					)
-				);
-
 				get_template_part(
 					'template-parts/post-card-list',
 					null,
 					array(
-						'query'       => $query,
+						'query'       => aranda_de_duero_content( 'post', 'date', 'DESC', 12, true, array( 'category_name' => 'subvenciones' ) ),
 						'read_label'  => __( 'Ver subvención', 'aranda-de-duero' ),
 						'older_label' => __( 'Subvenciones anteriores', 'aranda-de-duero' ),
 						'newer_label' => __( 'Subvenciones posteriores', 'aranda-de-duero' ),

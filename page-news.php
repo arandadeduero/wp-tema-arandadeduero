@@ -44,7 +44,7 @@ aranda_de_duero_the_header_image( '' );
 					'template-parts/post-card-list',
 					null,
 					array(
-						'query'       => aranda_de_duero_content( 'post', 'publish_date', 'DESC', 12 ),
+						'query'       => aranda_de_duero_content( 'post', 'date', 'DESC', 12 ),
 						'read_label'  => __( 'Leer noticia', 'aranda-de-duero' ),
 						'older_label' => __( 'Noticias anteriores', 'aranda-de-duero' ),
 						'newer_label' => __( 'Noticias posteriores', 'aranda-de-duero' ),

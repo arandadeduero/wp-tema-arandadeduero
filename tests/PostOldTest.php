@@ -13,10 +13,10 @@ class PostOldTest extends TestCase {
 	}
 
 	public function test_news_of_more_than_two_years_are_old() {
-		$this->assertTrue( $this->is_old( '2024-12-01' ) );
+		$this->assertTrue( $this->is_old( '2024-12-30' ) );
 	}
 
 	public function test_recent_news_are_not_old() {
-		$this->assertFalse( $this->is_old( '2025-02-01' ) );
+		$this->assertFalse( $this->is_old( '2025-01-01' ) );
 	}
 }

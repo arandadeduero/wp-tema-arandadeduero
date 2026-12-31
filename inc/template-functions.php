@@ -19,28 +19,6 @@ function aranda_de_duero_body_classes( $classes ) {
 		$classes[] = 'hfeed';
 	}
 
-	// Adds a class of no-sidebar when no sidebar is active for the current context.
-	$sidebar_ids = array(
-		'sidebar-1',
-		'sidebar-villa',
-		'sidebar-noticias',
-		'sidebar-tramites',
-		'sidebar-actualidad',
-		'sidebar-servicios',
-	);
-
-	$any_active = false;
-	foreach ( $sidebar_ids as $sidebar_id ) {
-		if ( is_active_sidebar( $sidebar_id ) ) {
-			$any_active = true;
-			break;
-		}
-	}
-
-	if ( ! $any_active ) {
-		$classes[] = 'no-sidebar';
-	}
-
 	return $classes;
 }
 add_filter( 'body_class', 'aranda_de_duero_body_classes' );
@@ -166,22 +144,22 @@ function aranda_de_duero_transparency_redirect_target( $path ) {
 function aranda_de_duero_replaced_post_redirect_target( $path ) {
 	$replaced = array(
 		// Second copy of the ordinances list (post 1506, unpublished 2026-11-10); the first copy's address is now the page itself.
-		'listado-completo-ordenanzas-fiscales-vigentes-3'        => 'listado-completo-ordenanzas-fiscales-vigentes',
+		'listado-completo-ordenanzas-fiscales-vigentes-3' => 'listado-completo-ordenanzas-fiscales-vigentes',
 		// The PMUS post (24667, unpublished 2026-11-10): the plan has its own site, with the same volumes.
 		'plan-de-movilidad-urbana-sostenible-de-aranda-de-duero' => 'https://pmus.arandadeduero.es/',
 		// The two ITE index posts (4399 and 28576, unpublished 2026-11-10), replaced by the ITE page.
-		'i-t-e-inspeccion-tecnica-edificios'                     => 'inspeccion-tecnica-de-edificios',
-		'i-t-e-inspeccion-tecnica-edificios-2'                   => 'inspeccion-tecnica-de-edificios',
+		'i-t-e-inspeccion-tecnica-edificios'              => 'inspeccion-tecnica-de-edificios',
+		'i-t-e-inspeccion-tecnica-edificios-2'            => 'inspeccion-tecnica-de-edificios',
 		// Out-of-date posts unpublished 2026-11-10: urban buses (2016) and the COVID-time contact phones (2020).
-		'autobuses-urbanos-destinos-horarios-y-tarifas'          => 'https://www.arandadeduero.es/servicios/transporte-urbano/',
-		'ayuntamiento-telefonos-de-contacto'                     => 'informacion-de-concejalias',
+		'autobuses-urbanos-destinos-horarios-y-tarifas'   => 'https://www.arandadeduero.es/servicios/transporte-urbano/',
+		'ayuntamiento-telefonos-de-contacto'              => 'informacion-de-concejalias',
 		// The old «perfil del contratante» page (12319, unpublished 2026-11-10: buttons without links, a repealed law), now the
 		// Ayuntamiento's contracting site.
-		'perfil-del-contratante'                                 => 'https://contratos.arandadeduero.es/',
+		'perfil-del-contratante'                          => 'https://contratos.arandadeduero.es/',
 		// The page with two frequent questions, one of them unusable (unpublished 2026-12-29): those of the electronic office.
-		'preguntas-mas-frecuentes'                               => aranda_de_duero_sede_url( '/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=PTS2_FAQS' ),
+		'preguntas-mas-frecuentes'                        => aranda_de_duero_sede_url( '/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=PTS2_FAQS' ),
 		// The «Trámites» page (12359, unpublished 2026-12-31): the catalogue of the electronic office.
-		'tramites'                                               => aranda_de_duero_catalog_url(),
+		'tramites'                                        => aranda_de_duero_catalog_url(),
 		// Procedure sheet with nothing but the name of the fee (12209, unpublished 2026-12-29), merged into the one it belongs to.
 		'tramite/tasa-ocupacion-de-terrenos-con-materiales-construccion' => home_url( '/servicios/ocupacion-de-la-via-publica/' ),
 	);

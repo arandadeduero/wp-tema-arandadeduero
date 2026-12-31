@@ -55,7 +55,7 @@ $aranda_poster_url = is_singular() && has_post_thumbnail() ? wp_get_attachment_u
 			sprintf(
 				wp_kses(
 					/* translators: %s: Name of current post. Only visible to screen readers */
-					__( 'Continue reading<span class="screen-reader-text"> "%s"</span>', 'aranda-de-duero' ),
+					__( 'Sigue leyendo<span class="screen-reader-text"> "%s"</span>', 'aranda-de-duero' ),
 					array(
 						'span' => array(
 							'class' => array(),
@@ -68,7 +68,7 @@ $aranda_poster_url = is_singular() && has_post_thumbnail() ? wp_get_attachment_u
 
 		wp_link_pages(
 			array(
-				'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'aranda-de-duero' ),
+				'before' => '<div class="page-links">' . esc_html__( 'Páginas:', 'aranda-de-duero' ),
 				'after'  => '</div>',
 			)
 		);

@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 
 <section class="no-results not-found">
 	<header class="page-header">
-		<h1 class="page-title"><?php esc_html_e( 'Nothing Found', 'aranda-de-duero' ); ?></h1>
+		<h1 class="page-title"><?php esc_html_e( 'No hay resultados', 'aranda-de-duero' ); ?></h1>
 	</header><!-- .page-header -->
 
 	<div class="page-content">
@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
 			printf(
 				'<p>' . wp_kses(
 					/* translators: 1: link to WP admin new post page. */
-					__( 'Ready to publish your first post? <a href="%1$s">Get started here</a>.', 'aranda-de-duero' ),
+					__( '¿Publicas la primera entrada? <a href="%1$s">Empieza aquí</a>.', 'aranda-de-duero' ),
 					array(
 						'a' => array(
 							'href' => array(),
@@ -36,14 +36,14 @@ defined( 'ABSPATH' ) || exit;
 		elseif ( is_search() ) :
 			?>
 
-			<p><?php esc_html_e( 'Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'aranda-de-duero' ); ?></p>
+			<p><?php esc_html_e( 'No hay nada con esas palabras. Prueba con otras.', 'aranda-de-duero' ); ?></p>
 			<?php
 			get_search_form();
 
 		else :
 			?>
 
-			<p><?php esc_html_e( 'It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help.', 'aranda-de-duero' ); ?></p>
+			<p><?php esc_html_e( 'No encontramos lo que buscas. Prueba con el buscador.', 'aranda-de-duero' ); ?></p>
 			<?php
 			get_search_form();
 

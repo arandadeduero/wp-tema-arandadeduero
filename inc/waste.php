@@ -48,15 +48,8 @@ function aranda_de_duero_waste_page_url() {
  * @return array<string,string> Date «YYYY-MM-DD» => reason ('' when none is given).
  */
 function aranda_de_duero_waste_ban_days() {
-	$path = get_template_directory() . '/data/residuos/dias-sin-deposito.json';
-	if ( ! is_readable( $path ) ) {
-		return array();
-	}
-
-	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a file of the theme, not a URL.
-	$raw  = file_get_contents( $path );
-	$data = false === $raw ? null : json_decode( $raw, true );
-	if ( ! is_array( $data ) || empty( $data['days'] ) || ! is_array( $data['days'] ) ) {
+	$data = aranda_de_duero_read_data( 'residuos/dias-sin-deposito.json' );
+	if ( empty( $data['days'] ) || ! is_array( $data['days'] ) ) {
 		return array();
 	}
 

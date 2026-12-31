@@ -34,6 +34,6 @@ defined( 'ABSPATH' ) || exit;
 	</div>
 
 	<footer class="search-entry-footer">
-		<?php aranda_de_duero_entry_search_footer(); ?>
+		<?php aranda_de_duero_edit_link(); ?>
 	</footer><!-- .entry-footer -->
 </article><!-- #post-<?php the_ID(); ?> -->

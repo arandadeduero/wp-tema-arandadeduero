@@ -1,0 +1,39 @@
+inc/especiales.php
+  s_3ec2a6478eb375::t_073d4643355cd7 51,60,81-82
+MODERNIZATION.md
+  s_3ec2a6478eb375::t_ab189590b19d55 125-127,240
+RELEASE.md
+  s_3ec2a6478eb375::t_ab189590b19d55 17-18
+MEJORAS-OTROS-AYUNTAMIENTOS.md
+  s_3ec2a6478eb375::t_ab189590b19d55 296
+tests/EspecialesTest.php
+  s_3ec2a6478eb375::t_073d4643355cd7 84,87
+inc/performance.php
+  s_3ec2a6478eb375::t_216858a8d63e67 402
+  s_3ec2a6478eb375::t_073d4643355cd7 382-401,403-428
+tests/PerformanceTest.php
+  s_3ec2a6478eb375::t_073d4643355cd7 256-293
+scripts/build-release.js
+  s_3ec2a6478eb375::t_216858a8d63e67 57
+  s_3ec2a6478eb375::t_073d4643355cd7 14,50-56,58-76,178,183-186,191-193
+inc/template-tags.php
+  s_3ec2a6478eb375::t_073d4643355cd7 202-203
+DEVELOPMENT.md
+  s_3ec2a6478eb375::t_41d6ba15cab924 17-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e5ad8ed5b1190c4524f060b2e8bef775510ac6ba",
+  "prompts": {},
+  "sessions": {
+    "s_3ec2a6478eb375": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f271008-0e5b-4126-89a5-43db8d0c14bf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

@@ -46,10 +46,9 @@ function aranda_de_duero_home_especiales() {
  * Markup of one card. The whole card is a link (one accessible link: the title).
  *
  * @param array{title: string, url: string, image_id: int} $item Special.
- * @param bool                                              $lazy Lazy-load the image.
  * @return string
  */
-function aranda_de_duero_especial_card_html( array $item, $lazy = true ) {
+function aranda_de_duero_especial_card_html( array $item ) {
 	$image = $item['image_id'] > 0
 		? wp_get_attachment_image(
 			$item['image_id'],
@@ -58,7 +57,7 @@ function aranda_de_duero_especial_card_html( array $item, $lazy = true ) {
 			array(
 				'class'    => 'img-fluid',
 				'alt'      => '',
-				'loading'  => $lazy ? 'lazy' : 'eager',
+				'loading'  => 'lazy',
 				'decoding' => 'async',
 			)
 		)
@@ -79,9 +78,8 @@ function aranda_de_duero_especial_card_html( array $item, $lazy = true ) {
 function aranda_de_duero_home_especiales_html( array $items ) {
 	$html = '';
 
-	foreach ( array_values( $items ) as $index => $item ) {
-		// The first row is above the fold on large screens; the rest wait for scrolling.
-		$html .= aranda_de_duero_especial_card_html( $item, $index >= 6 );
+	foreach ( $items as $item ) {
+		$html .= aranda_de_duero_especial_card_html( $item );
 	}
 
 	return '<div class="row">' . $html . '</div>';

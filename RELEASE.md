@@ -14,7 +14,8 @@ npm run release
 2. Ejecuta `scripts/build-release.js`, que empaqueta el tema en **`dist/aranda-de-duero-2.0.0.zip`** (`dist/` está en
    `.gitignore` y se vacía en cada compilación) (el nombre sale de `THEME_VERSION` en ese script; ver «Versión» más abajo).
 
-No hay compilación ni minificación: se empaquetan los ficheros tal cual están.
+Los ficheros se empaquetan tal cual están, salvo `style.css` y `css/aranda-de-duero.css`, que van minificados (solo se quitan comentarios y
+espacios): el CSS publicado no es idéntico byte a byte al del repositorio.
 
 **Qué lleva el zip** (117 entradas a 2026-10-24):
 

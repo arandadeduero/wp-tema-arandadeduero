@@ -122,6 +122,9 @@ historial de git.
 - En la parte pública, jQuery se imprime en el pie y sin jQuery Migrate (`aranda_de_duero_jquery_to_footer()` en
   `inc/performance.php`): solo lo usan scripts del pie (banner de cookies y My Calendar), y Migrate no daba ningún aviso
   de código antiguo. Si un script del `<head>` lo necesitara, WordPress lo vuelve a subir solo.
+- **Velocidad en móvil (2026-12-31):** la foto de cabecera y el logo se piden al tamaño que se ve (`sizes`), My Calendar solo carga sus estilos y
+  scripts donde hay calendario (`aranda_de_duero_page_has_calendar()`) y el CSS propio se minifica al empaquetar. En un móvil simulado (1,6 Mbit/s,
+  150 ms, CPU 4×), el LCP de `/concejalia/hacienda/` y `/servicios/padron-municipal/` baja de 3,05 a 1,8 s.
 - `dashicons.min.css` (36 KB con gzip) ya no se carga en las páginas sin calendario (`aranda_de_duero_drop_dashicons()` en
   `inc/performance.php`). La pedía My Calendar en todas, como dependencia de `my-calendar-reset`; se quita solo esa
   dependencia, así que la barra de administración y el Personalizador la siguen cargando por su cuenta. Donde se pinta un
@@ -234,4 +237,4 @@ ESLint y Stylelint. PHPUnit sigue en la 9 porque `10up/wp_mock` no soporta la 10
   `lazy` el LCP de escritorio baja de 2,17 a 1,66 s, pero el de móvil sube de 2,50 a 2,87 s; una precarga con
   `media="(max-width: 767px)"` no llegó a usarse en la prueba. Además el `sizes` de esa imagen (`640px`) no coincide con su
   tamaño real (≈ 90 % del contenedor, recortada a 225 px de alto). Lo que más pesa sigue siendo el tamaño de los GIF.
-- Cabeceras de caché del navegador para estáticos (`Cache-Control`/`Expires`, en el `.htaccess`): el tema no puede ponerlas.
+- Cabeceras de caché del navegador para estáticos: **ya activas** (comprobado el 2026-12-31: un año en el CSS y 30 días en las imágenes).

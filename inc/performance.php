@@ -379,3 +379,50 @@ function aranda_de_duero_dashicons_for_calendar( $before ) {
 	return $before;
 }
 add_filter( 'mc_before_calendar', 'aranda_de_duero_dashicons_for_calendar' );
+
+/**
+ * Whether the current page prints a My Calendar calendar: an event, or a page with its shortcode in the content.
+ *
+ * The front page is left out: its content has an old shortcode that page-home.php does not print.
+ *
+ * @return bool
+ */
+function aranda_de_duero_page_has_calendar() {
+	if ( is_singular( array( 'mc-events', 'mc-locations' ) ) ) {
+		return true;
+	}
+
+	return is_singular() && ! is_front_page() && str_contains( (string) get_post_field( 'post_content', get_queried_object_id() ), '[my_calendar' );
+}
+
+/**
+ * Do not load the styles and scripts of My Calendar on pages without a calendar (it prints them on every page).
+ */
+function aranda_de_duero_drop_my_calendar_assets() {
+	// shortcut: a calendar in a widget is not detected, extend aranda_de_duero_page_has_calendar() if one is ever used.
+	if ( aranda_de_duero_page_has_calendar() ) {
+		return;
+	}
+
+	foreach ( array( 'my-calendar-style', 'my-calendar-reset', 'my-calendar-lists' ) as $handle ) {
+		wp_dequeue_style( $handle );
+	}
+	remove_action( 'wp_footer', 'mc_footer_js' );
+}
+// After My Calendar has enqueued its styles (priority 20).
+add_action( 'wp_enqueue_scripts', 'aranda_de_duero_drop_my_calendar_assets', 100 );
+
+/**
+ * Size of the logo in the header, so the browser does not download it at the full width of the screen, and no high priority: that one is
+ * for the main image of the page.
+ *
+ * @param array<string, string> $attr Attributes of the logo image.
+ * @return array<string, string>
+ */
+function aranda_de_duero_logo_attributes( $attr ) {
+	$attr['sizes']         = '(max-width: 767px) 200px, 282px';
+	$attr['fetchpriority'] = 'auto';
+
+	return $attr;
+}
+add_filter( 'get_custom_logo_image_attributes', 'aranda_de_duero_logo_attributes' );

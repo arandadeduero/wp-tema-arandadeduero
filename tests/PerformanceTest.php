@@ -253,4 +253,42 @@ class PerformanceTest extends TestCase {
 
 		$this->assertSame( '<p>x</p>', aranda_de_duero_dashicons_for_calendar( '<p>x</p>' ) );
 	}
+
+	private function visit( $type, $content = '', $front = false ) {
+		\WP_Mock::userFunction( 'is_singular' )->andReturnUsing(
+			function ( $types = '' ) use ( $type ) {
+				return '' === $types ? '' !== $type : in_array( $type, (array) $types, true );
+			}
+		);
+		\WP_Mock::userFunction( 'is_front_page' )->andReturn( $front );
+		\WP_Mock::userFunction( 'get_queried_object_id' )->andReturn( 5 );
+		\WP_Mock::userFunction( 'get_post_field' )->andReturn( $content );
+	}
+
+	public function test_an_event_keeps_the_calendar_assets() {
+		$this->visit( 'mc-events' );
+		\WP_Mock::userFunction( 'wp_dequeue_style' )->never();
+
+		aranda_de_duero_drop_my_calendar_assets();
+		$this->assertTrue( aranda_de_duero_page_has_calendar() );
+	}
+
+	public function test_a_page_with_the_shortcode_keeps_the_calendar_assets() {
+		$this->visit( 'page', 'Agenda [my_calendar months="1"]' );
+		$this->assertTrue( aranda_de_duero_page_has_calendar() );
+	}
+
+	public function test_the_front_page_does_not_print_its_old_shortcode() {
+		$this->visit( 'page', '[my_calendar months="1"]', true );
+		$this->assertFalse( aranda_de_duero_page_has_calendar() );
+	}
+
+	public function test_other_pages_drop_the_calendar_assets() {
+		$this->visit( 'page', 'Texto' );
+		\WP_Mock::userFunction( 'wp_dequeue_style' )->times( 3 );
+		\WP_Mock::userFunction( 'remove_action' )->once()->with( 'wp_footer', 'mc_footer_js' );
+
+		aranda_de_duero_drop_my_calendar_assets();
+		$this->assertFalse( aranda_de_duero_page_has_calendar() );
+	}
 }

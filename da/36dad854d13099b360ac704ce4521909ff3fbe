@@ -1,0 +1,50 @@
+tests/SituationsTest.php
+  s_3ec2a6478eb375::t_740d418c5731af 34,118-121
+tests/TermIndexTest.php
+  s_3ec2a6478eb375::t_740d418c5731af 9,16
+tests/ContentTypesTest.php
+  s_3ec2a6478eb375::t_740d418c5731af 8-9,11,16,52
+  s_3ec2a6478eb375::t_ca38234cd18ed6 79
+MEJORAS-OTROS-AYUNTAMIENTOS.md
+  s_3ec2a6478eb375::t_740d418c5731af 294
+tests/PostOldTest.php
+  s_3ec2a6478eb375::t_740d418c5731af 8,15-16,19-20
+inc/situations.php
+  s_3ec2a6478eb375::t_ed0dd3380ade06 25-26,33,35,52,58,62-63,71,76,91
+docs/taxonomias-y-concejalias.md
+  s_3ec2a6478eb375::t_740d418c5731af 3-4
+template-parts/term-index.php
+  s_3ec2a6478eb375::t_ed0dd3380ade06 3,5,20-33,63
+docs/pagos-y-recibos.md
+  s_3ec2a6478eb375::t_740d418c5731af 40-45
+inc/term-index.php
+  s_3ec2a6478eb375::t_ed0dd3380ade06 5,7,21,26,93
+functions.php
+  s_3ec2a6478eb375::t_ed0dd3380ade06 415
+tests/ContactInfoTest.php
+  s_3ec2a6478eb375::t_740d418c5731af 81
+inc/content-types.php
+  s_3ec2a6478eb375::t_ed0dd3380ade06 7,170
+index-terminos.php
+  s_3ec2a6478eb375::t_ed0dd3380ade06 3
+css/aranda-de-duero.css
+  s_3ec2a6478eb375::t_ed0dd3380ade06 3615
+inc/template-functions.php
+  s_3ec2a6478eb375::t_ed0dd3380ade06 186,339,344
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "da36dad854d13099b360ac704ce4521909ff3fbe",
+  "prompts": {},
+  "sessions": {
+    "s_3ec2a6478eb375": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6f271008-0e5b-4126-89a5-43db8d0c14bf",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Guillermo López <willyaranda@gmail.com>"
+    }
+  }
+}

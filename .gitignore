@@ -62,3 +62,4 @@ dist/
 build/
 .phpunit.result.cache
 *.zip
+.codegraph/

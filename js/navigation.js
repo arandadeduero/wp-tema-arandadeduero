@@ -1,29 +1,8 @@
 /**
- * Responsive Navigation Menu Handler
+ * Main menu: the panel of phones and the submenus of every screen.
  *
- * Provides accessible, responsive navigation with:
- * - Mobile hamburger menu toggle
- * - Keyboard navigation support (TAB key)
- * - Touch device support
- * - WCAG 2.1 Level AA accessibility compliance
- *
- * Modern Implementation:
- * - ES6+ arrow functions and modern syntax
- * - querySelector instead of getElementsByTagName
- * - Event delegation and listeners
- * - ARIA attributes for screen readers
- * - Semantic HTML with proper roles
- *
- * Features:
- * - Responsive mobile menu toggle
- * - Auto-close when clicking outside navigation
- * - Focus management for keyboard navigation
- * - Touch support for dropdown menus
- * - Proper ARIA labels and states
- * - supports keyboard navigation on all devices
- *
- * @since 2.0.0
- * @version 1.0
+ * An open submenu has the class `is-open` on its item, whatever opened it: the mouse (hover), a tap or the keyboard (its button).
+ * Escape, a click outside and moving the focus away close it. Without JavaScript the CSS opens them with :hover and :focus-within.
  */
 
 (() => {
@@ -46,126 +25,94 @@
 
     // Phone layout (the same breakpoint as the CSS): the menu is a stacked panel with accordion submenus.
     const phone = window.matchMedia('(max-width: 767px)');
+
+    const setOpen = (item, open) => {
+        item.classList.toggle('is-open', open);
+        item.querySelector(':scope > .submenu-toggle')?.setAttribute('aria-expanded', String(open));
+    };
+    // Only one submenu open at a time.
+    const openOnly = (item) => {
+        Array.from(item.parentNode.children).forEach((sibling) =>
+            setOpen(sibling, sibling === item)
+        );
+    };
+    const closeSubmenus = () =>
+        menu.querySelectorAll('.is-open').forEach((item) => setOpen(item, false));
     const closeMenu = () => {
         nav.classList.remove('toggled');
         toggle.setAttribute('aria-expanded', 'false');
-        menu.querySelectorAll('.is-open').forEach((item) => {
-            item.classList.remove('is-open');
-            const button = item.querySelector(':scope > .submenu-toggle');
-            if (button) button.setAttribute('aria-expanded', 'false');
-        });
+        closeSubmenus();
     };
 
-    // One button per item with children, so the link itself still goes to its page.
     const labelTemplate = nav.dataset.submenuLabel || '%s';
     menu.querySelectorAll('.menu-item-has-children').forEach((item) => {
         const link = item.querySelector(':scope > a');
         if (!link) return;
 
+        // One button per item with children, so the link itself still goes to its page.
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'submenu-toggle';
         button.setAttribute('aria-expanded', 'false');
         button.setAttribute('aria-label', labelTemplate.replace('%s', link.textContent.trim()));
-        const toggleSubmenu = () => {
-            const open = !item.classList.contains('is-open');
-            // Accordion: only one submenu open at a time.
-            Array.from(item.parentNode.children).forEach((sibling) => {
-                sibling.classList.remove('is-open');
-                const other = sibling.querySelector(':scope > .submenu-toggle');
-                if (other) other.setAttribute('aria-expanded', 'false');
-            });
-            item.classList.toggle('is-open', open);
-            button.setAttribute('aria-expanded', String(open));
-        };
+        const toggleSubmenu = () =>
+            item.classList.contains('is-open') ? setOpen(item, false) : openOnly(item);
         button.addEventListener('click', toggleSubmenu);
+        link.after(button);
 
-        // A parent whose link is only "#" has no page: on phones its label opens the submenu too.
+        // The mouse opens and closes by hovering; a tap also sends these events, but it is handled as a click.
+        let hovering = false;
+        item.addEventListener('pointerenter', (e) => {
+            hovering = e.pointerType === 'mouse' && !phone.matches;
+            if (hovering) openOnly(item);
+        });
+        item.addEventListener('pointerleave', () => {
+            // Someone using the keyboard inside the submenu keeps it open.
+            if (hovering && !item.querySelector(':focus-visible')) setOpen(item, false);
+            hovering = false;
+        });
+
+        // A parent whose link is only "#" has no page: its label is not a link (the button is the only tab stop) and a tap on it
+        // opens the submenu too.
         const href = link.getAttribute('href');
         if (!href || href === '#') {
-            link.addEventListener('click', (e) => {
-                if (!phone.matches) return;
-                e.preventDefault();
-                toggleSubmenu();
+            link.removeAttribute('href');
+            link.addEventListener('click', () => {
+                if (!hovering) toggleSubmenu();
             });
         }
-        link.after(button);
+
+        // On wide screens the submenu covers the page: close it when the focus goes to another place.
+        item.addEventListener('focusout', (e) => {
+            if (!phone.matches && e.relatedTarget && !item.contains(e.relatedTarget))
+                setOpen(item, false);
+        });
     });
     menu.classList.add('has-submenu-toggles');
 
-    // Escape closes the panel and gives the focus back to the button.
-    nav.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && nav.classList.contains('toggled')) {
+    // Escape closes what is open; the focus goes back to its button if it was inside.
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (nav.classList.contains('toggled')) {
             closeMenu();
             toggle.focus();
+            return;
         }
+        const open = menu.querySelector('.is-open');
+        if (!open) return;
+        if (open.contains(document.activeElement))
+            open.querySelector(':scope > .submenu-toggle').focus();
+        closeSubmenus();
     });
 
-    // Back to desktop: forget the panel state.
-    phone.addEventListener('change', (e) => {
-        if (!e.matches) closeMenu();
-    });
+    // Forget the state when the layout changes.
+    phone.addEventListener('change', closeMenu);
 
-    // Handle menu toggle button click
     toggle.addEventListener('click', () => {
-        nav.classList.toggle('toggled');
-        toggle.setAttribute(
-            'aria-expanded',
-            toggle.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'
-        );
+        toggle.setAttribute('aria-expanded', String(nav.classList.toggle('toggled')));
     });
 
-    // Close menu when clicking outside
     document.addEventListener('click', (e) => {
-        if (!nav.contains(e.target)) {
-            nav.classList.remove('toggled');
-            toggle.setAttribute('aria-expanded', 'false');
-        }
+        if (!nav.contains(e.target)) closeMenu();
     });
-
-    // Handle keyboard and focus navigation
-    const menuLinks = menu.querySelectorAll('a');
-    const linksWithChildren = menu.querySelectorAll(
-        '.menu-item-has-children > a, .page_item_has_children > a'
-    );
-
-    menuLinks.forEach((link) => {
-        link.addEventListener('focus', handleFocusEvent, true);
-        link.addEventListener('blur', handleFocusEvent, true);
-    });
-
-    linksWithChildren.forEach((link) => {
-        link.addEventListener('touchstart', handleFocusEvent, false);
-    });
-
-    /**
-     * Handle focus state for menu items
-     * @param {Event} event - Focus/blur/touchstart event
-     */
-    function handleFocusEvent(event) {
-        if (event.type === 'focus' || event.type === 'blur') {
-            let el = this;
-            while (el && !el.classList.contains('nav-menu')) {
-                if (el.tagName.toLowerCase() === 'li') {
-                    el.classList.toggle('focus');
-                }
-                el = el.parentNode;
-            }
-        }
-
-        if (event.type === 'touchstart') {
-            // On phones the link navigates and the submenu button opens the submenu.
-            if (window.matchMedia('(max-width: 767px)').matches) return;
-            event.preventDefault();
-            const menuItem = this.parentNode;
-            const siblings = Array.from(menuItem.parentNode.children);
-
-            siblings.forEach((item) => {
-                if (item !== menuItem) {
-                    item.classList.remove('focus');
-                }
-            });
-            menuItem.classList.toggle('focus');
-        }
-    }
 })();

@@ -199,6 +199,8 @@ if ( ! function_exists( 'aranda_de_duero_header_image_html' ) ) :
 				'alt'           => $alt,
 				'loading'       => 'eager',
 				'fetchpriority' => 'high',
+				// Only a strip 192 px high shows: on a phone two thirds of the full resolution are enough, and it is the largest paint.
+				'sizes'         => '(max-width: 767px) 65vw, 100vw',
 			)
 		) : '';
 

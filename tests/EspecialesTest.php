@@ -81,19 +81,10 @@ class EspecialesTest extends TestCase {
 		$this->assertStringContainsString( 'class="bold stretched-link" href="https://example.test/a"', $html );
 	}
 
-	public function test_only_the_first_row_is_loaded_eagerly() {
+	public function test_the_images_wait_for_scrolling() {
 		$this->mocks();
 
-		$items = array();
-		for ( $i = 0; $i < 8; $i++ ) {
-			$items[] = $this->item( 'n' . $i, 10 + $i );
-		}
-
-		$html = aranda_de_duero_home_especiales_html( $items );
-
-		$this->assertStringContainsString( 'data-id="10" loading="eager"', $html );
-		$this->assertStringContainsString( 'data-id="15" loading="eager"', $html );
-		$this->assertStringContainsString( 'data-id="16" loading="lazy"', $html );
+		$this->assertStringContainsString( 'data-id="10" loading="lazy"', aranda_de_duero_home_especiales_html( array( $this->item( 'a', 10 ) ) ) );
 	}
 
 	public function test_a_card_without_image_still_renders() {

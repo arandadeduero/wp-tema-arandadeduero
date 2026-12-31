@@ -11,6 +11,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const postcss = require('postcss');
 
 // Theme information
 const THEME_NAME = 'aranda-de-duero';
@@ -45,6 +46,33 @@ const FILES_METADATA = [
     'LICENSE',
     'README.md',
 ];
+
+// Our own stylesheets, readable in the repository and minified in the package.
+const CSS_TO_MINIFY = ['style.css', 'css/aranda-de-duero.css'];
+
+// Remove comments and spaces only: no rule is merged or reordered. The /*! */ header of style.css stays, WordPress reads it.
+function minifyCss(file) {
+    const css = postcss.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
+    css.walkComments((comment) => {
+        if (!(comment.raws.left === '' && comment.text.startsWith('!'))) comment.remove();
+    });
+    css.walk((node) => {
+        node.raws.before = '';
+        if (node.type === 'decl') {
+            node.raws.between = ':';
+            // A comment inside a value or a custom property keeps its original text.
+            if (!node.prop.startsWith('--')) delete node.raws.value;
+        }
+        if (node.type === 'rule' || node.type === 'atrule') {
+            node.raws.between = '';
+            node.raws.after = '';
+            node.raws.semicolon = false;
+        }
+        if (node.type === 'rule') node.selector = node.selector.replace(/\s*\n\s*/g, ' ');
+    });
+    css.raws.after = '';
+    return css.toString();
+}
 
 // Clean and create dist directory
 function ensureDistDirectory() {
@@ -147,16 +175,22 @@ async function createArchive() {
 
         FILES_TO_INCLUDE.forEach((file) => {
             const srcPath = path.join(__dirname, '..', file);
-            if (fs.existsSync(srcPath)) {
+            if (fs.existsSync(srcPath) && !CSS_TO_MINIFY.includes(file)) {
                 archive.file(srcPath, { name: path.join(THEME_NAME, file) });
             }
+        });
+
+        CSS_TO_MINIFY.forEach((file) => {
+            archive.append(minifyCss(file), { name: path.join(THEME_NAME, file) });
         });
 
         // Add directories
         DIRECTORIES_TO_INCLUDE.forEach((dir) => {
             const srcPath = path.join(__dirname, '..', dir);
             if (fs.existsSync(srcPath)) {
-                archive.directory(srcPath, path.join(THEME_NAME, dir));
+                archive.directory(srcPath, path.join(THEME_NAME, dir), (entry) =>
+                    CSS_TO_MINIFY.includes(`${dir}/${entry.name}`) ? false : entry
+                );
             }
         });
 

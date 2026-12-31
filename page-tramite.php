@@ -41,7 +41,7 @@ aranda_de_duero_the_header_image( '' );
 								<table id="tableTramites" class="table table-responsive-md table-striped">
 									<thead>
 										<tr>
-											<th><?php esc_html_e( 'Fecha', 'aranda-de-duero' ); ?></th>
+											<th><?php esc_html_e( 'Última revisión', 'aranda-de-duero' ); ?></th>
 											<th><?php esc_html_e( 'Gestor', 'aranda-de-duero' ); ?></th>
 											<th><?php esc_html_e( 'Trámite', 'aranda-de-duero' ); ?></th>
 										</tr>
@@ -52,7 +52,7 @@ aranda_de_duero_the_header_image( '' );
 											$query->the_post();
 											?>
 											<tr>
-													<td><?php echo get_the_date(); ?></td>
+													<td><?php echo esc_html( get_the_modified_date() ); ?></td>
 													<td><?php echo wp_kses_post( aranda_de_duero_field( 'tramite_gestor' ) ); ?></td>
 													<td><a class="text-dark" href="<?php the_permalink(); ?>"><?php the_title(); ?></a></td>
 											</tr>

@@ -831,22 +831,6 @@ add_action( 'admin_init', 'aranda_de_duero_register_editor_stylesheet' );
 
 
 /**
- * Check if a post is older than 2 years
- *
- * @return bool True if the post is more than 2 years old, false otherwise
- */
-if ( ! function_exists( 'aranda_de_duero_is_post_old' ) ) {
-	function aranda_de_duero_is_post_old() {
-		$post_date = get_the_date( 'U' );
-		// phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested -- intentional: get_the_date('U') is likewise a site-local-time value read as a timestamp, so the two stay consistent with each other; swapping to time()/gmdate() here would introduce a timezone-offset mismatch instead of fixing one.
-		$current_date         = current_time( 'U' );
-		$two_years_in_seconds = 2 * 365.25 * 24 * 60 * 60;
-
-		return ( $current_date - $post_date ) > $two_years_in_seconds;
-	}
-}
-
-/**
  * Display old post disclaimer
  *
  * @return void

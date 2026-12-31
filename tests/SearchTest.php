@@ -194,7 +194,7 @@ class SearchTest extends TestCase {
 
 		foreach ( array( 'autobus', 'autobuses', 'bus', 'transporte urbano', 'horario autobus', 'parada' ) as $query ) {
 			$found = aranda_de_duero_search_services( $query, 12 );
-			$this->assertContains( 'Transporte: autobús urbano', $this->titles( $found ), $query );
+			$this->assertContains( 'Autobús urbano', $this->titles( $found ), $query );
 		}
 
 		$services = aranda_de_duero_search_services( 'autobus', 12 );

@@ -4,7 +4,8 @@
  *
  * Passed with get_template_part() as the third argument:
  * - `items` (array<int, array<string, mixed>>) The cards: title, text, url, new_tab; the pharmacy on duty also has `pharmacy` (name,
- *   address, phone, phone_href, map) and the waste card has `waste` (known, ban, next, bulky_phone, bulky_href, bulky_label).
+ *   address, phone, phone_href, map), the waste card has `waste` (known, ban, next, bulky_phone, bulky_href, bulky_label) and the
+ *   urban bus has `bus` (runs, text, back, phone, phone_href).
  *
  * @package Aranda_de_Duero
  */
@@ -50,6 +51,37 @@ if ( array() === $aranda_cards['items'] ) {
 					<?php endif; ?>
 					<span class="service-card-waste-actions">
 						<a href="<?php echo esc_url( $aranda_waste_card['bulky_href'] ); ?>"><?php echo esc_html( $aranda_waste_card['bulky_label'] . ': ' . $aranda_waste_card['bulky_phone'] ); ?></a>
+					</span>
+				</div>
+			</li>
+			<?php continue; ?>
+		<?php endif; ?>
+		<?php if ( ! empty( $aranda_card['bus'] ) ) : ?>
+			<?php $aranda_bus = $aranda_card['bus']; ?>
+			<?php /* Urban bus: same look as the waste card, light red on a day without service. */ ?>
+			<li>
+				<div class="service-card service-card-waste<?php echo $aranda_bus['runs'] ? '' : ' is-banned'; ?>">
+					<a class="service-card-title stretched-link" href="<?php echo esc_url( $aranda_card['url'] ); ?>"><?php echo esc_html( $aranda_card['title'] ); ?></a>
+					<span class="service-card-waste-question"><?php esc_html_e( '¿Hay autobús hoy?', 'aranda-de-duero' ); ?></span>
+					<span class="service-card-waste-answer">
+						<span class="service-card-waste-pill"><?php echo $aranda_bus['runs'] ? esc_html__( 'SÍ', 'aranda-de-duero' ) : esc_html__( 'NO', 'aranda-de-duero' ); ?></span>
+						<span class="service-card-text"><?php echo esc_html( $aranda_bus['text'] ); ?></span>
+					</span>
+					<?php if ( '' !== $aranda_bus['back'] ) : ?>
+						<span class="service-card-text">
+							<?php
+							/* translators: %s: day of the week and date, e.g. «sábado 2 de enero». */
+							echo esc_html( sprintf( __( 'Vuelve el %s.', 'aranda-de-duero' ), aranda_de_duero_waste_day_text( $aranda_bus['back'] ) ) );
+							?>
+						</span>
+					<?php endif; ?>
+					<span class="service-card-waste-actions">
+						<a href="<?php echo esc_url( $aranda_bus['phone_href'] ); ?>">
+							<?php
+							/* translators: %s: phone number of the bus operator. */
+							echo esc_html( sprintf( __( 'Información: %s', 'aranda-de-duero' ), $aranda_bus['phone'] ) );
+							?>
+						</a>
 					</span>
 				</div>
 			</li>

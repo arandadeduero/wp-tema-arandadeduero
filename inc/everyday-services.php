@@ -136,13 +136,27 @@ function aranda_de_duero_everyday_services() {
 
 	// The «Transporte urbano» service when it is published (it links the operator, the routes and the map); the operator until then.
 	$bus_url = aranda_de_duero_page_url( 'transporte-urbano', 'servicio-municipal' );
-	$items[] = array(
-		'title'    => __( 'Transporte: autobús urbano', 'aranda-de-duero' ),
+	$bus = array(
+		'title'    => __( 'Autobús urbano', 'aranda-de-duero' ),
 		'text'     => __( 'Líneas, horarios y paradas del autobús urbano.', 'aranda-de-duero' ),
 		'url'      => '' !== $bus_url ? $bus_url : aranda_de_duero_transport_url(),
 		'new_tab'  => '' === $bus_url,
 		'keywords' => 'autobus autobuses bus transporte urbano linea lineas horario horarios parada paradas billete billetes',
 	);
+
+	// The card says whether there is a bus today; without the holidays of the year it is a plain link.
+	$today   = '' !== $bus_url ? current_time( 'Y-m-d' ) : '';
+	$service = '' !== $today ? aranda_de_duero_bus_service( $today ) : null;
+	if ( null !== $service ) {
+		$bus['bus'] = array(
+			'runs'       => $service['runs'],
+			'text'       => $service['text'],
+			'back'       => $service['runs'] ? '' : aranda_de_duero_bus_next_day( $today ),
+			'phone'      => '947 509 594',
+			'phone_href' => 'tel:947509594',
+		);
+	}
+	$items[] = $bus;
 
 	/**
 	 * Filters the everyday services shown in the home page.

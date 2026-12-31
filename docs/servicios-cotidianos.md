@@ -50,6 +50,13 @@ La tarjeta lleva a la ficha de servicio «Transporte urbano» (`/servicios/trans
 operador, el visor de rutas e itinerarios y el mapa. Si esa ficha no está publicada, la tarjeta vuelve a ir directa a
 `https://busurbanoaranda.com/` (`aranda_de_duero_transport_url()`), en otra pestaña.
 
+La tarjeta dice si **hoy hay autobús** y el horario básico (`inc/urban-bus.php`): de lunes a viernes, salidas de 7:30 a 21:00; los
+sábados, solo la línea 1; domingos y festivos, no hay servicio y dice qué día vuelve. Fuente: los carteles de las tres líneas y el
+teléfono de busurbanoaranda.com, 2026-12-31. Si cambia el horario, se edita `aranda_de_duero_bus_service()`.
+
+**Cada año** hay que añadir los festivos del siguiente a `data/autobus/festivos.json` (los doce de Castilla y León y los dos locales,
+del BOP de Burgos). Si falta el año, la tarjeta vuelve a ser un enlace normal: no dice ni sí ni no.
+
 ## Toda la tarjeta lleva a la página
 
 La tarjeta de farmacia y la de residuos tienen dentro otros enlaces (teléfono, mapa), así que el título no puede ser el único

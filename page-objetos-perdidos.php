@@ -76,7 +76,7 @@ $aranda_lost = aranda_de_duero_lost_found_info();
 
 					<?php if ( get_edit_post_link() ) : ?>
 						<footer class="entry-footer">
-							<?php edit_post_link( esc_html__( 'Edit', 'aranda-de-duero' ), '<span class="edit-link">', '</span>' ); ?>
+							<?php aranda_de_duero_edit_link(); ?>
 						</footer><!-- .entry-footer -->
 					<?php endif; ?>
 				</article><!-- #post-<?php the_ID(); ?> -->

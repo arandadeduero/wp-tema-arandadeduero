@@ -31,7 +31,7 @@ Plantilla `page-tramites-situaciones.php` (datos en `inc/situations.php`). **Hay
 situaciones», dirección (slug) `tramites-por-situaciones` y plantilla **«Plantilla Trámites por situaciones»**. Mientras no exista, el buscador no
 la ofrece. Cada situación agrupa trámites y servicios de la sede. Para añadir un trámite: añadirlo a
 `aranda_de_duero_procedure_rows()` (con su dirección exacta) y a la situación que corresponda. **Las direcciones están escritas a mano**: si
-alguien renombra un trámite en WordPress, su tarjeta dará 404; hay que revisarlas de vez en cuando (ver la memoria del proyecto).
+alguien cambia la dirección de un servicio en WordPress o la sede renumera un trámite, su tarjeta dejará de funcionar; hay que revisarlas de vez en cuando.
 
 ## Página «Trámites» (`/tramites/`)
 **Retirada el 2026-12-31.** La página está en borrador y su dirección lleva (301) al catálogo de la sede

@@ -27,13 +27,13 @@ class UrbanBusTest extends TestCase {
 	}
 
 	public function test_a_year_without_holidays_says_neither_yes_nor_no() {
-		$this->assertNull( aranda_de_duero_bus_service( '2028-01-03' ) );
+		$this->assertNull( aranda_de_duero_bus_service( '2099-01-03' ) );
 	}
 
 	public function test_the_next_day_with_service_skips_sundays_and_holidays() {
 		$this->assertSame( '2027-01-02', aranda_de_duero_bus_next_day( '2027-01-01' ) );
 		$this->assertSame( '2027-09-15', aranda_de_duero_bus_next_day( '2027-09-12' ) );
-		$this->assertSame( '', aranda_de_duero_bus_next_day( '2027-12-31' ) );
+		$this->assertSame( '', aranda_de_duero_bus_next_day( '2098-12-31' ) );
 	}
 
 	public function test_the_file_has_the_fourteen_holidays_of_2027() {

@@ -76,4 +76,40 @@ class EuFundsTest extends TestCase {
 		$this->assertSame( 'PSTD · PRTR C14.I1', $cards[1]['text'] );
 		$this->assertEqualsWithDelta( 1672367.45, aranda_de_duero_eu_funds_total( $projects ), 0.001 );
 	}
+
+	public function test_nothing_is_saved_without_permission() {
+		$_POST = array(
+			'aranda_eu_project_nonce' => 'valid',
+			'_aranda_eu_grant' => '1',
+		);
+		\WP_Mock::userFunction( 'wp_unslash' )->andReturnArg( 0 );
+		\WP_Mock::userFunction( 'sanitize_text_field' )->andReturnArg( 0 );
+		\WP_Mock::userFunction( 'wp_verify_nonce' )->andReturn( 1 );
+		\WP_Mock::userFunction( 'current_user_can' )->once()->andReturn( false );
+		\WP_Mock::userFunction( 'update_post_meta' )->never();
+		\WP_Mock::userFunction( 'delete_post_meta' )->never();
+
+		aranda_de_duero_eu_project_save( 7 );
+		$_POST = array();
+		$this->assertTrue( true );
+	}
+
+	public function test_an_amount_that_is_not_a_number_is_not_saved() {
+		$_POST = array(
+			'aranda_eu_project_nonce' => 'valid',
+			'_aranda_eu_grant'        => '1672367.45',
+			'_aranda_eu_total'        => 'mucho',
+		);
+		\WP_Mock::userFunction( '__' )->andReturnArg( 0 );
+		\WP_Mock::userFunction( 'wp_unslash' )->andReturnArg( 0 );
+		\WP_Mock::userFunction( 'sanitize_text_field' )->andReturnArg( 0 );
+		\WP_Mock::userFunction( 'wp_verify_nonce' )->andReturn( 1 );
+		\WP_Mock::userFunction( 'current_user_can' )->andReturn( true );
+		\WP_Mock::userFunction( 'update_post_meta' )->once()->with( 7, '_aranda_eu_grant', '1672367.45' );
+		\WP_Mock::userFunction( 'delete_post_meta' );
+
+		aranda_de_duero_eu_project_save( 7 );
+		$_POST = array();
+		$this->assertTrue( true );
+	}
 }

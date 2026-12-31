@@ -32,13 +32,13 @@ if ( post_password_required() ) {
 			if ( '1' === $aranda_de_duero_comment_count ) {
 				printf(
 					/* translators: 1: title. */
-					esc_html__( 'One thought on &ldquo;%1$s&rdquo;', 'aranda-de-duero' ),
+					esc_html__( 'Un comentario en «%1$s»', 'aranda-de-duero' ),
 					'<span>' . wp_kses_post( get_the_title() ) . '</span>'
 				);
 			} else {
 				printf(
 					/* translators: 1: comment count number, 2: title. */
-					esc_html( _nx( '%1$s thought on &ldquo;%2$s&rdquo;', '%1$s thoughts on &ldquo;%2$s&rdquo;', $aranda_de_duero_comment_count, 'comments title', 'aranda-de-duero' ) ),
+					esc_html( _nx( '%1$s comentario en «%2$s»', '%1$s comentarios en «%2$s»', $aranda_de_duero_comment_count, 'comments title', 'aranda-de-duero' ) ),
 					number_format_i18n( $aranda_de_duero_comment_count ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					'<span>' . wp_kses_post( get_the_title() ) . '</span>'
 				);
@@ -65,7 +65,7 @@ if ( post_password_required() ) {
 		// If comments are closed and there are comments, let's leave a little note, shall we?
 		if ( ! comments_open() ) :
 			?>
-			<p class="no-comments"><?php esc_html_e( 'Comments are closed.', 'aranda-de-duero' ); ?></p>
+			<p class="no-comments"><?php esc_html_e( 'Los comentarios están cerrados.', 'aranda-de-duero' ); ?></p>
 			<?php
 		endif;
 

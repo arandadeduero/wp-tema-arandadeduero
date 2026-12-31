@@ -16,14 +16,8 @@ defined( 'ABSPATH' ) || exit;
  * @return array<int,string> Days «YYYY-MM-DD».
  */
 function aranda_de_duero_bus_holidays() {
-	$path = get_template_directory() . '/data/autobus/festivos.json';
-	if ( ! is_readable( $path ) ) {
-		return array();
-	}
-
-	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a file of the theme, not a URL.
-	$data = json_decode( (string) file_get_contents( $path ), true );
-	if ( ! is_array( $data ) || empty( $data['days'] ) || ! is_array( $data['days'] ) ) {
+	$data = aranda_de_duero_read_data( 'autobus/festivos.json' );
+	if ( empty( $data['days'] ) || ! is_array( $data['days'] ) ) {
 		return array();
 	}
 

@@ -38,7 +38,7 @@ Para trabajar con Claude Code en este repositorio. El detalle está en [DEVELOPM
 ## Producción (www.arandadeduero.es)
 
 - Caché de página: **WP Super Cache** desde 2026-12-21 (Cache Enabler desactivado), modo Sencillo, 30 min, sin caché para usuarios con sesión ni URL con parámetros, `/farmacia-de-guardia/` y `/recogida-de-residuos/` excluidas. Tras desplegar, vaciarla (Ajustes → WP Super Cache → Eliminar caché); para ver código nuevo sin vaciar, usar `?sin-cache=x`.
-- Un despliegue **no borra** los ficheros que se quitan del repositorio.
+- Al reemplazar el tema desde WordPress se borran los ficheros que se quitaron del repositorio (por SFTP, no).
 - No hay WordPress local ni entorno de pruebas: se verifica con tests, una copia del HTML real con el CSS nuevo y,
   sobre todo, la web publicada.
 

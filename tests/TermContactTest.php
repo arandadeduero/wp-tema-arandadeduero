@@ -74,4 +74,21 @@ class TermContactTest extends TestCase {
 
 		$this->assertSame( array( 'concejalia_concejal' => 'Guillermo López Leal' ), aranda_de_duero_term_contact( 7 ) );
 	}
+
+	public function test_nothing_is_saved_without_permission() {
+		$_POST = array(
+			'aranda_de_duero_contact_nonce' => 'valid',
+			'concejalia_email' => '1',
+		);
+		\WP_Mock::userFunction( 'wp_unslash' )->andReturnArg( 0 );
+		\WP_Mock::userFunction( 'sanitize_text_field' )->andReturnArg( 0 );
+		\WP_Mock::userFunction( 'wp_verify_nonce' )->andReturn( 1 );
+		\WP_Mock::userFunction( 'current_user_can' )->once()->andReturn( false );
+		\WP_Mock::userFunction( 'update_term_meta' )->never();
+		\WP_Mock::userFunction( 'delete_term_meta' )->never();
+
+		aranda_de_duero_contact_save( 7 );
+		$_POST = array();
+		$this->assertTrue( true );
+	}
 }

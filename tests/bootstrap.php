@@ -16,6 +16,8 @@ require_once dirname( __DIR__ ) . '/vendor/autoload.php';
 
 WP_Mock::bootstrap();
 
+require_once dirname( __DIR__ ) . '/inc/data.php';
+
 /**
  * WordPress functions most tests need, stubbed the same way everywhere. Call it before a test's own stubs: with WP_Mock
  * the first matching stub wins.

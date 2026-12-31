@@ -83,12 +83,12 @@ farmacia nueva lleva el siguiente `id` libre y hay que usarlo en los calendarios
 
 ## Avisos por correo
 
-Un aviso de WP-Cron diario por cada tarea. Los destinatarios son `informatica@arandadeduero.es` y `glopez@arandadeduero.es`
+Una sola comprobación diaria de WP-Cron para todos. Los destinatarios son `informatica@arandadeduero.es` y `glopez@arandadeduero.es`
 (`aranda_de_duero_reminder_recipients()` en `inc/reminders.php`; se pueden cambiar con el filtro `aranda_de_duero_reminder_recipients`).
 
 | Aviso | Cuándo | Qué dice |
 |---|---|---|
-| Calendario de farmacias del año siguiente | A los 15, 10 y 5 días del 31 de diciembre, mientras no exista `data/farmacias/<año siguiente>.json`. Deja de avisar al subir el fichero | Cómo cargar el calendario (los pasos de arriba) |
+| Calendarios del año siguiente (farmacias, autobús, residuos y fiscal) | 16, 21 y 26 de diciembre, mientras falte alguno en `data/`. Deja de avisar al subirlos | Qué calendarios faltan y en qué fichero va cada uno |
 | Posibles cambios en las delegaciones | 1 de enero y 1 de julio | Qué comprobar de las concejalías: concejal, teléfono, correo, ubicación, menú «Áreas y servicios», `docs/concejalias-vigentes-y-terminos.md` y el horario de atención del Ayuntamiento |
 | Refrescar el catálogo de trámites del buscador | El día 1 de cada mes | Ejecutar `node scripts/update-sede-catalog.js`, revisar `git diff data/sede/tramites.json` y, si hay cambios, subir el tema completo |
 | Corporación municipal vigente | 15 de junio de 2027 | Revisar alcalde o alcaldesa, concejales, delegaciones y textos que citan al alcalde por su nombre |
@@ -97,19 +97,18 @@ Cómo funciona:
 
 - Cada aviso se envía una sola vez, el día señalado o en la semana siguiente (el cron solo corre cuando hay visitas). Uno cuya fecha ya pasó hace más de una semana no se envía, así que desplegar el tema no dispara los antiguos.
 - Se apunta como enviado solo si `wp_mail()` dice que salió. Si falla, se escribe una línea en el registro de errores de PHP (`aranda-de-duero: wp_mail() no pudo enviar…`) y se reintenta al día siguiente.
-- Si el sitio no tiene visitas varios días, los avisos de farmacias pendientes salen juntos en un solo correo.
-- Qué avisos se enviaron: opciones `aranda_pharmacy_reminders_sent` y `aranda_reminders_sent` (no cargan en cada página).
+- Qué avisos se enviaron: opción `aranda_reminders_sent` (no carga en cada página).
 
 **No está verificado** que el correo llegue con la configuración de correo del servidor ni que WP-Cron se dispare en esta
 instalación. Tras el primer despliegue conviene comprobarlo, por ejemplo con el plugin WP Crontrol (el evento
-`aranda_de_duero_pharmacy_reminder` y `aranda_de_duero_periodic_reminders` deben aparecer programados a diario) y enviando un
+`aranda_de_duero_periodic_reminders` debe aparecer programado a diario) y enviando un
 correo de prueba desde WordPress a esas dos direcciones.
 
 ## Dónde tocar si se quiere cambiar algo
 
 | Quiero… | Fichero |
 |---|---|
-| Cambiar los días de aviso del calendario (15, 10 y 5) | `aranda_de_duero_pharmacy_reminder_days()` en `inc/pharmacies.php` |
+| Cambiar los días de aviso de los calendarios (16, 21 y 26 de diciembre) | `aranda_de_duero_periodic_reminders()` en `inc/reminders.php` |
 | Cambiar las fechas o textos de los avisos de delegaciones | `aranda_de_duero_periodic_reminders()` en `inc/reminders.php` |
 | Añadir otro aviso con fecha | Una entrada más en esa misma función, con un `id` único |
 | Cambiar la página (textos, orden, cuántos días siguientes) | `page-farmacias.php` |

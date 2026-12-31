@@ -1,6 +1,14 @@
 name: Tests
 
-on: [push, pull_request]
+# En las ramas basta con el pull request: con los dos, cada commit se comprobaba dos veces.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
 
 # Los jobs solo leen el código: el token no necesita más (CodeQL: actions/missing-workflow-permissions).
 permissions:
@@ -66,6 +74,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint:js
+      - run: node scripts/build-release.js
 
   css:
     name: CSS (stylelint)

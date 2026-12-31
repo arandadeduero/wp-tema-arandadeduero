@@ -221,8 +221,6 @@ Detalles:
 - El tema mezcla el **id** (`'sidebar-tramites'`) y el **nombre** (`'Tramites'`, `'Servicios'`) al pintar. WordPress admite las dos
   (INFERIDO del código de `dynamic_sidebar`, que también compara el nombre pasado por `sanitize_title`). Convendría unificar
   en ids.
-- `body_class` mira siete ids para añadir `no-sidebar` si **ninguno** tiene widgets (`inc/template-functions.php:23-43`);
-  el resultado es global, no por página.
 - Por defecto, el listado de eventos de My Calendar no se imprime en ninguna barra (`inc/template-functions.php:102-109`).
 - **Lo que hay dentro de cada barra** (menús de widget, textos, buscadores) está en la base de datos y no en el código.
 

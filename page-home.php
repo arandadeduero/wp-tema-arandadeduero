@@ -98,7 +98,7 @@ if ( get_theme_mod( 'aranda_de_duero_show_banner' ) && '' !== get_theme_mod( 'ar
 <?php
 $query = aranda_de_duero_content(
 	'post',
-	'publish_date',
+	'date',
 	'DESC',
 	'9',
 	false

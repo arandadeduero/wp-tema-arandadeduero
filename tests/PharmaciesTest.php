@@ -1,7 +1,6 @@
 <?php
 use WP_Mock\Tools\TestCase;
 
-require_once dirname( __DIR__ ) . '/inc/reminders.php';
 require_once dirname( __DIR__ ) . '/inc/pharmacies.php';
 
 class PharmaciesTest extends TestCase {
@@ -11,11 +10,6 @@ class PharmaciesTest extends TestCase {
 	private function mocks() {
 		\WP_Mock::userFunction( 'get_template_directory' )->andReturn( dirname( __DIR__ ) );
 		$this->stub_wp_basics();
-		\WP_Mock::userFunction( '_n' )->andReturnUsing(
-			function ( $single, $plural, $number ) {
-				return 1 === $number ? $single : $plural;
-			}
-		);
 	}
 
 	public function test_every_loaded_calendar_has_every_day_and_every_pharmacy_is_in_the_catalog() {
@@ -24,9 +18,10 @@ class PharmaciesTest extends TestCase {
 		$catalog = aranda_de_duero_pharmacy_catalog();
 		$this->assertCount( 12, $catalog );
 
-		foreach ( array( 2026, 2027 ) as $number ) {
+		foreach ( glob( dirname( __DIR__ ) . '/data/farmacias/20*.json' ) as $file ) {
+			$number   = (int) basename( $file, '.json' );
 			$schedule = aranda_de_duero_pharmacy_guard_year( $number )['schedule'];
-			$this->assertCount( 365, $schedule );
+			$this->assertCount( 365 + (int) gmdate( 'L', gmmktime( 0, 0, 0, 1, 1, $number ) ), $schedule );
 			foreach ( $schedule as $date => $id ) {
 				$this->assertStringStartsWith( $number . '-', $date );
 				$this->assertArrayHasKey( $id, $catalog, $date );
@@ -155,71 +150,5 @@ class PharmaciesTest extends TestCase {
 	public function test_phone_is_grouped_in_threes() {
 		$this->assertSame( '947 500 269', aranda_de_duero_pharmacy_phone( '947500269' ) );
 		$this->assertSame( '112', aranda_de_duero_pharmacy_phone( '112' ) );
-	}
-
-	public function test_days_to_the_end_of_the_year() {
-		$this->assertSame( 15, aranda_de_duero_pharmacy_days_to_year_end( '2026-12-16' ) );
-		$this->assertSame( 0, aranda_de_duero_pharmacy_days_to_year_end( '2026-12-31' ) );
-	}
-
-	public function test_no_reminder_before_fifteen_days() {
-		$this->assertSame( array(), aranda_de_duero_pharmacy_reminders_due( '2026-12-15', false, array() ) );
-	}
-
-	public function test_each_reminder_is_due_once_the_days_are_reached() {
-		$this->assertSame( array( 15 ), aranda_de_duero_pharmacy_reminders_due( '2026-12-16', false, array() ) );
-		$this->assertSame( array(), aranda_de_duero_pharmacy_reminders_due( '2026-12-20', false, array( 15 ) ) );
-		$this->assertSame( array( 10 ), aranda_de_duero_pharmacy_reminders_due( '2026-12-21', false, array( 15 ) ) );
-		$this->assertSame( array( 5 ), aranda_de_duero_pharmacy_reminders_due( '2026-12-26', false, array( 15, 10 ) ) );
-	}
-
-	public function test_missed_days_are_sent_together_not_one_by_one() {
-		$this->assertSame( array( 15, 10 ), aranda_de_duero_pharmacy_reminders_due( '2026-12-23', false, array() ) );
-	}
-
-	public function test_no_reminder_when_next_year_is_loaded() {
-		$this->assertSame( array(), aranda_de_duero_pharmacy_reminders_due( '2026-12-28', true, array() ) );
-	}
-
-	public function test_the_mail_says_the_days_and_the_year() {
-		$this->mocks();
-
-		$mail = aranda_de_duero_pharmacy_reminder_mail( 2026, 5 );
-
-		$this->assertSame( 'Farmacias de guardia: faltan 5 días para cargar el calendario de 2027', $mail['subject'] );
-		$this->assertStringContainsString( 'data/farmacias/2027.json', $mail['message'] );
-		$this->assertSame( 'Farmacias de guardia: falta 1 día para cargar el calendario de 2027', aranda_de_duero_pharmacy_reminder_mail( 2026, 1 )['subject'] );
-	}
-
-	public function test_the_check_sends_one_mail_and_remembers_it() {
-		$this->mocks();
-		\WP_Mock::userFunction( 'current_time' )->andReturn( '2098-12-20' );
-		\WP_Mock::userFunction( 'get_option' )->andReturn( array() );
-		\WP_Mock::userFunction( 'wp_mail' )->once()->with( array( 'informatica@arandadeduero.es', 'glopez@arandadeduero.es' ), \Mockery::type( 'string' ), \Mockery::type( 'string' ) )->andReturn( true );
-		\WP_Mock::userFunction( 'update_option' )->once()->with( 'aranda_pharmacy_reminders_sent', array( 2098 => array( 15 ) ), false );
-
-		aranda_de_duero_pharmacy_reminder_check();
-		$this->assertTrue( true );
-	}
-
-	public function test_a_failed_mail_is_not_remembered_so_it_is_tried_again() {
-		$this->mocks();
-		\WP_Mock::userFunction( 'current_time' )->andReturn( '2098-12-20' );
-		\WP_Mock::userFunction( 'get_option' )->andReturn( array() );
-		\WP_Mock::userFunction( 'wp_mail' )->once()->andReturn( false );
-		\WP_Mock::userFunction( 'update_option' )->never();
-
-		aranda_de_duero_pharmacy_reminder_check();
-		$this->assertTrue( true );
-	}
-
-	public function test_the_check_sends_nothing_when_already_sent() {
-		$this->mocks();
-		\WP_Mock::userFunction( 'current_time' )->andReturn( '2098-12-20' );
-		\WP_Mock::userFunction( 'get_option' )->andReturn( array( 2098 => array( 15 ) ) );
-		\WP_Mock::userFunction( 'wp_mail' )->never();
-
-		aranda_de_duero_pharmacy_reminder_check();
-		$this->assertTrue( true );
 	}
 }

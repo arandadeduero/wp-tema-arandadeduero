@@ -7,8 +7,8 @@ historial de git.
 ## JavaScript
 
 - Sin jQuery ni JavaScript de terceros: todo es JavaScript moderno (`const`/`let`, funciones flecha, `querySelector`) y
-  son siete ficheros propios en `js/`: `navigation.js` (menú móvil), `sticky-header.js` (cabecera fija), `home-carousel.js` (carrusel de la portada), `search-suggest.js` (sugerencias del buscador),
-  `event-poster.js` (cartel del evento, solo en `single-mc-events`), `aranda-de-duero.js` y `customizer.js`.
+  son ficheros propios en `js/`: `navigation.js` (menú móvil), `sticky-header.js` (cabecera fija), `home-carousel.js` (carrusel de la portada), `search-suggest.js` (sugerencias del buscador),
+  `event-poster.js` (cartel del evento, solo en `single-mc-events`), `norms-list.js` (ordenanzas), `chatbot.js` (asistente) y `aranda-de-duero.js`.
 - Los scripts del tema se cargan con `defer` y en el pie (`functions.php`).
 - ESLint con `--max-warnings 0` (`npm run lint:js`).
 
@@ -43,7 +43,7 @@ historial de git.
   De `js/aranda-de-duero.js` salen las tres funciones que buscaban elementos de esa portada antigua y del buscador retirado.
 - **Agenda con estilo propio** (2026-12-22): el calendario se viste solo desde `css/aranda-de-duero.css`. **Depende de dos ajustes de My Calendar:** *Design* con el estilo `inherit.css` (vacío) y, en *Categorías*,
   «Hide category colors». Con otros valores el plugin vuelve a imprimir sus colores con `!important`. Una categoría nueva sale en azul hasta que se le asigne color en el CSS.
-- **Regla: no CSS inline.** Todo el CSS va en `css/aranda-de-duero.css`: nada de `style=""` en las plantillas ni de `<style>` en el HTML. Los colores del Customizer y de la cabecera solo imprimen variables `--aranda-*` en `:root` (`inc/customizer-css.php`, `inc/custom-header.php`) y las reglas están en el fichero. Bootstrap carga después: refuerza el selector en vez de recurrir a `style=`.
+- **Regla: no CSS inline.** Todo el CSS va en `css/aranda-de-duero.css`: nada de `style=""` en las plantillas ni de `<style>` en el HTML. Los colores del Customizer solo imprimen variables `--aranda-*` en `:root` (`inc/customizer-css.php`) y las reglas están en el fichero. Bootstrap carga después: refuerza el selector en vez de recurrir a `style=`.
 
 ## Portada, listados y páginas
 
@@ -191,7 +191,7 @@ cinco tamaños y estilos para los bloques botón, cita y separador. El `@font-fa
 
 ## Tests
 
-`composer run test` (99 tests, PHPUnit 9 + WP_Mock, sin WordPress): metadatos sociales, datos estructurados, caché de
+`composer run test` (PHPUnit 9 + WP_Mock, sin WordPress): metadatos sociales, datos estructurados, caché de
 eventos, contraste de color, carrusel, «Especiales», accesos frecuentes, pagos, buscador de servicios, widgets de eventos, cadenas de My Calendar, contacto, avisos de
 cumplimiento, variables del Personalizador y rendimiento. La CI los ejecuta junto con phpcs, phpstan 2, parallel-lint,
 ESLint y Stylelint. PHPUnit sigue en la 9 porque `10up/wp_mock` no soporta la 10+.

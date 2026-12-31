@@ -17,12 +17,12 @@ npm run release
 Los ficheros se empaquetan tal cual están, salvo `style.css` y `css/aranda-de-duero.css`, que van minificados (solo se quitan comentarios y
 espacios): el CSS publicado no es idéntico byte a byte al del repositorio.
 
-**Qué lleva el zip** (117 entradas a 2026-10-24):
+**Qué lleva el zip** (solo ficheros que estén en git):
 
 - Todos los `*.php` de la raíz (plantillas, `functions.php`, taxonomías…). La lista **se lee del disco**: una plantilla
   nueva entra sola, no hay que añadirla a ningún sitio.
-- `style.css`, `theme.json`, `readme.txt`, `screenshot.png`, `LICENSE` y `README.md`.
-- Los directorios `css/` (incluidas las fuentes Outfit), `data/` (calendario y catálogo de farmacias), `inc/`, `images/`, `js/`, `languages/` y `template-parts/`.
+- `style.css`, `theme.json`, `readme.txt`, `screenshot.png`, `LICENSE`, `LICENSE-EUPL` y `README.md`.
+- Los directorios `css/` (incluidas las fuentes Outfit; sin `bootstrap.min.css`, que solo es la fuente del recortado), `data/` (calendario y catálogo de farmacias), `inc/`, `images/`, `js/`, `languages/` y `template-parts/`.
 
 **Qué no lleva:** `node_modules`, `vendor`, `tests`, `docs`, `scripts`, `.github`, la configuración de las
 herramientas ni los documentos de desarrollo.
@@ -46,8 +46,8 @@ Dos maneras equivalentes:
 - **Desde WordPress:** *Apariencia → Temas → Añadir nuevo → Subir tema*, con el zip, y reemplazar el tema actual.
 - **Por SFTP:** descomprimir y subir la carpeta `aranda-de-duero/` a `/wp-content/themes/`, sobrescribiendo.
 
-**Un despliegue copia ficheros, no borra los que ya no existen en el repositorio.** Si se elimina algo (por ejemplo
-`css/webfonts/`), seguirá en el servidor hasta que se borre a mano. No molesta mientras nada lo pida.
+**«Reemplazar el instalado» desde WordPress borra antes la carpeta del tema**, así que un fichero quitado del repositorio desaparece también del
+servidor (comprobado el 2026-12-31 con las plantillas de trámites). Por SFTP no: ahí los ficheros quitados siguen hasta que se borren a mano.
 
 ## 3. Después de desplegar
 

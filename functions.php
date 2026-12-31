@@ -174,7 +174,7 @@ function aranda_de_duero_widgets_init() {
 				// Not run through __() on purpose: these are proper-noun area names (not UI copy), and __() requires a literal string argument for translation-string extraction.
 				'name'          => esc_html( $sidebar_name ),
 				'id'            => $sidebar_id,
-				'description'   => esc_html__( 'Add widgets here.', 'aranda-de-duero' ),
+				'description'   => esc_html__( 'Añade aquí los widgets.', 'aranda-de-duero' ),
 				'before_widget' => '<section id="%1$s" class="widget %2$s">',
 				'after_widget'  => '</section>',
 				'before_title'  => '<h2 class="widget-title">',
@@ -322,11 +322,6 @@ add_action( 'wp_enqueue_scripts', 'aranda_de_duero_bootstrap_css' );
 require get_template_directory() . '/inc/customizer-css.php';
 
 /**
- * Implement the Custom Header feature.
- */
-require get_template_directory() . '/inc/custom-header.php';
-
-/**
  * SVG icon set (replaces Font Awesome).
  */
 require get_template_directory() . '/inc/icons.php';
@@ -337,6 +332,11 @@ require get_template_directory() . '/inc/icons.php';
 require get_template_directory() . '/inc/block-patterns.php';
 
 /**
+ * Reading of the data files (data/).
+ */
+require get_template_directory() . '/inc/data.php';
+
+/**
  * Custom template tags for this theme.
  */
 require get_template_directory() . '/inc/template-tags.php';
@@ -345,11 +345,6 @@ require get_template_directory() . '/inc/template-tags.php';
  * Functions which enhance the theme by hooking into WordPress.
  */
 require get_template_directory() . '/inc/template-functions.php';
-
-/**
- * Customizer additions.
- */
-require get_template_directory() . '/inc/customizer.php';
 
 /**
  * Open Graph / Twitter Card meta tags.
@@ -779,7 +774,14 @@ function aranda_de_duero_content( $type, $order = null, $order_way = null, $limi
 		'paged'          => $paged,
 		'no_found_rows'  => ! $paginated,
 	);
-	return new WP_Query( array_merge( $args, $extra_args ) );
+	$query = new WP_Query( array_merge( $args, $extra_args ) );
+
+	// WordPress only fetches the images of a list in one go for the main query; here each one would cost two queries.
+	if ( 'post' === $type ) {
+		update_post_thumbnail_cache( $query );
+	}
+
+	return $query;
 }
 
 /**

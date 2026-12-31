@@ -32,6 +32,26 @@ function aranda_de_duero_reminder_grace_days() {
 }
 
 /**
+ * The yearly data files that have nothing for a year yet: what to load and where.
+ *
+ * @param int $year Year.
+ * @return string[]
+ */
+function aranda_de_duero_missing_calendars( $year ) {
+	$has_year = static function ( $dates ) use ( $year ) {
+		return array() !== preg_grep( '/^' . $year . '-/', $dates );
+	};
+	$loaded   = array(
+		'Farmacias de guardia: data/farmacias/' . $year . '.json, desde el calendario del Colegio de Farmacéuticos de Burgos.' => null !== aranda_de_duero_pharmacy_guard_year( $year ),
+		'Autobús urbano: data/autobus/festivos.json, con los festivos del BOP de Burgos.' => $has_year( aranda_de_duero_bus_holidays() ),
+		'Recogida de residuos: data/residuos/dias-sin-deposito.json, con los días sin depósito.' => $has_year( array_keys( aranda_de_duero_waste_ban_days() ) ),
+		'Calendario fiscal: data/fiscal/plazos.json, desde el BOP de Burgos.' => isset( aranda_de_duero_fiscal_years()[ $year ] ),
+	);
+
+	return array_keys( $loaded, false, true );
+}
+
+/**
  * Reminders whose date falls in a year.
  *
  * @param int $year Year.
@@ -64,6 +84,23 @@ function aranda_de_duero_periodic_reminders( $year ) {
 			'message' => __(
 				"Aviso mensual: el buscador «¿Qué necesitas?» guarda una copia del catálogo de trámites de la sede electrónica (data/sede/tramites.json) y la sede puede haber añadido o quitado trámites.\n\nQué hacer:\n\n1. En el repositorio del tema, ejecutar «node scripts/update-sede-catalog.js».\n2. Revisar el cambio en data/sede/tramites.json (trámites nuevos o quitados) con «git diff».\n3. Si hay cambios, subir el tema completo (npm run release).\n\nSi no ha cambiado nada, no hay que hacer nada.",
 				'aranda-de-duero'
+			),
+		);
+	}
+
+	// 15, 10 and 5 days before the year ends, while a calendar of the next one is missing.
+	$missing = aranda_de_duero_missing_calendars( $year + 1 );
+	foreach ( array() === $missing ? array() : array( '16', '21', '26' ) as $day ) {
+		$reminders[] = array(
+			'id'      => 'calendarios-' . $year . '-12-' . $day,
+			'date'    => $year . '-12-' . $day,
+			/* translators: %d: next year. */
+			'subject' => sprintf( __( 'Faltan calendarios de %d en la web', 'aranda-de-duero' ), $year + 1 ),
+			'message' => sprintf(
+				/* translators: 1: next year, 2: list of missing calendars. */
+				__( "La web del Ayuntamiento no tiene todavía estos calendarios de %1\$d:\n\n%2\$s\n\nQué hacer: añadir los datos en el repositorio del tema, con el mismo formato que el año actual, y subir el tema completo (npm run release).\n\nEste aviso se repite el 16, el 21 y el 26 de diciembre mientras falte alguno.", 'aranda-de-duero' ),
+				$year + 1,
+				'- ' . implode( "\n- ", $missing )
 			),
 		);
 	}
@@ -138,6 +175,9 @@ add_action( 'aranda_de_duero_periodic_reminders', 'aranda_de_duero_periodic_remi
  * Schedule the daily check.
  */
 function aranda_de_duero_schedule_periodic_reminders() {
+	// The pharmacies had their own daily check until 2026-12-31; this line can go once it has run in production.
+	wp_clear_scheduled_hook( 'aranda_de_duero_pharmacy_reminder' );
+
 	if ( ! wp_next_scheduled( 'aranda_de_duero_periodic_reminders' ) ) {
 		wp_schedule_event( time(), 'daily', 'aranda_de_duero_periodic_reminders' );
 	}

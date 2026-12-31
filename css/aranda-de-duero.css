@@ -128,7 +128,7 @@
 
 /*
  * Colores del Personalizador. Los valores llegan como variables `--aranda-*` en :root
- * (aranda_de_duero_customize_css() en functions.php e inc/custom-header.php): son lo único que se imprime en
+ * (aranda_de_duero_customize_css() en functions.php): son lo único que se imprime en
  * la página; las reglas viven aquí. Llevan !important como el \3c style> que sustituyen.
  */
 body {
@@ -165,20 +165,6 @@ h6 a {
         .link-pill
     ) {
     color: var(--aranda-link-color, var(--color-text)) !important;
-}
-
-/* Título y descripción del sitio ocultos desde «Imagen de cabecera» (clase del filtro body_class). */
-.header-text-hidden .site-title,
-.header-text-hidden .site-description {
-    position: absolute;
-    /* stylelint-disable-next-line property-no-deprecated -- mismo recorte que imprimía el \3c style> de WordPress */
-    clip: rect(1px, 1px, 1px, 1px);
-}
-
-/* Color propio del título y la descripción del sitio. */
-.has-custom-header-text-color .site-title a,
-.has-custom-header-text-color .site-description {
-    color: var(--aranda-site-title-color);
 }
 
 .post,

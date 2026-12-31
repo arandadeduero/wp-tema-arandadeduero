@@ -1,5 +1,8 @@
 # Tipos de contenido y elementos propios del tema
 
+> **2026-12-31:** el tipo `tramite` y sus plantillas ya no existen, los tipos y las taxonomías se registran en `inc/content-types.php` (no en CPT UI) y se retiró
+> la «Imagen de cabecera» de WordPress (`inc/custom-header.php`), que no hacía nada. Lo que se dice de ellos aquí es histórico, y las líneas citadas son las de octubre.
+
 Guía para quien no conoce WordPress a fondo: qué piezas «propias» tiene el tema de arandadeduero.es (más allá de las noticias y
 las páginas normales), **de dónde sacan sus datos, dónde se ven, quién las edita y dónde en el administrador**, y si podrían
 hacerse de otra manera. Complementa a [taxonomias-y-concejalias.md](taxonomias-y-concejalias.md) (concejalías, secciones, temas y

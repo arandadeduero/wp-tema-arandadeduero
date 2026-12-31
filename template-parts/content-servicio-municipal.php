@@ -44,7 +44,7 @@ $aranda_concejalias = wp_get_post_terms( get_the_ID(), 'concejalia' );
 		<?php
 		wp_link_pages(
 			array(
-				'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'aranda-de-duero' ),
+				'before' => '<div class="page-links">' . esc_html__( 'Páginas:', 'aranda-de-duero' ),
 				'after'  => '</div>',
 			)
 		);

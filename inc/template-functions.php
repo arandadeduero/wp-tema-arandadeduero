@@ -326,3 +326,19 @@ function aranda_de_duero_youtube_video_shortcode( $html, $attr ) {
 	);
 }
 add_filter( 'wp_video_shortcode_override', 'aranda_de_duero_youtube_video_shortcode', 10, 2 );
+
+/**
+ * Whether the current post is more than 2 years old.
+ *
+ * A procedure counts from its last modification, because its sheet is reviewed in place. The news count from their publication:
+ * bulk edits (the reclassification of 2026) changed the modification date of all of them.
+ *
+ * @return bool
+ */
+function aranda_de_duero_is_post_old() {
+	$date = 'tramite' === get_post_type() ? get_the_modified_date( 'U' ) : get_the_date( 'U' );
+	// phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested -- intentional: get_the_date('U') is likewise a site-local-time value read as a timestamp, so the two stay consistent with each other.
+	$now = current_time( 'U' );
+
+	return ( $now - $date ) > 2 * 365.25 * DAY_IN_SECONDS;
+}

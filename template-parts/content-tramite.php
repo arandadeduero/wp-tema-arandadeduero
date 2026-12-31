@@ -14,7 +14,7 @@
 
 			the_title( '<h1 class="entry-title h4"><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">', '</a></h1>' );
 
-		// Same notice as the news: a procedure published more than 2 years ago may be out of date.
+		// Same notice as the news: a procedure not modified for more than 2 years may be out of date.
 		aranda_de_duero_old_post_disclaimer();
 
 		if ( 'post' === get_post_type() ) :
@@ -55,8 +55,8 @@
 		<table class="table table-responsive-md table-striped">
 			<tbody>
 				<tr>
-					<td><strong><?php esc_html_e( 'Fecha', 'aranda-de-duero' ); ?></strong></td>
-					<td> <?php echo get_the_date(); ?></td>
+					<td><strong><?php esc_html_e( 'Última revisión', 'aranda-de-duero' ); ?></strong></td>
+					<td><?php echo esc_html( get_the_modified_date() ); ?></td>
 				</tr>
 				<tr>
 					<td><strong><?php esc_html_e( 'Concejalía', 'aranda-de-duero' ); ?>: </strong></td>

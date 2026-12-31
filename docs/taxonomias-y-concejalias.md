@@ -156,9 +156,10 @@ llaman a WordPress, así que tampoco lo comprueban (`tests/AudiencesTest.php`).
   trámites (sin límite): una página de WordPress pagina con `page` y no con `paged`, así que enlazar páginas habría sido frágil, y
   son pocos. Si llegan a ser cientos, habrá que paginar.
 - **Ficha:** `single-tramite.php` (barra lateral `sidebar-tramites`, `:16`) llama a `template-parts/content-tramite.php`.
-  Desde el PR #100, si el trámite se publicó hace más de 2 años, la ficha muestra bajo el título el mismo aviso «Contenido antiguo» que
-  las noticias (`aranda_de_duero_old_post_disclaimer()`). Hoy los 24 trámites tienen más de 2 años (el más reciente es de enero de 2024),
-  así que **todos** lo llevan, también los permanentes; la fecha de publicación no distingue un trámite vigente de uno caducado.
+  Si el trámite lleva más de 2 años sin modificarse, la ficha muestra bajo el título el mismo aviso «Contenido antiguo» que las
+  noticias (`aranda_de_duero_old_post_disclaimer()`). Desde el 2026-12-31 cuenta la fecha de **modificación**, que es también la que
+  enseñan la ficha y el listado como «Última revisión»; las noticias cuentan desde la publicación, porque la reclasificación de 2026
+  cambió la fecha de modificación de todas. Cualquier guardado, también uno masivo, cuenta como revisión.
   Los campos de texto de la ficha (`tramite_dirigido`, `tramite_gestor`, `tramite_normativa`, `tramite_pago` y
   `tramite_procedimiento`) guardan HTML del editor y se imprimían con `esc_html()`, es decir, con las etiquetas a la vista. Medido el
   2026-10-20 en los 24 trámites: 23 lo mostraban en «Procedimiento» o «Normativa», 3 en «Gestor» y 1 en «Forma de pago». Desde el

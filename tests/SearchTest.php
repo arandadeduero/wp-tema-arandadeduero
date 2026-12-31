@@ -97,7 +97,7 @@ class SearchTest extends TestCase {
 		}
 
 		$found = $this->titles( aranda_de_duero_search_services( 'primera ocupación', 12 ) );
-		$this->assertContains( 'Declaración responsable primera ocupación', $found );
+		$this->assertContains( 'Primera ocupación', $found );
 	}
 
 	public function test_the_validated_synonyms_find_catalogue_procedures() {
@@ -117,7 +117,7 @@ class SearchTest extends TestCase {
 			'perro'        => 'Solicitud de inscripción en el Registro de Animales Potencialmente Peligrosos',
 			'contribución' => 'Solicitud del recibo IBI por cotitularidad',
 			'guardería'    => 'Solicitud de matricula en Escuela de educación infantil municipal',
-			'boda'         => 'Matrimonio Civil Celebrado por el Alcalde/Concejal Delegado',
+			'boda'         => 'Matrimonio civil',
 			'petardos'     => 'Autorización de Espectáculos con Artificios Pirotécnicos',
 			'peatonal'     => 'Autorización de acceso de vehículos al Casco Histórico - Residentes',
 			'coche'        => 'IVTM Bonificación vehículos históricos',

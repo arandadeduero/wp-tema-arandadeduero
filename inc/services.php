@@ -81,7 +81,7 @@ function aranda_de_duero_quick_access() {
 		array(
 			'title'    => __( 'Quejas y sugerencias', 'aranda-de-duero' ),
 			'text'     => __( 'Cuéntanos una queja o una sugerencia.', 'aranda-de-duero' ),
-			'url'      => aranda_de_duero_sede_url( '/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=CATALOGO&DETALLE=6269004114448790205225' ),
+			'url'      => aranda_de_duero_sede_url( '/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=CATALOGO&DETALLE=6269004131922795699500' ),
 			'new_tab'  => true,
 			'keywords' => 'queja sugerencia reclamacion reclamar',
 		),

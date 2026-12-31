@@ -75,8 +75,9 @@ historial de git.
   sugerencias salen al instante y **sin ninguna petición** (no es AJAX a propósito: cada petición pasaría por WordPress, ≈ 4 s). Patrón ARIA
   «combobox con listbox»: flechas, Enter, Escape, y aviso al lector de pantalla. Sin JavaScript el buscador es un formulario normal.
 - **Trámites por situaciones** (`inc/situations.php`, `page-tramites-situaciones.php`): siete situaciones («me empadrono», «me caso», «negocio»,
-  «obras», «impuestos», «empleo o ayudas», «presentar un documento o una queja») que agrupan los **17 trámites permanentes con página propia en el
-  portal** (`/tramite/<slug>/`) y los servicios de la sede. Las convocatorias anuales (ayudas a asociaciones, a estudiantes…) no se fijan porque
+  «obras», «impuestos», «empleo o ayudas», «presentar un documento o una queja») que agrupan los **16 trámites permanentes** y los servicios de la sede. Desde el
+  2026-12-31 solo 6 conservan ficha en el portal; los otros 10 llevan a la sede para no duplicar textos que se quedaban viejos (ver
+  [docs/pagos-y-recibos.md](docs/pagos-y-recibos.md)). Las convocatorias anuales (ayudas a asociaciones, a estudiantes…) no se fijan porque
   cambian de dirección cada año. Los mismos trámites alimentan el buscador (`aranda_de_duero_portal_procedures()`).
 - **Página de enlaces** (`page-enlaces.php`): plantilla sin cabecera con todo el contenido dentro; sustituye a la página
   de Elementor, que era la única que usaba ese plugin. Ver [docs/pagina-enlaces.md](docs/pagina-enlaces.md).

@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  */
 
 /**
- * Arguments shared by the four post types.
+ * Arguments shared by the post types.
  *
  * @param string $slug      Slug and name of the type.
  * @param string $singular  Name in singular.
@@ -122,7 +122,7 @@ function aranda_de_duero_post_types() {
 }
 
 /**
- * Arguments shared by the six taxonomies.
+ * Arguments shared by the taxonomies.
  *
  * @param string $slug      Slug and name of the taxonomy.
  * @param string $singular  Name in singular.

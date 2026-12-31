@@ -2,8 +2,8 @@
  * Service suggestions while typing in the «¿Qué necesitas?» box.
  *
  * The list of services comes with the page (`arandaSearch`, built by aranda_de_duero_search_index() in inc/search.php), so
- * the suggestions appear at once; the procedures of the electronic office are asked for once, on first use (`catalogUrl`). The matching is the same as the server's
- * (aranda_de_duero_search_services()): every word typed must start a word of the title, the description or the synonyms,
+ * the suggestions appear at once; the procedures of the electronic office are asked for once, on first use (`catalogUrl`).
+ * The matching is the same as the server's (aranda_de_duero_search_services()): every word typed must start a word of the title, the description or the synonyms,
  * and matches in the title come first. Without JavaScript the box is a plain search form.
  *
  * It follows the ARIA «combobox with listbox popup» pattern: arrow keys move through the suggestions, Enter opens the
@@ -30,8 +30,8 @@
     const toEntry = (item, index) => ({
         item,
         index,
-        all: item.w.split(' '),
-        title: item.t.split(' '),
+        all: words(`${item.n} ${item.d} ${item.k || ''}`),
+        title: words(item.n),
     });
 
     const entries = data.items.map(toEntry);

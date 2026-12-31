@@ -3,7 +3,7 @@
  * Template Name: Plantilla Trámites por situaciones
  *
  * The procedures of the town hall grouped by what the visitor is going through («me empadrono», «voy a hacer obras»…). The
- * procedures are the ones listed in «Trámites» and the services of the electronic office; see inc/situations.php.
+ * procedures are the ones of the electronic office and the services of this site; see inc/situations.php.
  *
  * Create a page with the slug `tramites-por-situaciones` and this template: the site search then offers it too.
  *

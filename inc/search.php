@@ -400,9 +400,10 @@ function aranda_de_duero_search_pool( $with_catalog = false ) {
 
 /**
  * The same pool prepared for the browser (js/search-suggest.js), which suggests services while the visitor types without
- * asking the server anything: `w` are the words it matches against (title, description and synonyms) and `t` those of the title.
+ * asking the server anything: name, description, address, synonyms that are not already in the name or the description (`k`) and
+ * whether it opens in a new tab (`b`); the last two only when there is something to say, because this travels with every page.
  *
- * @return array<int, array{n: string, d: string, u: string, b: int, w: string, t: string}>
+ * @return array<int, array{n: string, d: string, u: string, k?: string, b?: int}>
  */
 function aranda_de_duero_search_index() {
 	return aranda_de_duero_search_index_for( aranda_de_duero_search_pool() );
@@ -412,20 +413,27 @@ function aranda_de_duero_search_index() {
  * Services prepared for the browser (see aranda_de_duero_search_index()).
  *
  * @param array<int, array{title: string, text: string, url: string, new_tab: bool, keywords?: string}> $services Services.
- * @return array<int, array{n: string, d: string, u: string, b: int, w: string, t: string}>
+ * @return array<int, array{n: string, d: string, u: string, k?: string, b?: int}>
  */
 function aranda_de_duero_search_index_for( array $services ) {
 	$index = array();
 	foreach ( $services as $service ) {
-		$text    = $service['title'] . ' ' . $service['text'] . ' ' . ( isset( $service['keywords'] ) ? $service['keywords'] : '' );
-		$index[] = array(
+		$entry    = array(
 			'n' => $service['title'],
 			'd' => $service['text'],
 			'u' => $service['url'],
-			'b' => $service['new_tab'] ? 1 : 0,
-			'w' => implode( ' ', array_unique( aranda_de_duero_search_words( $text ) ) ),
-			't' => implode( ' ', aranda_de_duero_search_words( $service['title'] ) ),
 		);
+		$synonyms = array_diff(
+			array_unique( aranda_de_duero_search_words( $service['keywords'] ?? '' ) ),
+			aranda_de_duero_search_words( $service['title'] . ' ' . $service['text'] )
+		);
+		if ( array() !== $synonyms ) {
+			$entry['k'] = implode( ' ', $synonyms );
+		}
+		if ( $service['new_tab'] ) {
+			$entry['b'] = 1;
+		}
+		$index[] = $entry;
 	}
 
 	return $index;
@@ -435,7 +443,7 @@ function aranda_de_duero_search_index_for( array $services ) {
  * The procedures of the catalogue of the office prepared for the browser. The script asks for them the first time somebody types in
  * the box (about 400 entries: too many to travel with every page).
  *
- * @return array<int, array{n: string, d: string, u: string, b: int, w: string, t: string}>
+ * @return array<int, array{n: string, d: string, u: string, k?: string, b?: int}>
  */
 function aranda_de_duero_search_catalog_index() {
 	return aranda_de_duero_search_index_for( aranda_de_duero_sede_catalog_entries() );

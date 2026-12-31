@@ -188,7 +188,7 @@ add_action( 'widgets_init', 'aranda_de_duero_widgets_init' );
 /**
  * Enqueue theme scripts and styles.
  *
- * Loads Bootstrap 5, Font Awesome, and custom theme assets with proper
+ * Loads Bootstrap 5 and custom theme assets with proper
  * dependencies and caching headers.
  *
  * @since 1.0.0
@@ -486,22 +486,6 @@ require get_template_directory() . '/inc/csp.php';
  */
 if ( defined( 'JETPACK__VERSION' ) ) {
 	require get_template_directory() . '/inc/jetpack.php';
-}
-
-
-
-/**
- * Keep the stored custom script unless the current user may post unfiltered HTML.
- *
- * @param string $value Submitted script.
- * @return string
- */
-function aranda_de_duero_sanitize_custom_script( $value ) {
-	if ( current_user_can( 'unfiltered_html' ) ) {
-		return (string) $value;
-	}
-
-	return (string) get_theme_mod( 'aranda_de_duero_custom_script', '' );
 }
 
 /**

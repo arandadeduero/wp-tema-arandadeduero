@@ -55,3 +55,17 @@ function aranda_de_duero_customizer_css_variables() {
 
 	return $variables;
 }
+
+/**
+ * Keep the stored custom script unless the current user may post unfiltered HTML.
+ *
+ * @param string $value Submitted script.
+ * @return string
+ */
+function aranda_de_duero_sanitize_custom_script( $value ) {
+	if ( current_user_can( 'unfiltered_html' ) ) {
+		return (string) $value;
+	}
+
+	return (string) get_theme_mod( 'aranda_de_duero_custom_script', '' );
+}

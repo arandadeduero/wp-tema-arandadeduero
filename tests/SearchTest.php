@@ -151,7 +151,7 @@ class SearchTest extends TestCase {
 			)
 		);
 		$this->assertCount( 1, $nichos );
-		$this->assertContains( 'sepultura', explode( ' ', $nichos[0]['w'] ) );
+		$this->assertContains( 'sepultura', explode( ' ', $nichos[0]['k'] ) );
 		$this->assertSame( 1, $nichos[0]['b'] );
 
 		// The page carries only the curated services.
@@ -433,19 +433,21 @@ class SearchTest extends TestCase {
 		$index = aranda_de_duero_search_index();
 		$entry = array_values( array_filter( $index, static fn( $e ) => 'Certificado de padrón' === $e['n'] ) )[0];
 
-		$this->assertSame( array( 'n', 'd', 'u', 'b', 'w', 't' ), array_keys( $entry ) );
-		$this->assertSame( 'certificado de padron', $entry['t'] );
-		$this->assertContains( 'empadronamiento', explode( ' ', $entry['w'] ) );
+		$this->assertContains( 'empadronamiento', explode( ' ', $entry['k'] ) );
 		$this->assertSame( 1, $entry['b'] );
 	}
 
-	public function test_the_index_words_have_no_accents_or_repeats() {
+	public function test_the_index_synonyms_have_no_accents_nor_repeat_the_name_or_the_description() {
 		$this->mocks();
 
 		foreach ( aranda_de_duero_search_index() as $entry ) {
-			$words = explode( ' ', $entry['w'] );
-			$this->assertSame( $words, array_values( array_unique( $words ) ), $entry['n'] );
-			$this->assertSame( 1, preg_match( '/^[a-z0-9 ]+$/', $entry['w'] ), $entry['n'] );
+			$this->assertSame( array(), array_diff( array_keys( $entry ), array( 'n', 'd', 'u', 'k', 'b' ) ) );
+			if ( isset( $entry['k'] ) ) {
+				$synonyms = explode( ' ', $entry['k'] );
+				$this->assertSame( $synonyms, array_values( array_unique( $synonyms ) ), $entry['n'] );
+				$this->assertSame( array(), array_intersect( $synonyms, aranda_de_duero_search_words( $entry['n'] . ' ' . $entry['d'] ) ), $entry['n'] );
+				$this->assertSame( 1, preg_match( '/^[a-z0-9 ]+$/', $entry['k'] ), $entry['n'] );
+			}
 		}
 	}
 

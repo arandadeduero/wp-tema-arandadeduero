@@ -73,7 +73,7 @@ historial de git.
   (sin acentos, todas las palabras al inicio de palabra, con sinónimos y con los aciertos en el título primero), más un enlace al catálogo de trámites. La búsqueda de WordPress solo mira noticias y
   páginas y no encontraba, por ejemplo, el certificado de padrón. La página de resultados ya no usa los textos en inglés de Underscores.
   La búsqueda de WordPress sigue tardando ≈ 4 s (medido el 2026-10-18): no se ha tocado.
-  **Sugerencias al escribir** (`js/search-suggest.js`): la lista de servicios (unas 55 entradas, ≈ 3,5 KB comprimidos) viaja con la página
+  **Sugerencias al escribir** (`js/search-suggest.js`): la lista de servicios (unas 146 entradas, ≈ 8 KB comprimidos; desde 2026-12-31 solo con los sinónimos, el resto de palabras las calcula el navegador) viaja con la página
   (`wp_localize_script`, `aranda_de_duero_search_index()`) y el navegador la filtra con el mismo criterio que el servidor, de modo que las
   sugerencias salen al instante y **sin ninguna petición** (no es AJAX a propósito: cada petición pasaría por WordPress, ≈ 4 s). Patrón ARIA
   «combobox con listbox»: flechas, Enter, Escape, y aviso al lector de pantalla. Sin JavaScript el buscador es un formulario normal.

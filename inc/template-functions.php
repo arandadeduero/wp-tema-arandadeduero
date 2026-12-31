@@ -180,6 +180,8 @@ function aranda_de_duero_replaced_post_redirect_target( $path ) {
 		'perfil-del-contratante'                                 => 'https://contratos.arandadeduero.es/',
 		// The page with two frequent questions, one of them unusable (unpublished 2026-12-29): those of the electronic office.
 		'preguntas-mas-frecuentes'                               => aranda_de_duero_sede_url( '/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=PTS2_FAQS' ),
+		// The «Trámites» page (12359, unpublished 2026-12-31): the catalogue of the electronic office.
+		'tramites'                                               => aranda_de_duero_catalog_url(),
 		// Procedure sheet with nothing but the name of the fee (12209, unpublished 2026-12-29), merged into the one it belongs to.
 		'tramite/tasa-ocupacion-de-terrenos-con-materiales-construccion' => home_url( '/tramite/solicitud-de-ocupacion-de-via-publica/' ),
 	);

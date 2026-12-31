@@ -119,24 +119,6 @@ class SituationsTest extends TestCase {
 		}
 	}
 
-	public function test_the_procedures_page_only_lists_procedures_of_the_catalogue_once() {
-		$this->mocks( new WP_Post() );
-		$catalog = json_decode( file_get_contents( dirname( __DIR__ ) . '/data/sede/tramites.json' ), true );
-		$ids     = array_column( $catalog['procedures'], 'id' );
-
-		$items = array_merge( ...array_column( aranda_de_duero_procedure_groups(), 'items' ) );
-		$urls  = array_column( $items, 'url' );
-
-		$this->assertCount( 30, $items );
-		$this->assertSame( $urls, array_values( array_unique( $urls ) ) );
-		foreach ( $items as $item ) {
-			$this->assertSame( str_starts_with( $item['url'], 'https://sede.' ), '' !== $item['note'], $item['title'] );
-			if ( preg_match( '/DETALLE=(\\d+)$/', $item['url'], $match ) ) {
-				$this->assertContains( $match[1], $ids, $item['title'] );
-			}
-		}
-	}
-
 	public function test_the_full_catalogue_is_offered_at_the_end() {
 		$this->mocks();
 

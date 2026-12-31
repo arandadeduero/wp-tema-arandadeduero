@@ -1,5 +1,7 @@
 # Taxonomías y concejalías: cómo funcionan en el tema
 
+> **2026-12-31:** el tipo `tramite` y la taxonomía `categoria_tramite` ya no existen (ver `docs/pagos-y-recibos.md`). Lo que se dice de ellos aquí es histórico.
+
 Para quien no conoce WordPress a fondo. Explica qué son las concejalías, los temas y las secciones, dónde se ven en la web,
 de dónde sale cada lista y qué se puede cambiar. Cada afirmación sobre el código lleva su `fichero:línea`; todo lo que el
 código no puede decir está en [«Qué NO se puede saber desde el código»](#qué-no-se-puede-saber-desde-el-código).

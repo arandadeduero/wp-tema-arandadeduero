@@ -31,7 +31,7 @@ class SituationsTest extends TestCase {
 
 		$this->assertCount( 16, $procedures );
 		foreach ( $procedures as $key => $procedure ) {
-			$start = $procedure['new_tab'] ? 'https://sede.arandadeduero.es/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=CATALOGO&DETALLE=6269' : 'https://www.arandadeduero.es/' . ( in_array( $key, array( 'veladores', 'via-publica' ), true ) ? 'tramite/' : 'servicios/' );
+			$start = $procedure['new_tab'] ? 'https://sede.arandadeduero.es/sta/CarpetaPublic/doEvent?APP_CODE=STA&PAGE_CODE=CATALOGO&DETALLE=6269' : 'https://www.arandadeduero.es/servicios/';
 			$this->assertStringStartsWith( $start, $procedure['url'], $key );
 			$this->assertNotSame( '', $procedure['title'], $key );
 			$this->assertNotSame( '', $procedure['text'], $key );
@@ -104,6 +104,11 @@ class SituationsTest extends TestCase {
 			'terraza'       => 'Veladores y terrazas',
 			'plusvalia'     => 'Plusvalía: declaración',
 			'empadronarme'  => 'Altas y cambios en el padrón',
+			'pic'           => 'Punto de información catastral',
+			'valor de referencia' => 'Punto de información catastral',
+			'corte de calle' => 'Ocupación de la vía pública por obras',
+			'mudanza'       => 'Ocupación de la vía pública por obras',
+			'domiciliar'    => 'Impuesto de vehículos',
 		);
 		foreach ( $expected as $query => $title ) {
 			$this->assertContains( $title, array_column( aranda_de_duero_search_services( $query ), 'title' ), $query );
@@ -115,7 +120,10 @@ class SituationsTest extends TestCase {
 
 		$this->assertStringEndsWith( 'DETALLE=6269004131923150599500', aranda_de_duero_moved_procedure_redirect_target( '/tramite/solicitud-de-obra-mayor/' ) );
 		$this->assertSame( 'https://www.arandadeduero.es/servicios/impuesto-sobre-bienes-inmuebles-ibi/', aranda_de_duero_moved_procedure_redirect_target( '/tramite/impuesto-sobre-bienes-inmuebles-i-b-i/' ) );
-		foreach ( array( '/', '/solicitud-de-obra-mayor/', '/tramite/', '/tramite/solicitud-de-ocupacion-de-via-publica/' ) as $path ) {
+		foreach ( array( '/tramite/', '/tramite/una-ficha-retirada-hace-tiempo/', '/categoria_tramite/urbanismo/' ) as $path ) {
+			$this->assertStringEndsWith( 'PAGE_CODE=CATALOGO', aranda_de_duero_moved_procedure_redirect_target( $path ), $path );
+		}
+		foreach ( array( '/', '/solicitud-de-obra-mayor/', '/tramites-por-situaciones/', '/noticia/tramite/' ) as $path ) {
 			$this->assertSame( '', aranda_de_duero_moved_procedure_redirect_target( $path ), $path );
 		}
 	}

@@ -5,15 +5,15 @@ require_once dirname( __DIR__ ) . '/inc/content-types.php';
 
 class ContentTypesTest extends TestCase {
 
-	public function test_the_six_post_types_and_six_taxonomies_are_defined() {
-		$this->assertSame( array( 'seccion-principal', 'actividad', 'especial', 'tramite', 'servicio-municipal', 'proyecto-europeo' ), array_keys( aranda_de_duero_post_types() ) );
+	public function test_the_five_post_types_and_five_taxonomies_are_defined() {
+		$this->assertSame( array( 'seccion-principal', 'actividad', 'especial', 'servicio-municipal', 'proyecto-europeo' ), array_keys( aranda_de_duero_post_types() ) );
 		$this->assertSame(
-			array( 'seccion', 'concejalia', 'tema', 'servicio', 'categoria_tramite', 'home_section_category' ),
+			array( 'seccion', 'concejalia', 'tema', 'servicio', 'home_section_category' ),
 			array_keys( aranda_de_duero_taxonomies() )
 		);
 	}
 
-	public function test_the_addresses_of_the_four_old_types_do_not_change() {
+	public function test_the_addresses_of_the_old_types_do_not_change() {
 		$types = aranda_de_duero_post_types();
 		unset( $types['servicio-municipal'], $types['proyecto-europeo'] );
 
@@ -49,7 +49,7 @@ class ContentTypesTest extends TestCase {
 		$this->assertFalse( $types['seccion-principal']['show_in_rest'] );
 		$this->assertTrue( $types['seccion-principal']['exclude_from_search'] );
 		$this->assertTrue( $types['seccion-principal']['hierarchical'] );
-		foreach ( array( 'actividad', 'especial', 'tramite', 'servicio-municipal' ) as $slug ) {
+		foreach ( array( 'actividad', 'especial', 'servicio-municipal' ) as $slug ) {
 			$this->assertTrue( $types[ $slug ]['show_in_rest'] );
 			$this->assertFalse( $types[ $slug ]['exclude_from_search'] );
 		}
@@ -60,7 +60,6 @@ class ContentTypesTest extends TestCase {
 
 		$this->assertSame( array( 'seccion', 'concejalia', 'tema', 'servicio' ), $types['actividad']['taxonomies'] );
 		$this->assertSame( array( 'concejalia' ), $types['especial']['taxonomies'] );
-		$this->assertSame( array( 'concejalia' ), $types['tramite']['taxonomies'] );
 		$this->assertSame( array( 'concejalia' ), $types['servicio-municipal']['taxonomies'] );
 		$this->assertArrayNotHasKey( 'taxonomies', $types['seccion-principal'] );
 	}
@@ -77,7 +76,7 @@ class ContentTypesTest extends TestCase {
 				return 'tema' === $slug;
 			}
 		);
-		WP_Mock::userFunction( 'register_taxonomy' )->times( 5 );
+		WP_Mock::userFunction( 'register_taxonomy' )->times( 4 );
 
 		aranda_de_duero_register_taxonomies();
 

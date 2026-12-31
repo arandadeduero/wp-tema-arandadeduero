@@ -6,15 +6,14 @@ require_once dirname( __DIR__ ) . '/inc/term-index.php';
 
 class TermIndexTest extends TestCase {
 
-	public function test_the_three_index_addresses_are_recognised() {
+	public function test_the_two_index_addresses_are_recognised() {
 		$this->assertSame( 'tema', aranda_de_duero_term_index_kind( 'tema' ) );
 		$this->assertSame( 'concejalia', aranda_de_duero_term_index_kind( '/concejalia/' ) );
-		$this->assertSame( 'tramite', aranda_de_duero_term_index_kind( 'Tramite/' ) );
 	}
 
 	public function test_any_other_address_is_not_an_index() {
 		$this->assertSame( '', aranda_de_duero_term_index_kind( 'tema/salud' ) );
-		$this->assertSame( '', aranda_de_duero_term_index_kind( 'tramites' ) );
+		$this->assertSame( '', aranda_de_duero_term_index_kind( 'tramite' ) );
 		$this->assertSame( '', aranda_de_duero_term_index_kind( '' ) );
 	}
 

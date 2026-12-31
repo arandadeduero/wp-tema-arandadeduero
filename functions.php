@@ -412,7 +412,7 @@ require get_template_directory() . '/inc/chatbot.php';
 require get_template_directory() . '/inc/term-archives.php';
 
 /**
- * Index pages /tema/, /concejalia/ and /tramite/ (a list of what exists, more detail for administrators).
+ * Index pages /tema/ and /concejalia/ (a list of what exists, more detail for administrators).
  */
 require get_template_directory() . '/inc/term-index.php';
 

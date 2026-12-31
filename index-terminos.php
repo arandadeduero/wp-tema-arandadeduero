@@ -1,6 +1,6 @@
 <?php
 /**
- * Index of /tema/, /concejalia/ and /tramite/ (see inc/term-index.php); the content is template-parts/term-index.php.
+ * Index of /tema/ and /concejalia/ (see inc/term-index.php); the content is template-parts/term-index.php.
  *
  * @package Aranda_de_Duero
  */

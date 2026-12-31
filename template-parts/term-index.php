@@ -1,8 +1,8 @@
 <?php
 /**
- * Body of the index pages /tema/, /concejalia/ and /tramite/ (see inc/term-index.php and index-terminos.php).
+ * Body of the index pages /tema/ and /concejalia/ (see inc/term-index.php and index-terminos.php).
  *
- * Everybody sees the terms (or procedures) that have content, each linking to its page. Administrators see all of them, with
+ * Everybody sees the terms that have content, each linking to its page. Administrators see all of them, with
  * their id, slug, numbers and an edit link.
  *
  * @package Aranda_de_Duero
@@ -15,39 +15,23 @@ $aranda_now   = time();
 $aranda_titles = array(
 	'tema'       => __( 'Temas', 'aranda-de-duero' ),
 	'concejalia' => __( 'Concejalías', 'aranda-de-duero' ),
-	'tramite'    => __( 'Trámites', 'aranda-de-duero' ),
 );
 
-$aranda_rows = array();
-if ( 'tramite' === $aranda_kind ) {
-	$aranda_rows = get_posts(
-		array(
-			'post_type'              => 'tramite',
-			'post_status'            => 'publish',
-			'posts_per_page'         => -1,
-			'orderby'                => 'title',
-			'order'                  => 'ASC',
-			'no_found_rows'          => true,
-			'update_post_meta_cache' => false,
-		)
+$aranda_rows = get_terms(
+	array(
+		'taxonomy'   => $aranda_kind,
+		'hide_empty' => ! $aranda_admin,
+		'orderby'    => 'name',
+	)
+);
+$aranda_rows = is_wp_error( $aranda_rows ) ? array() : $aranda_rows;
+if ( ! $aranda_admin ) {
+	$aranda_rows = array_filter(
+		$aranda_rows,
+		function ( $term ) {
+			return ! aranda_de_duero_is_numeric_term_name( $term->name );
+		}
 	);
-} else {
-	$aranda_rows = get_terms(
-		array(
-			'taxonomy'   => $aranda_kind,
-			'hide_empty' => ! $aranda_admin,
-			'orderby'    => 'name',
-		)
-	);
-	$aranda_rows = is_wp_error( $aranda_rows ) ? array() : $aranda_rows;
-	if ( ! $aranda_admin ) {
-		$aranda_rows = array_filter(
-			$aranda_rows,
-			function ( $term ) {
-				return ! aranda_de_duero_is_numeric_term_name( $term->name );
-			}
-		);
-	}
 }
 ?>
 
@@ -76,35 +60,10 @@ if ( 'tramite' === $aranda_kind ) {
 				<ul class="term-index">
 					<?php foreach ( $aranda_rows as $aranda_row ) : ?>
 						<li>
-							<a href="<?php echo esc_url( 'tramite' === $aranda_kind ? get_permalink( $aranda_row ) : get_term_link( $aranda_row ) ); ?>"><?php echo esc_html( 'tramite' === $aranda_kind ? get_the_title( $aranda_row ) : $aranda_row->name ); ?></a>
+							<a href="<?php echo esc_url( get_term_link( $aranda_row ) ); ?>"><?php echo esc_html( $aranda_row->name ); ?></a>
 						</li>
 					<?php endforeach; ?>
 				</ul>
-			<?php elseif ( 'tramite' === $aranda_kind ) : ?>
-				<div class="tramites-table-scroll">
-					<table class="table table-striped term-index-table">
-						<thead>
-							<tr>
-								<th><?php esc_html_e( 'Trámite', 'aranda-de-duero' ); ?></th>
-								<th><?php esc_html_e( 'ID', 'aranda-de-duero' ); ?></th>
-								<th><?php esc_html_e( 'Dirección', 'aranda-de-duero' ); ?></th>
-								<th><?php esc_html_e( 'Fecha', 'aranda-de-duero' ); ?></th>
-								<th><?php esc_html_e( 'Editar', 'aranda-de-duero' ); ?></th>
-							</tr>
-						</thead>
-						<tbody>
-							<?php foreach ( $aranda_rows as $aranda_row ) : ?>
-								<tr>
-									<td><a href="<?php echo esc_url( get_permalink( $aranda_row ) ); ?>"><?php echo esc_html( get_the_title( $aranda_row ) ); ?></a></td>
-									<td><?php echo esc_html( (string) $aranda_row->ID ); ?></td>
-									<td><code>/tramite/<?php echo esc_html( $aranda_row->post_name ); ?>/</code></td>
-									<td><?php echo esc_html( get_the_date( '', $aranda_row ) ); ?></td>
-									<td><a href="<?php echo esc_url( (string) get_edit_post_link( $aranda_row ) ); ?>"><?php esc_html_e( 'Editar', 'aranda-de-duero' ); ?></a></td>
-								</tr>
-							<?php endforeach; ?>
-						</tbody>
-					</table>
-				</div>
 			<?php else : ?>
 				<div class="tramites-table-scroll">
 					<table class="table table-striped term-index-table">

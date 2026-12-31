@@ -3612,7 +3612,7 @@ a.service-card:focus-visible .service-card-title {
     color: var(--color-primary-accessible);
 }
 
-/* Índices /tema/, /concejalia/ y /tramite/ (index-terminos.php). */
+/* Índices /tema/ y /concejalia/ (index-terminos.php). */
 .term-index {
     columns: 3 16rem;
     column-gap: var(--spacing-xl);

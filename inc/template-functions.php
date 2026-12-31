@@ -198,11 +198,17 @@ function aranda_de_duero_replaced_post_redirect_target( $path ) {
  * «OMIC» service, old posts to the pages that replaced them. Only on a 404, so a page created later with one of those slugs wins.
  */
 function aranda_de_duero_redirect_old_paths() {
-	if ( ! is_404() || ! isset( $_SERVER['REQUEST_URI'] ) ) {
+	if ( ! isset( $_SERVER['REQUEST_URI'] ) ) {
 		return;
 	}
 
-	$path   = (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH );
+	$path = (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH );
+	// The «Trámites» no longer exist, but WordPress may answer their addresses with an attachment that has the same slug.
+	$is_procedure = 1 === preg_match( '#^/(categoria_)?tramite(/|$)#', $path );
+	if ( ! is_404() && ! $is_procedure ) {
+		return;
+	}
+
 	$target = aranda_de_duero_transparency_redirect_target( $path );
 	if ( '' === $target ) {
 		$target = aranda_de_duero_omic_page_redirect_target( $path );

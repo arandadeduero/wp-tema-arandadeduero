@@ -104,6 +104,11 @@ class SituationsTest extends TestCase {
 			'terraza'       => 'Veladores y terrazas',
 			'plusvalia'     => 'Plusvalía: declaración',
 			'empadronarme'  => 'Altas y cambios en el padrón',
+			'pic'           => 'Punto de información catastral',
+			'valor de referencia' => 'Punto de información catastral',
+			'corte de calle' => 'Ocupación de la vía pública por obras',
+			'mudanza'       => 'Ocupación de la vía pública por obras',
+			'domiciliar'    => 'Impuesto de vehículos',
 		);
 		foreach ( $expected as $query => $title ) {
 			$this->assertContains( $title, array_column( aranda_de_duero_search_services( $query ), 'title' ), $query );
